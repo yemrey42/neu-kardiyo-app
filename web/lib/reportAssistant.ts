@@ -138,7 +138,7 @@ const TEE_ORDER = "; Sol atriyal apendiks (SEK, trombüs, akım hızları)";
  * Raporu standartlaştırır; yanıtı parça parça (akış) döndürür.
  * Servis hatası akış başlamadan ReportAiError olarak fırlatılır.
  */
-export async function standardizeReport(kind: ReportKind, raw: string): Promise<ReadableStream<Uint8Array>> {
+export async function standardizeReport(kind: ReportKind, raw: string, image?: string): Promise<ReadableStream<Uint8Array>> {
   const base = process.env.REPORT_AI_BASE_URL!.replace(/\/+$/, "");
   const system = SYSTEM.replaceAll("{KIND}", kind)
     .replaceAll("{KIND_LONG}", kind === "TEE" ? "Transözefagial" : "Transtorasik")
@@ -155,10 +155,10 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
   const effort = process.env.REPORT_AI_REASONING ?? (base.includes("googleapis.com") ? "low" : "");
   let useEffort = effort;
   const attempt = async (m: string) => {
-    let r = await callModel(base, key, m, system, kind, raw, useEffort);
+    let r = await callModel(base, key, m, system, kind, raw, useEffort, image);
     if (r.status === 400 && useEffort) {
       useEffort = "";
-      r = await callModel(base, key, m, system, kind, raw, "");
+      r = await callModel(base, key, m, system, kind, raw, "", image);
     }
     return r;
   };
@@ -217,7 +217,16 @@ function sseToText(body: ReadableStream<Uint8Array>): ReadableStream<Uint8Array>
   );
 }
 
-function callModel(base: string, key: string, model: string, system: string, kind: ReportKind, raw: string, effort: string) {
+function callModel(base: string, key: string, model: string, system: string, kind: ReportKind, raw: string, effort: string, image?: string) {
+  const prompt = image
+    ? `${kind} raporunun ekran görüntüsü ektedir. Görseldeki rapor metnini dikkatle oku (ölçüm değerlerini ve birimleri aynen al); hasta adı, protokol/dosya no, tarih ve kurum bilgilerini YOK SAY ve çıktıya yazma.${raw ? `\nHekimin ek notu:\n"""\n${raw}\n"""` : ""}`
+    : `${kind} raporu:\n"""\n${raw}\n"""`;
+  const user = image
+    ? [
+        { type: "text", text: prompt },
+        { type: "image_url", image_url: { url: image } },
+      ]
+    : prompt;
   return fetch(`${base}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
@@ -228,7 +237,7 @@ function callModel(base: string, key: string, model: string, system: string, kin
       ...(effort ? { reasoning_effort: effort } : {}),
       messages: [
         { role: "system", content: system },
-        { role: "user", content: `${kind} raporu:\n"""\n${raw}\n"""` },
+        { role: "user", content: user },
       ],
     }),
     cache: "no-store",
