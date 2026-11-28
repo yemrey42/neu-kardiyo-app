@@ -1,9 +1,10 @@
+import Link from "next/link";
 import digest from "@/content/aylik-ozet.json";
 
 // Literatür sayfasının sağ sütunu: ayda bir hazırlanan kısa özet.
 // İçerik web/content/aylik-ozet.json dosyasından gelir; en yeni ay en üstte durur.
-type Item = { category: string; title: string; summary: string; source: string; url: string };
-type Issue = { month: string; title: string; intro?: string; items: Item[] };
+export type Item = { category: string; title: string; summary: string; source: string; url: string };
+export type Issue = { month: string; title: string; intro?: string; items: Item[] };
 
 const CATEGORY_STYLE: Record<string, string> = {
   Kılavuz: "bg-red-50 text-brand",
@@ -12,7 +13,7 @@ const CATEGORY_STYLE: Record<string, string> = {
   Değişiklik: "bg-emerald-50 text-emerald-700",
 };
 
-function IssueItems({ items }: { items: Item[] }) {
+export function IssueItems({ items }: { items: Item[] }) {
   return (
     <ul className="space-y-3">
       {items.map((it) => (
@@ -31,8 +32,13 @@ function IssueItems({ items }: { items: Item[] }) {
   );
 }
 
+/** Tüm aylar, en yenisi önce. */
+export function allIssues(): Issue[] {
+  return [...(digest.issues as Issue[])].sort((a, b) => b.month.localeCompare(a.month));
+}
+
 export function MonthlyDigest() {
-  const issues = [...(digest.issues as Issue[])].sort((a, b) => b.month.localeCompare(a.month));
+  const issues = allIssues();
   if (issues.length === 0) return null;
   const [latest, ...older] = issues;
   return (
@@ -45,18 +51,22 @@ export function MonthlyDigest() {
       <div className="mt-5">
         <IssueItems items={latest.items} />
       </div>
-      {older.length > 0 && (
-        <div className="mt-6 space-y-2 border-t border-teal-200 pt-4">
-          {older.map((iss) => (
-            <details key={iss.month} className="group">
-              <summary className="cursor-pointer text-sm font-semibold text-slate-700 hover:text-teal-700">{iss.title}</summary>
-              <div className="mt-3">
-                <IssueItems items={iss.items} />
-              </div>
-            </details>
-          ))}
-        </div>
-      )}
+      <div className="mt-6 border-t border-teal-200 pt-4">
+        {older.length > 0 && (
+          <ul className="mb-3 flex flex-wrap gap-2">
+            {older.map((iss) => (
+              <li key={iss.month}>
+                <Link href={`/literatur/aylik-ozet#${iss.month}`} className="inline-block rounded-full bg-white px-3 py-1 text-sm font-medium text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50">
+                  {iss.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Link href="/literatur/aylik-ozet" className="text-sm font-semibold text-teal-700 hover:underline">
+          Tüm aylık özetler →
+        </Link>
+      </div>
     </section>
   );
 }
