@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if (!reportAiConfigured()) return json(503, { error: "Yapay zekâ servisi henüz tanımlanmadı." });
   if (limited(user)) return json(429, { error: "Çok sık istek gönderildi; bir dakika sonra tekrar deneyin." });
 
-  let body: { kind?: string; text?: string };
+  let body: { kind?: string; text?: string; image?: string };
   try {
     body = await request.json();
   } catch {
@@ -29,12 +29,15 @@ export async function POST(request: Request) {
   }
   const kind: ReportKind = body.kind === "TEE" ? "TEE" : "TTE";
   const raw = String(body.text ?? "").trim();
-  if (raw.length < 30) return json(400, { error: "Rapor metni çok kısa." });
+  const image = typeof body.image === "string" && body.image ? body.image : undefined;
+  if (image && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image) || image.length > 6_000_000))
+    return json(400, { error: "Görsel okunamadı veya çok büyük." });
+  if (!image && raw.length < 30) return json(400, { error: "Rapor metni çok kısa." });
   if (raw.length > MAX_INPUT) return json(400, { error: `Rapor metni en fazla ${MAX_INPUT} karakter olabilir.` });
 
   const { text, removed } = scrubIdentifiers(raw);
   try {
-    const stream = await standardizeReport(kind, text);
+    const stream = await standardizeReport(kind, text, image);
     return new Response(stream, {
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
