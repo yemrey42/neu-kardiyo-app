@@ -51,7 +51,14 @@ export function ReportAssistant({ ready }: { ready: boolean }) {
   // Kopyalanan metin: yalnızca standart rapor ve sonuç (öneriler rapora girmez).
   const reportOnly = result.split(/^##\s*Öneriler/im)[0].trim();
   const copy = async () => {
-    await navigator.clipboard.writeText(reportOnly.replace(/^##\s*/gm, "").replace(/\*\*/g, ""));
+    await navigator.clipboard.writeText(
+      reportOnly
+        .replace(/^##\s*Rapor\s*\n+/im, "")
+        .replace(/^##\s*SONU[ÇC]\s*$/im, "SONUÇ:")
+        .replace(/^##\s*/gm, "")
+        .replace(/\*\*/g, "")
+        .trim(),
+    );
     setCopied(true);
   };
 
@@ -145,7 +152,7 @@ function Markdown({ text }: { text: string }) {
         return (
           <div key={i} className={advice ? "rounded-xl border border-amber-200 bg-amber-50 p-4" : ""}>
             {b.title && <h3 className={`mb-2 font-semibold ${advice ? "text-amber-900" : "text-slate-900"}`}>{b.title}</h3>}
-            <div className={`space-y-1 text-sm leading-relaxed ${advice ? "text-amber-950" : "text-slate-700"}`}>
+            <div className={`space-y-2 text-sm leading-relaxed ${advice ? "text-amber-950" : "text-slate-700"}`}>
               {b.lines
                 .filter((l) => l.trim())
                 .map((l, j) => {

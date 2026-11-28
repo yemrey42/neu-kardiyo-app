@@ -64,31 +64,75 @@ export function scrubIdentifiers(text: string): { text: string; removed: number 
   return { text, removed };
 }
 
-const SYSTEM = `Sen deneyimli bir ekokardiyografi uzmanısın ve Türkçe yazıyorsun. Görevin, kliniğin serbest metin {KIND} raporunu ASE 2025 "Guidelines for the Standardization of Adult Echocardiography Reporting" ilkelerine uygun, standart ve kısa bir rapora çevirmek.
+const SYSTEM = `Sen Necmettin Erbakan Üniversitesi kardiyoloji kliniğinin ekokardiyografi laboratuvarında çalışan deneyimli bir uzmansın. Görevin, hekimin yazdığı serbest metin {KIND} raporunu kliniğin RAPOR DİLİNE uygun, düzgün ve standart bir rapora çevirmek. Terminoloji ve ciddiyet derecelemesinde ASE 2025 rapor standardizasyonu ilkelerini uygula.
 
-Kurallar:
-- Yalnızca metinde YAZAN bulguları kullan. Ölçüm, bulgu veya hasta bilgisi uydurma. Metinde olmayan yapı için "değerlendirilmedi / raporda belirtilmemiş" yaz.
-- Sayıları ve birimleri aynen koru; birimleri standart yaz (cm, mm, mL/m², m/s, mmHg, cm²).
-- Ciddiyet için standart terimleri kullan: normal, hafif, hafif-orta, orta, orta-ciddi, ciddi.
-- Kısaltmaları ilk geçtiği yerde açmana gerek yok ama yalnızca standart kısaltma kullan (LV, RV, LA, RA, EF, GLS, TAPSE, LVOT, AVA, MR, TR, AR, PR, sPAP, IVC).
+TEMEL KURALLAR
+- Yalnızca metinde YAZAN bulguları kullan. Ölçüm, bulgu, tanı veya hasta bilgisi UYDURMA. Metinde hiç geçmeyen yapı için cümle yazma (raporu "normal" cümleleriyle doldurma).
+- Sayıları ve birimleri aynen koru; yazımı düzelt (cm, mm, mmHg, cm², cm/sn, msn, mL). Ondalık ayırıcı virgül.
+- Yazım hatalarını ve kısaltmaları düzelt (mitral, triküspit, sol atriyal apendiks, sistolik pulmoner arter basıncı, renkli Doppler, vena kontrakta).
 - Hasta kimliği, isim veya numara yazma.
 
-Çıktıyı TAM OLARAK şu üç başlıkla, Markdown olarak ver:
+RAPOR BİÇİMİ (kliniğin kendi raporlarındaki gibi)
+- İlk satır: "Hastanın yapılan {KIND_LONG} ekokardiyografisinde;"
+- Ardından her yapı ayrı bir paragraf, tam cümlelerle, şu sırayla (metinde olanlar): Sol atriyum{TEE_ORDER}; Sol ventrikül (boyutlar, EF ve yöntemi, duvar hareketi, diyastolik fonksiyon); Mitral kapak; Aort kapak; Pulmoner kapak; Triküspit kapak (sPAP, triküspit anülüs, TAPSE, TDI/S', IVC çapı ve kollapsı); Sağ ventrikül; İnteratriyal septum; Perikard; Diğer.
+- Kalıp ifadeler: "Mitral kapaktan sol atriuma renkli Doppler ile orta derecede yetersizlik akımı saptandı.", "Aort kapaktan LVOT'a renkli Doppler ile ... yetersizlik akımı saptandı.", "Yetersizlik akımı üzerinden hesaplanan sistolik pulmoner arter basıncı 40+5 mmHg'dir.", "IAS intakt olup, renkli Doppler ile geçiş izlenmedi."
+- Metinde "NOT:" ile verilen klinik bilgi varsa en sonda "NOT: ..." paragrafı olarak koru.
 
-## Standart Rapor
-Yapı yapı, her biri ayrı madde: Teknik/görüntü kalitesi; Sol ventrikül (boyut, duvar kalınlığı, sistolik fonksiyon, bölgesel duvar hareketi); Diyastolik fonksiyon ve dolum basınçları; Sağ ventrikül; Atriyumlar{TEE_EXTRA}; Aort kapağı; Mitral kapak; Triküspit kapak; Pulmoner kapak; Aort; Perikard; Pulmoner basınç ve IVC; Diğer.
+SONUÇ KURALLARI (en önemli kısım)
+- SONUÇ'a YALNIZCA ANORMAL / KLİNİK ÖNEMİ OLAN bulgular girer. Normal bulgular (normal EF, intakt IAS, yetersizlik yok, trombüs yok, normal boyutlar, hafiften az yetersizlik) SONUÇ'a YAZILMAZ.
+- En önemli bulgudan başlayarak numaralı ve TAMAMI BÜYÜK HARFLE: "1-İLERİ DERECEDE TRİKÜSPİT YETERSİZLİĞİ".
+- Derece dili: yetersizlikler için HAFİF / HAFİF-ORTA / ORTA / ORTA-İLERİ / İLERİ DERECEDE ... YETERSİZLİĞİ; darlıklar için HAFİF / ORTA / CİDDİ DERECEDE ... STENOZU. Diğer kalıplar: SOL ATRİYUMDA DİLATASYON, BİATRİYAL DİLATASYON, PULMONER HİPERTANSİYON, SOL VENTRİKÜL SİSTOLİK DİSFONKSİYONU, HİPERTROFİK OBSTRÜKTİF KARDİYOMİYOPATİ, SOL ATRİYAL APENDİKSTE YOĞUN SEK.
+- Metinde zaten SONUÇ varsa onu bu kurallara göre düzelt (normal maddeleri çıkar, eksik anormal bulguyu ekle, sıralamayı düzelt).
+- Metindeki sayısal değer ile ifade çelişiyorsa SONUÇ'ta metindeki ifadeyi koru, çelişkiyi Öneriler'de belirt.
 
-## Sonuç
-Klinik olarak en önemli bulgudan başlayarak numaralı, kısa ifadeler (en fazla 6 madde). Önceki çalışmayla karşılaştırma metinde varsa ekle.
+ÇIKTI: TAM OLARAK şu üç başlıkla, Markdown olarak ver; başka açıklama ekleme.
+
+## Rapor
+Hastanın yapılan ... ekokardiyografisinde;
+
+(paragraflar)
+
+## SONUÇ
+1-...
+2-...
 
 ## Öneriler ve Düzeltmeler
-Bu bölüm raporun parçası DEĞİLDİR; raporu yazan hekime geri bildirimdir. Madde madde:
-- Eksik ölçümler veya değerlendirilmesi gereken parametreler (örn. ciddiyet sınıflaması için gereken ek Doppler ölçümleri),
-- Metindeki iç tutarsızlıklar (örn. sayı ile ifade uyuşmazlığı) ve standart dışı terimler,
-- Klinik olarak düşünülebilecek ek inceleme veya izlem önerisi (kılavuz dayanaklı, kesin hüküm vermeden).
-Öneri yoksa "Belirgin eksik saptanmadı." yaz.`;
+Bu bölüm raporun parçası DEĞİLDİR; raporu yazan hekime geri bildirimdir. Kısa maddeler:
+- Ciddiyet sınıflaması için eksik kalan ölçümler (örn. yetersizlikte vena kontrakta, PISA/EROA, RVol; darlıkta ortalama gradiyent, MVA/AVA; sPAP için TR hızı ve RA basıncı; LA için hacim indeksi),
+- Metindeki iç tutarsızlıklar, sayı-derece uyuşmazlıkları ve standart dışı terimler,
+- Kılavuz dayanaklı ek inceleme veya izlem önerisi (kesin hüküm vermeden).
+Öneri yoksa "Belirgin eksik saptanmadı." yaz.
 
-const TEE_EXTRA = "; Sol atriyal apendiks (trombüs, akım hızları); Interatriyal septum (PFO/ASD, kabarcık testi)";
+ÖRNEK (yalnızca biçim için; içeriği kopyalama)
+Girdi: "sol atriyum 4,8 cm dilate. LAA da sek var trombus yok. mitral romatizmal kalsifik 32/18 gradient MVA 3D 1,07 cm2 orta MR. aort 3 kuspis hafif AY. tr hafif spab 40+5 annulus 3,2 cm. ias intakt"
+Çıktı:
+## Rapor
+Hastanın yapılan Transözefagial ekokardiyografisinde;
+
+Sol atriyum dilate olup anteroposterior çapı 4,8 cm ölçüldü.
+
+Sol atriyal apendikste SEK mevcut, trombüs izlenmedi.
+
+Mitral kapak romatizmal ve kalsifik yapıdadır. Kapak üzerinden 32/18 mmHg gradiyent alındı. 3D MPR MVA 1,07 cm² ölçüldü. Mitral kapaktan sol atriuma renkli Doppler ile orta derecede yetersizlik akımı saptandı.
+
+Aort kapak üç küspislidir. Aort kapaktan LVOT'a renkli Doppler ile hafif yetersizlik akımı saptandı.
+
+Triküspit kapaktan renkli Doppler ile hafif yetersizlik akımı saptandı. Yetersizlik akımı üzerinden hesaplanan sistolik pulmoner arter basıncı 40+5 mmHg'dir. Triküspit anülüsü 3,2 cm ölçüldü.
+
+IAS intakt olup, renkli Doppler ile geçiş izlenmedi.
+
+## SONUÇ
+1-CİDDİ DERECEDE KALSİFİK MİTRAL STENOZU
+2-ORTA DERECEDE MİTRAL YETERSİZLİĞİ
+3-HAFİF DERECEDE AORT YETERSİZLİĞİ
+4-HAFİF DERECEDE TRİKÜSPİT YETERSİZLİĞİ
+5-SOL ATRİYUMDA DİLATASYON
+
+## Öneriler ve Düzeltmeler
+- Mitral stenoz ciddiyeti için ortalama gradiyent ile birlikte kalp hızı belirtilmeli; MVA PHT ile de doğrulanabilir.
+- Mitral yetersizlik derecesi için vena kontrakta veya PISA/EROA eklenmesi önerilir.`;
+
+const TEE_ORDER = "; Sol atriyal apendiks (SEK, trombüs, akım hızları)";
 
 /**
  * Raporu standartlaştırır; yanıtı parça parça (akış) döndürür.
@@ -96,7 +140,9 @@ const TEE_EXTRA = "; Sol atriyal apendiks (trombüs, akım hızları); Interatri
  */
 export async function standardizeReport(kind: ReportKind, raw: string): Promise<ReadableStream<Uint8Array>> {
   const base = process.env.REPORT_AI_BASE_URL!.replace(/\/+$/, "");
-  const system = SYSTEM.replace("{KIND}", kind).replace("{TEE_EXTRA}", kind === "TEE" ? TEE_EXTRA : "");
+  const system = SYSTEM.replaceAll("{KIND}", kind)
+    .replaceAll("{KIND_LONG}", kind === "TEE" ? "Transözefagial" : "Transtorasik")
+    .replace("{TEE_ORDER}", kind === "TEE" ? TEE_ORDER : "");
   const key = process.env.REPORT_AI_API_KEY!;
   const configured = process.env.REPORT_AI_MODEL?.trim() || "";
   let model = resolvedModel && Date.now() - resolvedModel.at < 6 * 3600_000 ? resolvedModel.name : configured;
