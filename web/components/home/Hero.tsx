@@ -1,14 +1,27 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import teamPhoto from "@/public/ekip/ekip.jpg";
 
 // Ana sayfa girişi: klinik ekibimizin fotoğrafı tam ekran.
 // Masaüstünde fotoğraf ekranı kaplar, başlık fotoğrafın boş üst kısmında durur;
 // telefonda fotoğraf tam genişlikte (kimse kırpılmadan) gösterilir, başlık altında yer alır.
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  // Sayfa aşağı kaydırıldıkça fotoğraf ve başlık soluklaşır (eski ana sayfadaki gibi).
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const photoOpacity = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.5], [1, reduce ? 1 : 0]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -120]);
+
   return (
-    <section className="relative -mt-10 mx-[calc(50%-50vw)] bg-slate-950 text-white md:h-[calc(100svh-4rem)] md:min-h-[560px]">
-      <div className="relative aspect-[3/2] w-full md:absolute md:inset-0 md:aspect-auto">
+    <section ref={ref} className="relative -mt-10 overflow-hidden mx-[calc(50%-50vw)] bg-slate-950 text-white md:h-[calc(100svh-4rem)] md:min-h-[560px]">
+      <motion.div style={{ opacity: photoOpacity, scale: photoScale }} className="relative aspect-[3/2] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
         <Image
           src={teamPhoto}
           alt="NEÜ Kardiyoloji Kliniği ekibi"
@@ -22,9 +35,9 @@ export function Hero() {
         {/* Başlığın okunması için üstte ve altta hafif karartma */}
         <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_bottom,rgba(2,6,23,0.72)_0%,rgba(2,6,23,0.25)_32%,transparent_55%,rgba(2,6,23,0.35)_100%)] md:block" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950 to-transparent md:hidden" />
-      </div>
+      </motion.div>
 
-      <div className="relative z-10 px-6 pb-12 pt-6 text-center md:absolute md:inset-x-0 md:top-[7%] md:p-0 md:[text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
+      <motion.div style={{ opacity: textOpacity, y: textY }} className="relative z-10 px-6 pb-12 pt-6 text-center md:absolute md:inset-x-0 md:top-[7%] md:p-0 md:[text-shadow:0_2px_14px_rgba(0,0,0,0.6)]">
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-red-200 sm:text-sm">Necmettin Erbakan Üniversitesi</p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">Kardiyoloji Kliniği</h1>
         <p className="mx-auto mt-4 max-w-xl text-base text-slate-200 sm:text-lg">
@@ -38,7 +51,7 @@ export function Hero() {
             Eğitim
           </Link>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
