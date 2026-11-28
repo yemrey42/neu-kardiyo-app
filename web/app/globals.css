@@ -17,13 +17,13 @@ body {
   42% { transform: scale(1.04); }
   70% { transform: scale(1); }
 }
-.heart-beat path {
+.heart-beat .beat {
   transform-origin: center;
   transform-box: fill-box;
   animation: heartbeat 1.4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .heart-beat path { animation: none; }
+  .heart-beat .beat { animation: none; }
 }
 html { scroll-behavior: smooth; }
 body { overflow-x: hidden; }
