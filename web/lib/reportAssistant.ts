@@ -87,7 +87,11 @@ Bu bölüm raporun parçası DEĞİLDİR; raporu yazan hekime geri bildirimdir. 
 
 const TEE_EXTRA = "; Sol atriyal apendiks (trombüs, akım hızları); Interatriyal septum (PFO/ASD, kabarcık testi)";
 
-export async function standardizeReport(kind: ReportKind, raw: string): Promise<string> {
+/**
+ * Raporu standartlaştırır; yanıtı parça parça (akış) döndürür.
+ * Servis hatası akış başlamadan ReportAiError olarak fırlatılır.
+ */
+export async function standardizeReport(kind: ReportKind, raw: string): Promise<ReadableStream<Uint8Array>> {
   const base = process.env.REPORT_AI_BASE_URL!.replace(/\/+$/, "");
   const system = SYSTEM.replace("{KIND}", kind).replace("{TEE_EXTRA}", kind === "TEE" ? TEE_EXTRA : "");
   const key = process.env.REPORT_AI_API_KEY!;
@@ -98,15 +102,18 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
     if (!model) throw new ReportAiError(404, "Kullanılabilir model bulunamadı.");
     resolvedModel = { name: model, at: Date.now() };
   }
-  let res = await callModel(base, key, model, system, kind, raw);
+  // Gemini'nin "düşünme" süresini kısalt (yanıt hızı için); desteklemeyen servis 400 verirse parametresiz tekrar dene.
+  const effort = process.env.REPORT_AI_REASONING ?? (base.includes("googleapis.com") ? "low" : "");
+  let res = await callModel(base, key, model, system, kind, raw, effort);
+  if (res.status === 400 && effort) res = await callModel(base, key, model, system, kind, raw, "");
   if (res.status === 404) {
     const alt = await pickModel(base, key);
     if (alt && alt !== model) {
       resolvedModel = { name: alt, at: Date.now() };
-      res = await callModel(base, key, alt, system, kind, raw);
+      res = await callModel(base, key, alt, system, kind, raw, effort);
     }
   }
-  if (!res.ok) {
+  if (!res.ok || !res.body) {
     const body = await res.text().catch(() => "");
     let detail = body;
     try {
@@ -116,25 +123,48 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
     } catch {}
     throw new ReportAiError(res.status, String(detail).replace(/AIza[\w-]{20,}/g, "[anahtar]").slice(0, 300));
   }
-  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  const out = data.choices?.[0]?.message?.content?.trim();
-  if (!out) throw new Error("Yapay zekâ servisinden boş yanıt geldi.");
-  return out;
+  return sseToText(res.body);
 }
 
-function callModel(base: string, key: string, model: string, system: string, kind: ReportKind, raw: string) {
+/** OpenAI uyumlu SSE akışını ("data: {...}") düz metin parçalarına çevirir. */
+function sseToText(body: ReadableStream<Uint8Array>): ReadableStream<Uint8Array> {
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  let buffer = "";
+  return body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        buffer += decoder.decode(chunk, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          const m = line.match(/^data:\s*(.*)$/);
+          if (!m || m[1] === "[DONE]") continue;
+          try {
+            const delta = JSON.parse(m[1])?.choices?.[0]?.delta?.content;
+            if (typeof delta === "string" && delta) controller.enqueue(encoder.encode(delta));
+          } catch {}
+        }
+      },
+    }),
+  );
+}
+
+function callModel(base: string, key: string, model: string, system: string, kind: ReportKind, raw: string, effort: string) {
   return fetch(`${base}/chat/completions`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
     body: JSON.stringify({
       model,
       temperature: 0.2,
+      stream: true,
+      ...(effort ? { reasoning_effort: effort } : {}),
       messages: [
         { role: "system", content: system },
         { role: "user", content: `${kind} raporu:\n"""\n${raw}\n"""` },
       ],
     }),
     cache: "no-store",
-    signal: AbortSignal.timeout(55_000),
+    signal: AbortSignal.timeout(110_000),
   });
 }

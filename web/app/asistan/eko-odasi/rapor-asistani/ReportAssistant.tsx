@@ -25,10 +25,22 @@ export function ReportAssistant({ ready }: { ready: boolean }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind, text }),
       });
-      const data = (await res.json().catch(() => ({}))) as { result?: string; removed?: number; error?: string };
-      if (!res.ok || !data.result) throw new Error(data.error || "Bir sorun oluştu.");
-      setResult(data.result);
-      setRemoved(data.removed ?? 0);
+      if (!res.ok || !res.body) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || "Bir sorun oluştu.");
+      }
+      setRemoved(Number(res.headers.get("X-Removed-Identifiers") ?? 0));
+      // Yanıt geldikçe ekrana yaz.
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let out = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        out += decoder.decode(value, { stream: true });
+        setResult(out);
+      }
+      if (!out.trim()) throw new Error("Yapay zekâ servisinden boş yanıt geldi; tekrar deneyin.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Bir sorun oluştu.");
     } finally {
@@ -84,12 +96,12 @@ export function ReportAssistant({ ready }: { ready: boolean }) {
       </section>
 
       <section className="min-h-[300px] rounded-2xl border border-slate-200 bg-white p-5">
-        {busy && <Skeleton />}
+        {busy && !result && <Skeleton />}
         {!busy && !result && <p className="text-sm text-slate-400">Standart rapor burada görünecek.</p>}
         {result && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" onClick={copy} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:border-brand">
+              <button type="button" onClick={copy} disabled={busy} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:border-brand">
                 {copied ? "Kopyalandı ✓" : "Raporu kopyala"}
               </button>
               {removed > 0 && <span className="text-xs text-slate-500">{removed} kimlik bilgisi gönderilmeden silindi.</span>}

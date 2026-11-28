@@ -1,7 +1,7 @@
 import { currentUserEmail } from "@/lib/supabaseServer";
 import { MAX_INPUT, ReportAiError, reportAiConfigured, scrubIdentifiers, standardizeReport, type ReportKind } from "@/lib/reportAssistant";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 // Kullanıcı başına basit hız sınırı (sunucu örneği içinde): dakikada 6 istek.
 const hits = new Map<string, number[]>();
@@ -34,8 +34,14 @@ export async function POST(request: Request) {
 
   const { text, removed } = scrubIdentifiers(raw);
   try {
-    const result = await standardizeReport(kind, text);
-    return json(200, { result, removed });
+    const stream = await standardizeReport(kind, text);
+    return new Response(stream, {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Removed-Identifiers": String(removed),
+      },
+    });
   } catch (e) {
     console.error("[eko-rapor]", e);
     if (e instanceof ReportAiError) {
