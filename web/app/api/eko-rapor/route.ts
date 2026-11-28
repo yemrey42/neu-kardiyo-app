@@ -1,5 +1,5 @@
 import { currentUserEmail } from "@/lib/supabaseServer";
-import { MAX_INPUT, reportAiConfigured, scrubIdentifiers, standardizeReport, type ReportKind } from "@/lib/reportAssistant";
+import { MAX_INPUT, ReportAiError, reportAiConfigured, scrubIdentifiers, standardizeReport, type ReportKind } from "@/lib/reportAssistant";
 
 export const maxDuration = 60;
 
@@ -38,6 +38,20 @@ export async function POST(request: Request) {
     return json(200, { result, removed });
   } catch (e) {
     console.error("[eko-rapor]", e);
-    return json(502, { error: "Yapay zekâ servisine ulaşılamadı. Biraz sonra tekrar deneyin." });
+    if (e instanceof ReportAiError) {
+      const hint =
+        e.status === 429
+          ? "Ücretsiz kullanım sınırı doldu; biraz sonra tekrar deneyin."
+          : e.status === 404
+            ? "Model adı bulunamadı (REPORT_AI_MODEL)."
+            : e.status === 400 || e.status === 401 || e.status === 403
+              ? "API anahtarı veya ayarlar hatalı olabilir."
+              : "Servis şu an yanıt vermiyor.";
+      return json(502, { error: `${hint} (Servis yanıtı ${e.status}: ${e.detail})` });
+    }
+    const timeout = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
+    return json(502, {
+      error: timeout ? "Yapay zekâ servisi zamanında yanıt vermedi; tekrar deneyin." : `Yapay zekâ servisine ulaşılamadı (${e instanceof Error ? e.message : "bilinmeyen hata"}).`,
+    });
   }
 }

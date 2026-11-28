@@ -8,6 +8,16 @@ import "server-only";
 //   REPORT_AI_MODEL     örn. gemini-2.5-flash
 
 export type ReportKind = "TTE" | "TEE";
+
+/** Servisin döndürdüğü hata (durum kodu ve kısa açıklama; anahtar içermez). */
+export class ReportAiError extends Error {
+  constructor(
+    public status: number,
+    public detail: string,
+  ) {
+    super(`Yapay zekâ servisi ${status}: ${detail}`);
+  }
+}
 export const MAX_INPUT = 12000;
 
 export function reportAiConfigured() {
@@ -78,8 +88,14 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
     signal: AbortSignal.timeout(55_000),
   });
   if (!res.ok) {
-    const detail = (await res.text().catch(() => "")).slice(0, 300);
-    throw new Error(`Yapay zekâ servisi ${res.status} döndü. ${detail}`);
+    const body = await res.text().catch(() => "");
+    let detail = body;
+    try {
+      const j = JSON.parse(body);
+      const e = Array.isArray(j) ? j[0]?.error : j?.error;
+      detail = e?.message ?? body;
+    } catch {}
+    throw new ReportAiError(res.status, String(detail).replace(/AIza[\w-]{20,}/g, "[anahtar]").slice(0, 300));
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   const out = data.choices?.[0]?.message?.content?.trim();
