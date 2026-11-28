@@ -1,16 +1,10 @@
 import Link from "next/link";
-import { news, studies, educationTools } from "@/lib/content";
-import { JOURNALS } from "@/lib/pubmed";
+import { news } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Hero } from "@/components/home/Hero";
 import { ModuleStory } from "@/components/home/ModuleStory";
 import { Reveal } from "@/components/home/Reveal";
-
-const facts = [
-  { value: String(JOURNALS.length), label: "dergi her gün otomatik takip ediliyor" },
-  { value: String(studies.length), label: "yürüyen klinik çalışma" },
-  { value: String(educationTools.length), label: "simülasyon ve hesaplayıcı" },
-];
+import { PhotoStrip } from "@/components/home/PhotoStrip";
 
 export default function Home() {
   return (
@@ -23,14 +17,6 @@ export default function Home() {
             Kliniğimizin bilgisi, ekibimiz ve öğrencilerimiz için tek adreste.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-8 sm:grid-cols-3">
-          {facts.map((f, i) => (
-            <Reveal key={f.label} delay={i * 0.12}>
-              <p className="text-6xl font-bold text-brand">{f.value}</p>
-              <p className="mt-2 text-slate-600">{f.label}</p>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       <ModuleStory />
@@ -55,6 +41,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <PhotoStrip />
     </div>
   );
 }
