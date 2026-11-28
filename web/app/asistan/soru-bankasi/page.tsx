@@ -16,7 +16,7 @@ export default async function QuestionBankPage() {
   return (
     <>
       <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
-      <PageTitle
+      <PageTitle tone="violet"
         title="Teorik Soru Bankası"
         desc={`${questions.length} soru, ${cats} konu. Pratikte kalp modelinden yapı seçerek çöz, sınavda süreye karşı yarış, seride rekorunu kır.`}
       />

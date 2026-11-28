@@ -41,7 +41,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-12">
-      <PageTitle
+      <PageTitle tone="teal"
         title="Literatürden Güncel Gelişmeler"
         desc="Önde gelen kardiyoloji dergilerinde son 14 günde yayımlanan makaleler PubMed'den her gün otomatik güncellenir."
       />

@@ -16,7 +16,7 @@ export default async function DopplerPage() {
   return (
     <>
       <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
-      <PageTitle
+      <PageTitle tone="sky"
         title="Doppler Hemodinami Soruları"
         desc={`${questions.length} görüntülü soru. Doppler kayıtlarını yorumla, açıklamayla karşılaştır.`}
       />

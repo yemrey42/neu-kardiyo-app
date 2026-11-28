@@ -14,11 +14,11 @@ export default async function ImagingPage() {
       <Link href="/asistan" className="text-sm text-brand">
         ← Asistanlar İçin
       </Link>
-      <PageTitle title="Ekokardiyografi Odası" desc="Ekokardiyografi eğitim modülleri ve araçları." />
+      <PageTitle tone="emerald" title="Ekokardiyografi Odası" desc="Ekokardiyografi eğitim modülleri ve araçları." />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/asistan/eko-odasi/rapor-asistani"
-          className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+          className="group rounded-2xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
         >
           <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">Yapay zekâ aracı</p>
           <h2 className="mt-1 text-xl font-semibold text-slate-900">TTE/TEE Rapor Asistanı</h2>
@@ -29,7 +29,7 @@ export default async function ImagingPage() {
           <Link
             key={m.slug}
             href={`/asistan/eko-odasi/${m.slug}`}
-            className="group rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+            className="group rounded-2xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
           >
             <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{m.kind}</p>
             <h2 className="mt-1 text-xl font-semibold text-slate-900">{m.title}</h2>

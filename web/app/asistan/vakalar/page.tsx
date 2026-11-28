@@ -15,7 +15,7 @@ export default async function CasesPage() {
   return (
     <>
       <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
-      <PageTitle
+      <PageTitle tone="rose"
         title="Kliniğimizden Vakalar"
         desc="Kliniğimizde karşılaştığımız vakaların görüntü ve videoları. Önce kendi yorumunu yap, sonra cevabı ve açıklamayı aç."
       />
