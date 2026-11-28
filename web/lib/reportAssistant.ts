@@ -1,0 +1,88 @@
+import "server-only";
+
+// TTE/TEE rapor asistanı: serbest metin eko raporunu yapay zekâ API'siyle standart biçime çevirir.
+// Sağlayıcıdan bağımsızdır: OpenAI uyumlu "chat/completions" uç noktası sunan her servis çalışır
+// (Google Gemini, Groq, OpenRouter, Mistral ...). Hangi servis kullanılacağı yalnızca ortam değişkenleriyle seçilir:
+//   REPORT_AI_BASE_URL  örn. https://generativelanguage.googleapis.com/v1beta/openai
+//   REPORT_AI_API_KEY   servisin API anahtarı (yalnızca sunucuda; tarayıcıya gitmez)
+//   REPORT_AI_MODEL     örn. gemini-2.5-flash
+
+export type ReportKind = "TTE" | "TEE";
+export const MAX_INPUT = 12000;
+
+export function reportAiConfigured() {
+  return !!(process.env.REPORT_AI_BASE_URL && process.env.REPORT_AI_API_KEY && process.env.REPORT_AI_MODEL);
+}
+
+/** Yapıştırılan metinden kimlik bilgisi olabilecek kalıpları çıkarır (yapay zekâya gitmeden önce). */
+export function scrubIdentifiers(text: string): { text: string; removed: number } {
+  let removed = 0;
+  const rep = (re: RegExp, label: string) => {
+    text = text.replace(re, (_m, g1?: string) => {
+      removed++;
+      return label.replace("$1", typeof g1 === "string" ? g1 : "");
+    });
+  };
+  // Ad/soyad, TC, protokol vb. etiketli satırlar: etiketten sonrasını sil.
+  rep(
+    /^(\s*(?:hasta\s*(?:ad[ıi]|ismi)|ad[ıi]?\s*soyad[ıi]?|ad\s*-\s*soyad|isim|t\.?\s*c\.?(?:\s*kimlik)?(?:\s*no)?|kimlik\s*no|protokol\s*(?:no)?|dosya\s*(?:no)?|hasta\s*no|barkod|telefon|tel|adres|doğum\s*tarihi|d\.?\s*tarihi)\s*[:：]).*$/gim,
+    "$1 [silindi]",
+  );
+  rep(/\b[1-9]\d{10}\b/g, "[kimlik no silindi]"); // TC kimlik no (11 hane)
+  rep(/(?:\+?90[\s-]?)?\(?0?5\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/g, "[telefon silindi]");
+  rep(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-posta silindi]");
+  return { text, removed };
+}
+
+const SYSTEM = `Sen deneyimli bir ekokardiyografi uzmanısın ve Türkçe yazıyorsun. Görevin, kliniğin serbest metin {KIND} raporunu ASE 2025 "Guidelines for the Standardization of Adult Echocardiography Reporting" ilkelerine uygun, standart ve kısa bir rapora çevirmek.
+
+Kurallar:
+- Yalnızca metinde YAZAN bulguları kullan. Ölçüm, bulgu veya hasta bilgisi uydurma. Metinde olmayan yapı için "değerlendirilmedi / raporda belirtilmemiş" yaz.
+- Sayıları ve birimleri aynen koru; birimleri standart yaz (cm, mm, mL/m², m/s, mmHg, cm²).
+- Ciddiyet için standart terimleri kullan: normal, hafif, hafif-orta, orta, orta-ciddi, ciddi.
+- Kısaltmaları ilk geçtiği yerde açmana gerek yok ama yalnızca standart kısaltma kullan (LV, RV, LA, RA, EF, GLS, TAPSE, LVOT, AVA, MR, TR, AR, PR, sPAP, IVC).
+- Hasta kimliği, isim veya numara yazma.
+
+Çıktıyı TAM OLARAK şu üç başlıkla, Markdown olarak ver:
+
+## Standart Rapor
+Yapı yapı, her biri ayrı madde: Teknik/görüntü kalitesi; Sol ventrikül (boyut, duvar kalınlığı, sistolik fonksiyon, bölgesel duvar hareketi); Diyastolik fonksiyon ve dolum basınçları; Sağ ventrikül; Atriyumlar{TEE_EXTRA}; Aort kapağı; Mitral kapak; Triküspit kapak; Pulmoner kapak; Aort; Perikard; Pulmoner basınç ve IVC; Diğer.
+
+## Sonuç
+Klinik olarak en önemli bulgudan başlayarak numaralı, kısa ifadeler (en fazla 6 madde). Önceki çalışmayla karşılaştırma metinde varsa ekle.
+
+## Öneriler ve Düzeltmeler
+Bu bölüm raporun parçası DEĞİLDİR; raporu yazan hekime geri bildirimdir. Madde madde:
+- Eksik ölçümler veya değerlendirilmesi gereken parametreler (örn. ciddiyet sınıflaması için gereken ek Doppler ölçümleri),
+- Metindeki iç tutarsızlıklar (örn. sayı ile ifade uyuşmazlığı) ve standart dışı terimler,
+- Klinik olarak düşünülebilecek ek inceleme veya izlem önerisi (kılavuz dayanaklı, kesin hüküm vermeden).
+Öneri yoksa "Belirgin eksik saptanmadı." yaz.`;
+
+const TEE_EXTRA = "; Sol atriyal apendiks (trombüs, akım hızları); Interatriyal septum (PFO/ASD, kabarcık testi)";
+
+export async function standardizeReport(kind: ReportKind, raw: string): Promise<string> {
+  const base = process.env.REPORT_AI_BASE_URL!.replace(/\/+$/, "");
+  const system = SYSTEM.replace("{KIND}", kind).replace("{TEE_EXTRA}", kind === "TEE" ? TEE_EXTRA : "");
+  const res = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.REPORT_AI_API_KEY}` },
+    body: JSON.stringify({
+      model: process.env.REPORT_AI_MODEL,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: `${kind} raporu:\n"""\n${raw}\n"""` },
+      ],
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(55_000),
+  });
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 300);
+    throw new Error(`Yapay zekâ servisi ${res.status} döndü. ${detail}`);
+  }
+  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+  const out = data.choices?.[0]?.message?.content?.trim();
+  if (!out) throw new Error("Yapay zekâ servisinden boş yanıt geldi.");
+  return out;
+}
