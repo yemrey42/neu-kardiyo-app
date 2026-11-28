@@ -3,12 +3,12 @@
 export type Tone = "teal" | "amber" | "emerald" | "violet" | "sky" | "rose";
 
 const TONES: Record<Tone, { panel: string; bar: string }> = {
-  teal: { panel: "from-teal-50 via-cyan-50/50 border-teal-100", bar: "bg-teal-500" },
-  amber: { panel: "from-amber-50 via-orange-50/40 border-amber-100", bar: "bg-amber-500" },
-  emerald: { panel: "from-emerald-50 via-green-50/40 border-emerald-100", bar: "bg-emerald-500" },
-  violet: { panel: "from-violet-50 via-fuchsia-50/30 border-violet-100", bar: "bg-violet-500" },
-  sky: { panel: "from-sky-50 via-blue-50/40 border-sky-100", bar: "bg-sky-500" },
-  rose: { panel: "from-rose-50 via-red-50/30 border-rose-100", bar: "bg-brand" },
+  teal: { panel: "from-teal-100 via-cyan-50 border-teal-200", bar: "bg-teal-500" },
+  amber: { panel: "from-amber-100 via-orange-50 border-amber-200", bar: "bg-amber-500" },
+  emerald: { panel: "from-emerald-100 via-green-50 border-emerald-200", bar: "bg-emerald-500" },
+  violet: { panel: "from-violet-100 via-fuchsia-50/60 border-violet-200", bar: "bg-violet-500" },
+  sky: { panel: "from-sky-100 via-blue-50 border-sky-200", bar: "bg-sky-500" },
+  rose: { panel: "from-rose-100 via-red-50/60 border-rose-200", bar: "bg-brand" },
 };
 
 export function PageTitle({ title, desc, tone }: { title: string; desc?: string; tone?: Tone }) {

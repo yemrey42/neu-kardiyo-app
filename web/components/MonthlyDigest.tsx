@@ -16,7 +16,7 @@ function IssueItems({ items }: { items: Item[] }) {
   return (
     <ul className="space-y-3">
       {items.map((it) => (
-        <li key={it.title} className="rounded-xl bg-white/80 p-4 shadow-sm ring-1 ring-teal-100">
+        <li key={it.title} className="rounded-xl bg-white/80 p-4 shadow-sm ring-1 ring-teal-200">
           <span className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${CATEGORY_STYLE[it.category] ?? "bg-slate-100 text-slate-600"}`}>
             {it.category}
           </span>
@@ -36,7 +36,7 @@ export function MonthlyDigest() {
   if (issues.length === 0) return null;
   const [latest, ...older] = issues;
   return (
-    <section className="overflow-hidden rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 to-cyan-50/60 p-6 shadow-md shadow-teal-900/5">
+    <section className="overflow-hidden rounded-2xl border border-teal-300 bg-gradient-to-b from-teal-100 to-cyan-50 p-6 shadow-md shadow-teal-900/5">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">Aylık özet</p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
         Önemli gelişmeler <span className="text-teal-700">· {latest.title}</span>

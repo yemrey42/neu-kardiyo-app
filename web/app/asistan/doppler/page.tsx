@@ -15,7 +15,7 @@ export default async function DopplerPage() {
   const questions = origin === "google" ? bySection(all, "doppler") : [];
   return (
     <>
-      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
+      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistan Odası</Link>
       <PageTitle tone="sky"
         title="Doppler Hemodinami Soruları"
         desc={`${questions.length} görüntülü soru. Doppler kayıtlarını yorumla, açıklamayla karşılaştır.`}

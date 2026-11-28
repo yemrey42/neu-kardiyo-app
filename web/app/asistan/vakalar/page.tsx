@@ -14,7 +14,7 @@ export default async function CasesPage() {
   const cases = origin === "google" ? bySection(questions, "neu").map(questionToCase).reverse() : [];
   return (
     <>
-      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
+      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistan Odası</Link>
       <PageTitle tone="rose"
         title="Kliniğimizden Vakalar"
         desc="Kliniğimizde karşılaştığımız vakaların görüntü ve videoları. Önce kendi yorumunu yap, sonra cevabı ve açıklamayı aç."

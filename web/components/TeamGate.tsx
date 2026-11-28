@@ -30,7 +30,7 @@ export function TeamGate({
   );
 }
 
-/** Asistanlar İçin bölümündeki girişli sayfalar için. */
+/** Asistan Odası ve Ekokardiyografi Odası'ndaki girişli sayfalar için. */
 export function AssistantGate({ next, title }: { next: string; title: string }) {
   return (
     <TeamGate

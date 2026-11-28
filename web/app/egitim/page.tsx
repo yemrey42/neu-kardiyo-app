@@ -17,7 +17,7 @@ export default function EducationPage() {
           <Link
             key={t.slug}
             href={`/egitim/${t.slug}`}
-            className="group rounded-2xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50/70 p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
+            className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
           >
             <p className="text-xs font-medium uppercase tracking-wide text-brand">{t.kind}</p>
             <h2 className="mt-1 text-lg font-semibold">{t.title}</h2>

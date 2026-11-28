@@ -15,7 +15,7 @@ export default async function QuestionBankPage() {
   const cats = new Set(questions.map((q) => q.category)).size;
   return (
     <>
-      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistanlar İçin</Link>
+      <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistan Odası</Link>
       <PageTitle tone="violet"
         title="Teorik Soru Bankası"
         desc={`${questions.length} soru, ${cats} konu. Pratikte kalp modelinden yapı seçerek çöz, sınavda süreye karşı yarış, seride rekorunu kır.`}

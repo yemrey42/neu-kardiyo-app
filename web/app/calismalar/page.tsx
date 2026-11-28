@@ -21,7 +21,7 @@ export default async function StudiesPage() {
           <Link
             key={s.slug}
             href={`/calismalar/${s.slug}`}
-            className="rounded-xl border border-sky-100 bg-gradient-to-br from-white to-sky-50/70 p-5 hover:border-sky-300"
+            className="rounded-xl border border-sky-200 bg-gradient-to-br from-white to-sky-100/80 p-5 hover:border-sky-300"
           >
             <p className="text-xs font-medium uppercase tracking-wide text-brand">{s.area}</p>
             <h2 className="mt-1 font-semibold">{s.title}</h2>

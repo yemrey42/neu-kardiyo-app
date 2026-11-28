@@ -9,10 +9,10 @@ import { ReportAssistant } from "./ReportAssistant";
 export const metadata: Metadata = { title: "TTE/TEE Rapor Asistanı" };
 
 export default async function ReportAssistantPage() {
-  if (!(await currentUserEmail())) return <AssistantGate next="/asistan/eko-odasi/rapor-asistani" title="TTE/TEE Rapor Asistanı" />;
+  if (!(await currentUserEmail())) return <AssistantGate next="/eko-odasi/rapor-asistani" title="TTE/TEE Rapor Asistanı" />;
   return (
     <>
-      <Link href="/asistan/eko-odasi" className="text-sm text-brand">
+      <Link href="/eko-odasi" className="text-sm text-brand">
         ← Ekokardiyografi Odası
       </Link>
       <PageTitle tone="emerald" title="TTE/TEE Rapor Asistanı" desc="Rapor metnini yapıştır; standart rapor, sonuç ve öneriler hazırlansın." />

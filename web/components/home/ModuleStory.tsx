@@ -51,16 +51,16 @@ const Checklist = () => (
 );
 
 const items: Item[] = [
-  { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-50/60",
+  { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-100/70",
     text: "Önde gelen kardiyoloji dergilerindeki yeni yayınlar PubMed'den her gün otomatik olarak listelenir. Kliniğimizin yayınları ayrı bir bölümde.",
     visual: <Pages /> },
-  { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-50/60",
+  { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-100/70",
     text: "Kateterizasyon ve transseptal ponksiyon simülasyonları, hemodinami hesaplayıcısı ve görsel diyastolik fonksiyon modülü.",
     visual: <Monitor /> },
-  { href: "/asistan/soru-bankasi", title: "Soru bankası", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-50/60",
+  { href: "/asistan/soru-bankasi", title: "Soru bankası", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-100/70",
     text: "Kategorilere ayrılmış sorular, anında geri bildirim ve kaynaklı açıklamalar.",
     visual: <Checklist /> },
-  { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50", wash: "bg-rose-50/60",
+  { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
     text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için anonim veri girişi.",
     visual: <Bars /> },
 ];

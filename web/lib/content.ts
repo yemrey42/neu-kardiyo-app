@@ -87,7 +87,7 @@ export const educationTools: EducationTool[] = [
   },
 ];
 
-// Asistanlar İçin › Ekokardiyografi Odası: teorik görüntüleme modülleri (public/moduller/*.html).
+// Ekokardiyografi Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html).
 export const imagingModules: EducationTool[] = [
   {
     slug: "eko-raporlama-artefakt",
