@@ -46,8 +46,8 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
         desc="Önde gelen kardiyoloji dergilerinde son 14 günde yayımlanan makaleler PubMed'den her gün otomatik güncellenir."
       />
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
-        <div className="space-y-12">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="order-2 space-y-12 lg:order-1">
           <section>
             <h2 className="mb-4 text-xl font-semibold">Yeni yayınlar</h2>
             <nav className="mb-4 flex flex-wrap gap-2 text-sm">
@@ -84,7 +84,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+        <aside className="order-1 lg:order-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
           <MonthlyDigest />
         </aside>
       </div>
