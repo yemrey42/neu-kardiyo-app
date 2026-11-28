@@ -5,7 +5,7 @@ import "server-only";
 // (Google Gemini, Groq, OpenRouter, Mistral ...). Hangi servis kullanılacağı yalnızca ortam değişkenleriyle seçilir:
 //   REPORT_AI_BASE_URL  örn. https://generativelanguage.googleapis.com/v1beta/openai
 //   REPORT_AI_API_KEY   servisin API anahtarı (yalnızca sunucuda; tarayıcıya gitmez)
-//   REPORT_AI_MODEL     örn. gemini-2.5-flash
+//   REPORT_AI_MODEL     örn. gemini-flash-latest (boş bırakılabilir; emekli model 404 verirse otomatik seçilir)
 
 export type ReportKind = "TTE" | "TEE";
 
@@ -21,7 +21,24 @@ export class ReportAiError extends Error {
 export const MAX_INPUT = 12000;
 
 export function reportAiConfigured() {
-  return !!(process.env.REPORT_AI_BASE_URL && process.env.REPORT_AI_API_KEY && process.env.REPORT_AI_MODEL);
+  return !!(process.env.REPORT_AI_BASE_URL && process.env.REPORT_AI_API_KEY);
+}
+
+// Model adı servis tarafında emekliye ayrılırsa (404) servisin model listesinden en uygun "flash"
+// modeli seçilir ve bir süre hatırlanır. REPORT_AI_MODEL boşsa da aynı şekilde seçilir.
+let resolvedModel: { name: string; at: number } | null = null;
+
+async function pickModel(base: string, key: string): Promise<string | null> {
+  const res = await fetch(`${base}/models`, { headers: { Authorization: `Bearer ${key}` }, cache: "no-store" });
+  if (!res.ok) return null;
+  const data = (await res.json()) as { data?: { id?: string }[] };
+  const ids = (data.data ?? []).map((m) => String(m.id ?? "").replace(/^models\//, "")).filter(Boolean);
+  const usable = ids.filter((id) => /flash/i.test(id) && !/lite|image|tts|audio|live|embed|think|exp/i.test(id));
+  if (usable.includes("gemini-flash-latest")) return "gemini-flash-latest";
+  const version = (id: string) => parseFloat(id.match(/(\d+(?:\.\d+)?)/)?.[1] ?? "0");
+  const stable = usable.filter((id) => !/preview/i.test(id));
+  const pool = (stable.length ? stable : usable).sort((a, b) => version(b) - version(a) || a.length - b.length);
+  return pool[0] ?? null;
 }
 
 /** Yapıştırılan metinden kimlik bilgisi olabilecek kalıpları çıkarır (yapay zekâya gitmeden önce). */
@@ -73,20 +90,22 @@ const TEE_EXTRA = "; Sol atriyal apendiks (trombüs, akım hızları); Interatri
 export async function standardizeReport(kind: ReportKind, raw: string): Promise<string> {
   const base = process.env.REPORT_AI_BASE_URL!.replace(/\/+$/, "");
   const system = SYSTEM.replace("{KIND}", kind).replace("{TEE_EXTRA}", kind === "TEE" ? TEE_EXTRA : "");
-  const res = await fetch(`${base}/chat/completions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.REPORT_AI_API_KEY}` },
-    body: JSON.stringify({
-      model: process.env.REPORT_AI_MODEL,
-      temperature: 0.2,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: `${kind} raporu:\n"""\n${raw}\n"""` },
-      ],
-    }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(55_000),
-  });
+  const key = process.env.REPORT_AI_API_KEY!;
+  const configured = process.env.REPORT_AI_MODEL?.trim() || "";
+  let model = resolvedModel && Date.now() - resolvedModel.at < 6 * 3600_000 ? resolvedModel.name : configured;
+  if (!model) {
+    model = (await pickModel(base, key)) ?? "";
+    if (!model) throw new ReportAiError(404, "Kullanılabilir model bulunamadı.");
+    resolvedModel = { name: model, at: Date.now() };
+  }
+  let res = await callModel(base, key, model, system, kind, raw);
+  if (res.status === 404) {
+    const alt = await pickModel(base, key);
+    if (alt && alt !== model) {
+      resolvedModel = { name: alt, at: Date.now() };
+      res = await callModel(base, key, alt, system, kind, raw);
+    }
+  }
   if (!res.ok) {
     const body = await res.text().catch(() => "");
     let detail = body;
@@ -101,4 +120,21 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
   const out = data.choices?.[0]?.message?.content?.trim();
   if (!out) throw new Error("Yapay zekâ servisinden boş yanıt geldi.");
   return out;
+}
+
+function callModel(base: string, key: string, model: string, system: string, kind: ReportKind, raw: string) {
+  return fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: `${kind} raporu:\n"""\n${raw}\n"""` },
+      ],
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(55_000),
+  });
 }
