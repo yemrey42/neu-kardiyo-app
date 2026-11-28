@@ -28,17 +28,20 @@ export function reportAiConfigured() {
 // modeli seçilir ve bir süre hatırlanır. REPORT_AI_MODEL boşsa da aynı şekilde seçilir.
 let resolvedModel: { name: string; at: number } | null = null;
 
-async function pickModel(base: string, key: string): Promise<string | null> {
-  const res = await fetch(`${base}/models`, { headers: { Authorization: `Bearer ${key}` }, cache: "no-store" });
-  if (!res.ok) return null;
+async function rankModels(base: string, key: string): Promise<string[]> {
+  const res = await fetch(`${base}/models`, { headers: { Authorization: `Bearer ${key}` }, cache: "no-store" }).catch(() => null);
+  if (!res?.ok) return [];
   const data = (await res.json()) as { data?: { id?: string }[] };
   const ids = (data.data ?? []).map((m) => String(m.id ?? "").replace(/^models\//, "")).filter(Boolean);
-  const usable = ids.filter((id) => /flash/i.test(id) && !/lite|image|tts|audio|live|embed|think|exp/i.test(id));
-  if (usable.includes("gemini-flash-latest")) return "gemini-flash-latest";
+  const usable = ids.filter((id) => /flash/i.test(id) && !/image|tts|audio|live|embed|think|exp/i.test(id));
   const version = (id: string) => parseFloat(id.match(/(\d+(?:\.\d+)?)/)?.[1] ?? "0");
-  const stable = usable.filter((id) => !/preview/i.test(id));
-  const pool = (stable.length ? stable : usable).sort((a, b) => version(b) - version(a) || a.length - b.length);
-  return pool[0] ?? null;
+  // Sıra: takma ad (latest) > kararlı flash (yeni sürüm önce) > önizleme flash > flash-lite.
+  const score = (id: string) => (/latest/.test(id) ? 0 : 1) + (/preview/.test(id) ? 2 : 0) + (/lite/.test(id) ? 4 : 0);
+  return usable.sort((a, b) => score(a) - score(b) || version(b) - version(a) || a.length - b.length);
+}
+
+async function pickModel(base: string, key: string): Promise<string | null> {
+  return (await rankModels(base, key))[0] ?? null;
 }
 
 /** Yapıştırılan metinden kimlik bilgisi olabilecek kalıpları çıkarır (yapay zekâya gitmeden önce). */
@@ -104,13 +107,31 @@ export async function standardizeReport(kind: ReportKind, raw: string): Promise<
   }
   // Gemini'nin "düşünme" süresini kısalt (yanıt hızı için); desteklemeyen servis 400 verirse parametresiz tekrar dene.
   const effort = process.env.REPORT_AI_REASONING ?? (base.includes("googleapis.com") ? "low" : "");
-  let res = await callModel(base, key, model, system, kind, raw, effort);
-  if (res.status === 400 && effort) res = await callModel(base, key, model, system, kind, raw, "");
-  if (res.status === 404) {
-    const alt = await pickModel(base, key);
-    if (alt && alt !== model) {
-      resolvedModel = { name: alt, at: Date.now() };
-      res = await callModel(base, key, alt, system, kind, raw, effort);
+  let useEffort = effort;
+  const attempt = async (m: string) => {
+    let r = await callModel(base, key, m, system, kind, raw, useEffort);
+    if (r.status === 400 && useEffort) {
+      useEffort = "";
+      r = await callModel(base, key, m, system, kind, raw, "");
+    }
+    return r;
+  };
+  let res = await attempt(model);
+  // Model kapalıysa (404) veya yoğun/kotası dolmuşsa (429, 500, 503) listeden sıradaki modele geç (en fazla 3 deneme).
+  const firstStatus = res.status;
+  if ([404, 429, 500, 503].includes(firstStatus)) {
+    const tried = new Set([model]);
+    for (const alt of await rankModels(base, key)) {
+      if (tried.size >= 4) break;
+      if (tried.has(alt)) continue;
+      tried.add(alt);
+      res = await attempt(alt);
+      if (res.ok) {
+        // Kapalı modelin yerine kalıcı olarak geç; yoğunlukta yalnızca 10 dk.
+        resolvedModel = { name: alt, at: Date.now() - (firstStatus === 404 ? 0 : 6 * 3600_000 - 10 * 60_000) };
+        break;
+      }
+      if (![404, 429, 500, 503].includes(res.status)) break;
     }
   }
   if (!res.ok || !res.body) {
