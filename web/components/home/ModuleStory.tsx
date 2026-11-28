@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 
-type Item = { href: string; title: string; text: string; accent: string; visual: React.ReactNode };
+type Item = { href: string; title: string; text: string; accent: string; wash: string; visual: React.ReactNode };
 
 const Bars = () => (
   <svg viewBox="0 0 200 140" className="h-full w-full">
@@ -51,16 +51,16 @@ const Checklist = () => (
 );
 
 const items: Item[] = [
-  { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50",
+  { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-100/70",
     text: "Önde gelen kardiyoloji dergilerindeki yeni yayınlar PubMed'den her gün otomatik olarak listelenir. Kliniğimizin yayınları ayrı bir bölümde.",
     visual: <Pages /> },
-  { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50",
+  { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-100/70",
     text: "Kateterizasyon ve transseptal ponksiyon simülasyonları, hemodinami hesaplayıcısı ve görsel diyastolik fonksiyon modülü.",
     visual: <Monitor /> },
-  { href: "/asistan/soru-bankasi", title: "Soru bankası", accent: "text-violet-600 bg-violet-50",
+  { href: "/asistan/soru-bankasi", title: "Soru bankası", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-100/70",
     text: "Kategorilere ayrılmış sorular, anında geri bildirim ve kaynaklı açıklamalar.",
     visual: <Checklist /> },
-  { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50",
+  { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
     text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için anonim veri girişi.",
     visual: <Bars /> },
 ];
@@ -79,7 +79,7 @@ export function ModuleStory() {
     return (
       <section className="grid gap-6 py-16 md:grid-cols-2">
         {items.map((it) => (
-          <Link key={it.href} href={it.href} className="rounded-2xl border border-slate-200 bg-white p-6">
+          <Link key={it.href} href={it.href} className={`rounded-2xl border border-slate-200 p-6 ${it.wash}`}>
             <div className={`h-40 rounded-xl p-4 ${it.accent}`}>{it.visual}</div>
             <h3 className="mt-4 text-xl font-semibold">{it.title}</h3>
             <p className="mt-2 text-slate-600">{it.text}</p>
@@ -92,8 +92,10 @@ export function ModuleStory() {
   return (
     <section ref={ref} style={{ height: `${items.length * 90}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen items-center">
-        <div className="grid w-full items-center gap-10 md:grid-cols-2">
-          <div className={`relative aspect-[10/7] w-full overflow-hidden rounded-3xl p-8 transition-colors duration-500 ${items[active].accent}`}>
+        {/* Ekranı boydan boya kaplayan, aktif bölümün rengine göre değişen hafif zemin */}
+        <div aria-hidden className={`pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 transition-colors duration-700 ${items[active].wash}`} />
+        <div className="relative grid w-full items-center gap-10 md:grid-cols-2">
+          <div className={`relative aspect-[10/7] w-full overflow-hidden rounded-3xl p-8 shadow-lg ring-1 ring-black/5 transition-colors duration-500 ${items[active].accent}`}>
             <AnimatePresence mode="wait">
               <motion.div key={active} className="h-full w-full"
                 initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }}

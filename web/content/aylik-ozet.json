@@ -1,0 +1,46 @@
+{
+  "issues": [
+    {
+      "month": "2026-11",
+      "title": "Kasım 2026",
+      "intro": "AHA Bilimsel Oturumları 2026 (Chicago, 6-9 Kasım) ve TCT 2026'nın (San Diego) öne çıkan sonuçları.",
+      "items": [
+        {
+          "category": "Kongre",
+          "title": "PROGRESS: Orta derece aort darlığında erken TAVİ",
+          "summary": "Risk özellikleri taşıyan orta derece AD'de (n=744) erken transfemoral TAVİ, klinik izleme göre ölüm veya KY olayını azalttı (%16,7 vs %23,9; HR 0,67). Fark KY hastaneye yatışından kaynaklandı; tüm nedenli ölümde fark yok. İzlem kolundaki hastaların %57'si 2 yıl içinde zaten kapak replasmanı oldu.",
+          "source": "TCT 2026 · NEJM",
+          "url": "https://www.tctmd.com/news/progress-tavi-effective-safe-moderate-risk-features"
+        },
+        {
+          "category": "Kongre",
+          "title": "OptimPacing: AV blokta sol dal alanı pacing, RV pacinge üstün",
+          "summary": "Ventriküler pacing ihtiyacı ≥%20 ve EF >%35 olan AV blok hastalarında (n=685) LBBAP; ölüm, KY yatışı veya pacing kaynaklı kardiyomiyopati birleşik sonlanımını azalttı (%8,5 vs %19,2; HR 0,41). Pacing kaynaklı KMP %0 vs %11,7. Çalışma ara analizde erken durduruldu; etki büyüklüğü abartılmış olabilir.",
+          "source": "AHA 2026 · NEJM",
+          "url": "https://www.tctmd.com/news/better-outcomes-lbb-vs-rv-pacing-atrioventricular-block"
+        },
+        {
+          "category": "Kongre",
+          "title": "ZEUS: IL-6 inhibitörü ziltivekimab olayları azaltmadı",
+          "summary": "ASKVH + KBH + hsCRP ≥2 mg/L olan 6.376 hastada ziltivekimab hsCRP'yi belirgin düşürdü ancak 3 noktalı MACE'i azaltmadı (%17,6 vs %17,7; HR 0,99). Ciddi enfeksiyonlar sayısal olarak daha fazlaydı. İnflamasyon hipotezi için önemli bir negatif sonuç.",
+          "source": "AHA 2026 · NEJM",
+          "url": "https://www.tctmd.com/news/zeus-what-went-awry-ziltivekimab-inflammation-and-what-now"
+        },
+        {
+          "category": "Kongre",
+          "title": "Lp(a)HORIZON: Pelacarsen Lp(a)'yı düşürdü, olayları değil",
+          "summary": "Lp(a) ≥70 mg/dL olan sekonder koruma hastalarında (n=8.350) pelacarsen Lp(a)'yı %78 azalttı, ancak MACE'te fark yok (%12,3 vs %12,1; HR 1,02). Novartis ASKVH programını durdurdu.",
+          "source": "AHA 2026 · NEJM",
+          "url": "https://www.tctmd.com/news/full-lpahorizon-results-affirm-lack-pelacarsen-benefit-secondary-prevention"
+        },
+        {
+          "category": "Kongre",
+          "title": "SYNCHRONIZE-CVOT: Survodutide kardiyovasküler açıdan güvenli",
+          "summary": "Obez/fazla kilolu yüksek riskli hastalarda (n=5.508) glukagon/GLP-1 agonisti survodutide 5 noktalı MACE açısından plaseboya non-inferior bulundu (HR 0,84; %95 GA 0,60-1,18). 72. haftada kilo kaybı %12-14. Üstünlük gösterilmedi.",
+          "source": "AHA 2026 · Lancet",
+          "url": "https://www.healio.com/news/cardiology/20261109/survodutide-does-not-raise-cardiovascular-risk-in-patients-with-obesity"
+        }
+      ]
+    }
+  ]
+}

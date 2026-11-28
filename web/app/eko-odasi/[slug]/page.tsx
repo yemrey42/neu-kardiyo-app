@@ -15,11 +15,11 @@ export default async function ImagingModulePage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const mod = imagingModules.find((m) => m.slug === slug);
   if (!mod?.file) notFound();
-  if (!(await currentUserEmail())) return <AssistantGate next={`/asistan/eko-odasi/${slug}`} title={mod.title} />;
+  if (!(await currentUserEmail())) return <AssistantGate next={`/eko-odasi/${slug}`} title={mod.title} />;
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link href="/asistan/eko-odasi" className="text-sm text-brand">
+        <Link href="/eko-odasi" className="text-sm text-brand">
           ← Ekokardiyografi Odası
         </Link>
         <a href={mod.file} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">

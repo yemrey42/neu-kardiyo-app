@@ -37,6 +37,29 @@ export const JOURNALS = [
   "Anatol J Cardiol",
 ];
 
+// Genel tıp dergilerinden yalnızca kardiyovasküler konulu makaleler alınır
+// (sedef, onkoloji vb. yayınlar akışa düşmesin).
+const GENERAL_JOURNALS = ["N Engl J Med", "Lancet", "JAMA"];
+const CARDIO_FILTER = [
+  '"Cardiovascular Diseases"[mh]',
+  '"Cardiovascular Agents"[mh]',
+  "cardi*[ti]",
+  "heart[ti]",
+  "coronary[ti]",
+  "myocardial[ti]",
+  "atrial[ti]",
+  "ventricular[ti]",
+  "aortic[ti]",
+  "valve[ti]",
+  "hypertension[ti]",
+  '"blood pressure"[ti]',
+  "cholesterol[ti]",
+  "lipoprotein[ti]",
+  "anticoagula*[ti]",
+  "cardiovascular[ti]",
+  "(stroke[ti] AND (atrial[tiab] OR cardi*[tiab]))",
+].join(" OR ");
+
 export const TOPICS: { slug: string; label: string; term: string }[] = [
   { slug: "tumu", label: "Tümü", term: "" },
   { slug: "kalp-yetersizligi", label: "Kalp yetersizliği", term: '"Heart Failure"[mh] OR "heart failure"[tiab]' },
@@ -113,7 +136,9 @@ export async function searchPubMed(term: string, opts: { days?: number; max?: nu
 }
 
 export function journalsTerm() {
-  return "(" + JOURNALS.map((j) => `"${j}"[ta]`).join(" OR ") + ")";
+  const cardio = JOURNALS.filter((j) => !GENERAL_JOURNALS.includes(j));
+  const general = GENERAL_JOURNALS.map((j) => `"${j}"[ta]`).join(" OR ");
+  return "(" + cardio.map((j) => `"${j}"[ta]`).join(" OR ") + ` OR ((${general}) AND (${CARDIO_FILTER})))`;
 }
 
 export async function latestCardiology(topicSlug: string) {

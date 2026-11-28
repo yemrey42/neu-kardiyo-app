@@ -4,7 +4,8 @@ const nav = [
   { href: "/haberler", label: "Haberler" },
   { href: "/literatur", label: "Literatür" },
   { href: "/egitim", label: "Eğitim" },
-  { href: "/asistan", label: "Asistanlar İçin" },
+  { href: "/eko-odasi", label: "Ekokardiyografi Odası" },
+  { href: "/asistan", label: "Asistan Odası" },
   { href: "/calismalar", label: "Klinik Çalışmalar" },
 ];
 

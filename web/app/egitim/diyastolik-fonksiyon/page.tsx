@@ -10,7 +10,7 @@ export default function DiastolicPage() {
     <>
       <Link href="/egitim" className="text-sm text-brand">← Eğitim</Link>
       <div className="mt-4">
-        <PageTitle
+        <PageTitle tone="emerald"
           title="Diyastolik Fonksiyon"
           desc="Ekodaki ölçümlerinizi girin; dolum basıncı ve evre anında, Doppler çizimleri ve kalp şeması üzerinde görünsün. Eksik parametrede de karar vermenize yardım eder."
         />

@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/soru-bankasi", destination: "/asistan/soru-bankasi", permanent: true },
-      { source: "/asistan/goruntuleme/:path*", destination: "/asistan/eko-odasi/:path*", permanent: true },
+      // Ekokardiyografi Odası üst menüye taşındı.
+      { source: "/asistan/eko-odasi/:path*", destination: "/eko-odasi/:path*", permanent: true },
+      { source: "/asistan/goruntuleme/:path*", destination: "/eko-odasi/:path*", permanent: true },
     ];
   },
 };
