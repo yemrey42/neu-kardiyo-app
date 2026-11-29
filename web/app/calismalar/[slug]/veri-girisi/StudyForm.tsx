@@ -91,7 +91,7 @@ export function StudyForm({
         {state && <p className={`text-sm ${state.ok ? "text-green-700" : "text-red-700"}`}>{state.message}</p>}
       </div>
       <p className="text-xs text-slate-500">
-        Aynı dosya no, ziyaret ve tarihle tekrar kaydederseniz mevcut satır güncellenir.
+        Aynı kaydı tekrar kaydederseniz yeni satır açılmaz, mevcut satır güncellenir.
       </p>
     </form>
   );

@@ -10,7 +10,7 @@ import { StudyForm } from "./StudyForm";
 
 export const dynamic = "force-dynamic";
 
-// Veriler şimdilik Google Sheets'e yazılır (Streamlit ile aynı tablo, ayrı "WEB - ..." sekmeleri).
+// Veriler Streamlit ile aynı Google Sheets sekmelerine, eski kayıtların altına yazılır (bkz. lib/studyConfig.ts).
 // Kurallar:
 //  - Hasta çalışmanın kendi dosya numarasıyla tanımlanır (hastane dosya no değil).
 //  - Ad, soyad, TC kimlik no, telefon girilmez.

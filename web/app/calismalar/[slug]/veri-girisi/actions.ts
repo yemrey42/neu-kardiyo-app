@@ -47,24 +47,28 @@ export async function saveRecord(slug: string, _prev: SaveState, formData: FormD
     }
   }
 
+  // KayıtID Streamlit'teki ile aynı biçimde: <dosya>_<ziyaret>[_YYYYMMDD]
   const visitCode = cfg.visitCodes?.[visit];
-  const recordId = [code, visitCode, visitCode ? date.replaceAll("-", "") : ""].filter(Boolean).join("_");
+  const recordId = visitCode
+    ? [code, visitCode, cfg.idWithDate ? date.replaceAll("-", "") : ""].filter(Boolean).join("_")
+    : "";
 
   const record: Record<string, string> = {
-    KayıtID: recordId,
-    "Dosya No": code,
+    ...(recordId ? { KayıtID: recordId } : {}),
+    [cfg.idCol]: code,
     ...(spec.visits.length ? { Ziyaret: visit } : {}),
     Tarih: date,
     ...row,
     ...computeDerived(slug, row),
-    "Etik Kurul No": study.ethicsApprovalNo ?? "",
+    ...(study.ethicsApprovalNo ? { "Etik Kurul No": study.ethicsApprovalNo } : {}),
     Kaydeden: userEmail,
     "Kayıt Zamanı": new Date().toISOString(),
   };
 
+  const uid = record[cfg.uniqueCol];
   try {
-    const result = await upsertRow(cfg.tab, record, "KayıtID");
-    return { ok: true, message: result === "updated" ? `Güncellendi: ${recordId}` : `Kaydedildi: ${recordId}` };
+    const result = await upsertRow(cfg.tab, record, cfg.uniqueCol);
+    return { ok: true, message: result === "updated" ? `Güncellendi: ${uid}` : `Kaydedildi: ${uid}` };
   } catch (e) {
     console.error(e);
     return { ok: false, message: "Kayıt sırasında hata oluştu. Yöneticiye bildirin." };
