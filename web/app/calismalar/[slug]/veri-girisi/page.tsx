@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 // Veriler şimdilik Google Sheets'e yazılır (Streamlit ile aynı tablo, ayrı "WEB - ..." sekmeleri).
 // Kurallar:
-//  - Hasta hastane dosya numarasıyla tanımlanır (emre'nin kararı, 2026-11-29).
+//  - Hasta çalışmanın kendi dosya numarasıyla tanımlanır (hastane dosya no değil).
 //  - Ad, soyad, TC kimlik no, telefon girilmez.
 //  - Etik kurul onay numarası opsiyoneldir; girilirse her satıra yazılır.
 export default async function DataEntry({ params }: { params: Promise<{ slug: string }> }) {

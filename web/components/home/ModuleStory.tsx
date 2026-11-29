@@ -61,7 +61,7 @@ const items: Item[] = [
     text: "Kategorilere ayrılmış sorular, anında geri bildirim ve kaynaklı açıklamalar.",
     visual: <Checklist /> },
   { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
-    text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için veri girişi.",
+    text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için anonim veri girişi.",
     visual: <Bars /> },
 ];
 

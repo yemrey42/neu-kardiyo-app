@@ -13,8 +13,8 @@ export default function KvkkPage() {
         giriş için işlenir.
       </p>
       <p>
-        Klinik çalışmalar bölümünde hastaların ad, soyad, T.C. kimlik numarası ve telefonu tutulmaz; kayıtlar hastane
-        dosya numarasıyla, yalnızca yetkili ekip tarafından girilir ve görüntülenir. Sitede yer alan vaka
+        Klinik çalışmalar bölümünde hastalara ait kimliği belirleyici hiçbir bilgi (ad, soyad, T.C. kimlik numarası,
+        telefon, dosya numarası vb.) tutulmaz; veriler çalışmaya özel takma kodlarla kaydedilir. Sitede yer alan vaka
         görüntüleri ve videoları da hastaya ait kimlik bilgisi içermez; yalnızca eğitim amacıyla, anonim olarak
         paylaşılır.
       </p>
