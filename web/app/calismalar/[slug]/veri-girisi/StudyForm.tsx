@@ -41,12 +41,10 @@ export function StudyForm({
   slug,
   spec,
   sections,
-  codePrefix,
 }: {
   slug: string;
   spec: FormSpec;
   sections: [string, FieldSpec[]][];
-  codePrefix: string;
 }) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveRecord.bind(null, slug), null);
   const today = new Date().toISOString().slice(0, 10);
@@ -56,10 +54,8 @@ export function StudyForm({
       <fieldset className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-3">
         <legend className="px-1 font-semibold">Kayıt</legend>
         <label className="block text-sm">
-          Katılımcı kodu
-          <input name="__code" required placeholder={`${codePrefix}-001`} pattern={`${codePrefix}-[0-9]{3,5}`}
-            className={input} autoComplete="off" />
-          <span className="text-xs text-slate-500">Ad, dosya no, telefon girmeyin.</span>
+          Dosya no
+          <input name="__code" required className={input} autoComplete="off" />
         </label>
         {spec.visits.length > 0 && (
           <label className="block text-sm">
@@ -95,7 +91,7 @@ export function StudyForm({
         {state && <p className={`text-sm ${state.ok ? "text-green-700" : "text-red-700"}`}>{state.message}</p>}
       </div>
       <p className="text-xs text-slate-500">
-        Aynı katılımcı kodu, ziyaret ve tarihle tekrar kaydederseniz mevcut satır güncellenir.
+        Aynı dosya no, ziyaret ve tarihle tekrar kaydederseniz mevcut satır güncellenir.
       </p>
     </form>
   );

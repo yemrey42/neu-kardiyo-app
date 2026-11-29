@@ -12,9 +12,8 @@ export const dynamic = "force-dynamic";
 
 // Veriler şimdilik Google Sheets'e yazılır (Streamlit ile aynı tablo, ayrı "WEB - ..." sekmeleri).
 // Kurallar:
-//  - Ad, soyad, TC kimlik no, telefon, dosya/protokol numarası GİRİLMEZ.
-//  - Hasta yalnızca çalışmaya özel takma kodla (ör. HT-001) tanımlanır;
-//    kod-hasta eşleştirme listesi sitede değil, sorumlu araştırmacıda tutulur.
+//  - Hasta hastane dosya numarasıyla tanımlanır (emre'nin kararı, 2026-11-29).
+//  - Ad, soyad, TC kimlik no, telefon girilmez.
 //  - Etik kurul onay numarası opsiyoneldir; girilirse her satıra yazılır.
 export default async function DataEntry({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -39,15 +38,9 @@ export default async function DataEntry({ params }: { params: Promise<{ slug: st
         )}
       </div>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        <ul className="list-disc space-y-1 pl-5">
-          <li>Yalnızca anonim veri: ad, TC kimlik no, telefon, dosya numarası <b>girilmez</b>.</li>
-          <li>Hasta, çalışmaya özel kodla tanımlanır ({cfg.codePrefix}-001 gibi). Eşleştirme listesi sorumlu araştırmacıdadır.</li>
-          {study.ethicsApprovalNo && <li>Etik kurul onay no: {study.ethicsApprovalNo}</li>}
-        </ul>
-      </div>
+      {study.ethicsApprovalNo && <p className="text-sm text-slate-500">Etik kurul onay no: {study.ethicsApprovalNo}</p>}
 
-      <StudyForm slug={slug} spec={spec} sections={groupBySection(spec)} codePrefix={cfg.codePrefix} />
+      <StudyForm slug={slug} spec={spec} sections={groupBySection(spec)} />
     </div>
   );
 }

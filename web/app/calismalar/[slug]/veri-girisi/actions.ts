@@ -21,9 +21,8 @@ export async function saveRecord(slug: string, _prev: SaveState, formData: FormD
   if (!study || !spec || !cfg) return { ok: false, message: "Çalışma bulunamadı." };
 
   const code = String(formData.get("__code") ?? "").trim().toUpperCase();
-  const codeRe = new RegExp(`^${cfg.codePrefix}-\\d{3,5}$`);
-  if (!codeRe.test(code)) {
-    return { ok: false, message: `Katılımcı kodu ${cfg.codePrefix}-001 biçiminde olmalı (ad, dosya no vb. girmeyin).` };
+  if (!/^[0-9A-Z][0-9A-Z/-]{0,19}$/.test(code)) {
+    return { ok: false, message: "Dosya no girin (yalnızca rakam/harf)." };
   }
   const visit = String(formData.get("__visit") ?? "");
   if (spec.visits.length && !spec.visits.includes(visit)) return { ok: false, message: "Ziyaret seçin." };
@@ -53,7 +52,7 @@ export async function saveRecord(slug: string, _prev: SaveState, formData: FormD
 
   const record: Record<string, string> = {
     KayıtID: recordId,
-    "Katılımcı Kodu": code,
+    "Dosya No": code,
     ...(spec.visits.length ? { Ziyaret: visit } : {}),
     Tarih: date,
     ...row,

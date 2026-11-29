@@ -1,4 +1,4 @@
-// Her çalışmanın verisinin yazılacağı Google Sheets sekmesi ve katılımcı kodu öneki.
+// Her çalışmanın verisinin yazılacağı Google Sheets sekmesi (codePrefix artık kullanılmıyor; hasta dosya no ile girilir).
 // Sekme yoksa ilk kayıtta otomatik oluşturulur. Streamlit'in kullandığı sekmelerden
 // ayrı tutulur; böylece Streamlit uygulamasının kayıtları ve davranışı etkilenmez.
 export const studySheetConfig: Record<string, { tab: string; codePrefix: string; visitCodes?: Record<string, string> }> = {

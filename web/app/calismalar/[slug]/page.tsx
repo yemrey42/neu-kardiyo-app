@@ -25,14 +25,6 @@ export default async function StudyDetail({ params }: { params: Promise<{ slug: 
         {study.ethicsApprovalNo && (<><dt className="text-slate-500">Etik kurul onay no</dt><dd>{study.ethicsApprovalNo}</dd></>)}
       </dl>
 
-      <section className="rounded-xl bg-amber-50 p-5 text-sm text-amber-900">
-        <h2 className="font-semibold">Katılımcılar için bilgilendirme</h2>
-        <p className="mt-1">
-          Bu bölümde çalışmanın amacı, kimlerin katılabileceği, gönüllülük esası ve verilerin nasıl korunduğu
-          etik kurulun onayladığı metinle birebir aynı olacak şekilde yayımlanacaktır.
-        </p>
-      </section>
-
       <Link
         href={`/calismalar/${study.slug}/veri-girisi`}
         className="inline-block rounded bg-brand px-4 py-2 text-white hover:bg-brand-dark"
