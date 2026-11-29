@@ -49,8 +49,7 @@ export default async function DataEntry({
       code: r[cfg.idCol] ?? "",
       visit: r["Ziyaret"] ?? "",
       date: r["Tarih"] ?? "",
-      hekim: r["Hekim"] ?? "",
-      kaydeden: r["Kaydeden"] ?? "",
+      extra: cfg.listCols.map(([k]) => r[k] ?? ""),
     }))
     .reverse();
   const editRow = duzenle ? sheetRows.find((r) => (r[cfg.uniqueCol] ?? "").trim() === duzenle) : undefined;
@@ -76,7 +75,7 @@ export default async function DataEntry({
       {readError ? (
         <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">Kayıtlar Google Sheets'ten okunamadı.</p>
       ) : (
-        <RecordList slug={slug} rows={rows} showVisit={spec.visits.length > 0} editHref={here} />
+        <RecordList slug={slug} rows={rows} showVisit={spec.visits.length > 0} editHref={here} cols={cfg.listCols.map(([, l]) => l)} />
       )}
       {guncellendi && <p className="text-sm text-green-700">Güncellendi: {guncellendi}</p>}
       {duzenle && !editRow && !readError && <p className="text-sm text-red-700">Düzenlenecek kayıt bulunamadı: {duzenle}</p>}
