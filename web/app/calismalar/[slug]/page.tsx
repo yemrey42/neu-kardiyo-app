@@ -25,12 +25,14 @@ export default async function StudyDetail({ params }: { params: Promise<{ slug: 
         {study.ethicsApprovalNo && (<><dt className="text-slate-500">Etik kurul onay no</dt><dd>{study.ethicsApprovalNo}</dd></>)}
       </dl>
 
+      {study.status !== "pasif" && (
       <Link
         href={`/calismalar/${study.slug}/veri-girisi`}
         className="inline-block rounded bg-brand px-4 py-2 text-white hover:bg-brand-dark"
       >
         Veri girişi (yetkili ekip)
       </Link>
+      )}
     </div>
   );
 }

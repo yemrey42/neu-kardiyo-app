@@ -106,7 +106,7 @@ export type Study = {
   area: string;
   summary: string;
   ethicsApprovalNo: string | null; // Opsiyonel; girilirse sayfada gösterilir ve her kayda yazılır
-  status: "hazırlık" | "aktif" | "tamamlandı";
+  status: "hazırlık" | "aktif" | "pasif" | "tamamlandı";
 };
 
 // Streamlit'teki "NEÜ Klinik Çalışmalar" listesi
@@ -149,7 +149,7 @@ export const studies: Study[] = [
     area: "Yapısal kalp",
     summary: "Perkütan balon mitral valvüloplasti öncesi ve sonrası RV-PA eşleşmesi.",
     ethicsApprovalNo: null,
-    status: "aktif",
+    status: "pasif",
   },
 ];
 
