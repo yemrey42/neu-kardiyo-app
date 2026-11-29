@@ -22,8 +22,8 @@ export const news: NewsItem[] = [
     slug: "haftalik-egitim-programi",
     title: "Haftalık eğitim toplantıları",
     date: "2026-11-20",
-    summary: "Asistan eğitim programı ve olgu sunumu takvimi.",
-    body: "Eğitim toplantılarının takvimi bu alanda duyurulacaktır.",
+    summary: "Asistan eğitim programı, eğitim sunumları ve eğitimlerden anılar.",
+    body: "Kliniğimizde her hafta asistan eğitim toplantıları ve olgu sunumları yapılmaktadır. Toplantılarda sunulan eğitim sunumları ve eğitimlerden kareler bu sayfada yer alır.",
   },
 ];
 
