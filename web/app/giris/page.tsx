@@ -7,8 +7,11 @@ import { logout } from "./actions";
 export const metadata: Metadata = { title: "Giriş" };
 export const dynamic = "force-dynamic";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const email = await currentUserEmail();
+  const raw = (await searchParams).next ?? "";
+  // Yalnızca site içi adreslere geri dönülür.
+  const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : undefined;
   return (
     <div className="max-w-md">
       <PageTitle title="Ekip Girişi" desc="Klinik çalışmalar, Asistan Odası ve Ekokardiyografi Odası için e-posta ve şifrenizle giriş yapın." />
@@ -18,7 +21,7 @@ export default async function LoginPage() {
           <button className="rounded border px-3 py-1">Çıkış</button>
         </form>
       ) : (
-        <LoginForm />
+        <LoginForm next={next} />
       )}
     </div>
   );
