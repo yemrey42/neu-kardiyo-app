@@ -52,7 +52,7 @@ const Checklist = () => (
 
 const items: Item[] = [
   { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-100/70",
-    text: "Önde gelen kardiyoloji dergilerindeki yeni yayınlar PubMed'den her gün otomatik olarak listelenir. Kliniğimizin yayınları ayrı bir bölümde.",
+    text: "Önde gelen kardiyoloji dergilerindeki yeni yayınlar PubMed'den her gün otomatik olarak listelenir. NEÜ Tıp Fakültesinin yayınları ayrı bir bölümde.",
     visual: <Pages /> },
   { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-100/70",
     text: "Kateterizasyon ve transseptal ponksiyon simülasyonları, hemodinami hesaplayıcısı ve görsel diyastolik fonksiyon modülü.",
