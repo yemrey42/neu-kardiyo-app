@@ -114,10 +114,12 @@ export async function upsertRow(tab: string, record: Record<string, string>, uni
   if (!uid) throw new Error(`${uniqueCol} boş olamaz.`);
   const uidIdx = headers.indexOf(uniqueCol);
   const rowIdx = values.findIndex((r, i) => i > 0 && String(r[uidIdx] ?? "").trim() === uid);
-  const row = headers.map((h) => record[h] ?? "");
   const end = colLetter(headers.length);
 
   if (rowIdx > 0) {
+    // Güncellemede formda olmayan sütunlar (ör. Streamlit'in yazdığı alanlar) korunur.
+    const old = values[rowIdx];
+    const row = headers.map((h, i) => (h in record ? record[h] : String(old[i] ?? "")));
     const n = rowIdx + 1;
     await api(`/values/${q(tab)}!A${n}:${end}${n}?valueInputOption=RAW`, {
       method: "PUT",
@@ -125,9 +127,51 @@ export async function upsertRow(tab: string, record: Record<string, string>, uni
     });
     return "updated" as const;
   }
+  const row = headers.map((h) => record[h] ?? "");
   await api(`/values/${q(tab)}!A1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
     method: "POST",
     body: JSON.stringify({ values: [row] }),
   });
   return "created" as const;
+}
+
+/** Sekmedeki tüm satırları başlıklara göre nesne olarak döndürür (sekme yoksa boş). */
+export async function readRows(tab: string): Promise<Record<string, string>[]> {
+  let data;
+  try {
+    data = await api(`/values/${q(tab)}`);
+  } catch (e) {
+    if (String(e).includes("(400)")) return []; // sekme henüz yok
+    throw e;
+  }
+  const values: string[][] = data.values ?? [];
+  const headers = (values[0] ?? []).map((h) => String(h).trim());
+  return values.slice(1).map((r) => Object.fromEntries(headers.map((h, i) => [h, String(r[i] ?? "")])));
+}
+
+/** uniqueCol değeri uid olan satırı sekmeden siler. Dönüş: silindi mi. */
+export async function deleteRow(tab: string, uniqueCol: string, uid: string) {
+  const meta = await api("?fields=sheets.properties(sheetId,title)");
+  const sheet = (meta.sheets ?? []).find((s: { properties: { title: string } }) => s.properties.title === tab);
+  if (!sheet) return false;
+  const data = await api(`/values/${q(tab)}`);
+  const values: string[][] = data.values ?? [];
+  const headers = (values[0] ?? []).map((h) => String(h).trim());
+  const uidIdx = headers.indexOf(uniqueCol);
+  if (uidIdx < 0) return false;
+  const rowIdx = values.findIndex((r, i) => i > 0 && String(r[uidIdx] ?? "").trim() === uid);
+  if (rowIdx <= 0) return false;
+  await api(":batchUpdate", {
+    method: "POST",
+    body: JSON.stringify({
+      requests: [
+        {
+          deleteDimension: {
+            range: { sheetId: sheet.properties.sheetId, dimension: "ROWS", startIndex: rowIdx, endIndex: rowIdx + 1 },
+          },
+        },
+      ],
+    }),
+  });
+  return true;
 }

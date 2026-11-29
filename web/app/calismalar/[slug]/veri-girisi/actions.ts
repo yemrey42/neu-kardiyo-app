@@ -3,7 +3,9 @@
 import { studies } from "@/lib/content";
 import { getFormSpec, computeDerived } from "@/lib/studyForms";
 import { studySheetConfig } from "@/lib/studyConfig";
-import { upsertRow } from "@/lib/sheets";
+import { upsertRow, deleteRow } from "@/lib/sheets";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { currentUserEmail } from "@/lib/supabaseServer";
 
 export type SaveState = { ok: boolean; message: string } | null;
@@ -21,9 +23,8 @@ export async function saveRecord(slug: string, _prev: SaveState, formData: FormD
   if (!study || !spec || !cfg) return { ok: false, message: "Çalışma bulunamadı." };
 
   const code = String(formData.get("__code") ?? "").trim().toUpperCase();
-  const codeRe = new RegExp(`^${cfg.codePrefix}-\\d{3,5}$`);
-  if (!codeRe.test(code)) {
-    return { ok: false, message: `Katılımcı kodu ${cfg.codePrefix}-001 biçiminde olmalı (ad, dosya no vb. girmeyin).` };
+  if (!/^[0-9A-Z][0-9A-Z/-]{0,19}$/.test(code)) {
+    return { ok: false, message: "Dosya no girin (yalnızca rakam/harf)." };
   }
   const visit = String(formData.get("__visit") ?? "");
   if (spec.visits.length && !spec.visits.includes(visit)) return { ok: false, message: "Ziyaret seçin." };
@@ -48,26 +49,53 @@ export async function saveRecord(slug: string, _prev: SaveState, formData: FormD
     }
   }
 
+  // KayıtID Streamlit'teki ile aynı biçimde: <dosya>_<ziyaret>[_YYYYMMDD]
   const visitCode = cfg.visitCodes?.[visit];
-  const recordId = [code, visitCode, visitCode ? date.replaceAll("-", "") : ""].filter(Boolean).join("_");
+  const recordId = visitCode
+    ? [code, visitCode, cfg.idWithDate ? date.replaceAll("-", "") : ""].filter(Boolean).join("_")
+    : "";
 
   const record: Record<string, string> = {
-    KayıtID: recordId,
-    "Katılımcı Kodu": code,
+    ...(recordId ? { KayıtID: recordId } : {}),
+    [cfg.idCol]: code,
     ...(spec.visits.length ? { Ziyaret: visit } : {}),
     Tarih: date,
     ...row,
     ...computeDerived(slug, row),
-    "Etik Kurul No": study.ethicsApprovalNo ?? "",
+    ...(study.ethicsApprovalNo ? { "Etik Kurul No": study.ethicsApprovalNo } : {}),
     Kaydeden: userEmail,
     "Kayıt Zamanı": new Date().toISOString(),
   };
 
+  const uid = record[cfg.uniqueCol];
+  const editing = String(formData.get("__edit") ?? "");
+  if (editing && editing !== uid) return { ok: false, message: "Düzenlenen kaydın kimliği değişemez." };
+  let result: "created" | "updated";
   try {
-    const result = await upsertRow(cfg.tab, record, "KayıtID");
-    return { ok: true, message: result === "updated" ? `Güncellendi: ${recordId}` : `Kaydedildi: ${recordId}` };
+    result = await upsertRow(cfg.tab, record, cfg.uniqueCol);
   } catch (e) {
     console.error(e);
     return { ok: false, message: "Kayıt sırasında hata oluştu. Yöneticiye bildirin." };
   }
+  const here = `/calismalar/${slug}/veri-girisi`;
+  revalidatePath(here);
+  if (editing) redirect(`${here}?guncellendi=${encodeURIComponent(uid)}`);
+  return { ok: true, message: result === "updated" ? `Güncellendi: ${uid}` : `Kaydedildi: ${uid}` };
 }
+
+export async function deleteRecord(slug: string, uid: string): Promise<SaveState> {
+  const userEmail = await currentUserEmail();
+  if (!userEmail) return { ok: false, message: "Oturum süresi doldu, tekrar giriş yapın." };
+  const cfg = studySheetConfig[slug];
+  if (!cfg || !uid) return { ok: false, message: "Kayıt bulunamadı." };
+  try {
+    const ok = await deleteRow(cfg.tab, cfg.uniqueCol, uid);
+    if (!ok) return { ok: false, message: "Kayıt tabloda bulunamadı." };
+  } catch (e) {
+    console.error(e);
+    return { ok: false, message: "Silme sırasında hata oluştu." };
+  }
+  revalidatePath(`/calismalar/${slug}/veri-girisi`);
+  return { ok: true, message: `Silindi: ${uid}` };
+}
+

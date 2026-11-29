@@ -7,17 +7,25 @@ import { currentUserEmail } from "@/lib/supabaseServer";
 import { TeamGate } from "@/components/TeamGate";
 import { logout } from "@/app/giris/actions";
 import { StudyForm } from "./StudyForm";
+import { RecordList, type RecordRow } from "./RecordList";
+import { readRows } from "@/lib/sheets";
 
 export const dynamic = "force-dynamic";
 
-// Veriler şimdilik Google Sheets'e yazılır (Streamlit ile aynı tablo, ayrı "WEB - ..." sekmeleri).
+// Veriler Streamlit ile aynı Google Sheets sekmelerine, eski kayıtların altına yazılır (bkz. lib/studyConfig.ts).
 // Kurallar:
-//  - Ad, soyad, TC kimlik no, telefon, dosya/protokol numarası GİRİLMEZ.
-//  - Hasta yalnızca çalışmaya özel takma kodla (ör. HT-001) tanımlanır;
-//    kod-hasta eşleştirme listesi sitede değil, sorumlu araştırmacıda tutulur.
+//  - Hasta çalışmanın kendi dosya numarasıyla tanımlanır (hastane dosya no değil).
+//  - Ad, soyad, TC kimlik no, telefon girilmez.
 //  - Etik kurul onay numarası opsiyoneldir; girilirse her satıra yazılır.
-export default async function DataEntry({ params }: { params: Promise<{ slug: string }> }) {
+export default async function DataEntry({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ duzenle?: string; guncellendi?: string }>;
+}) {
   const { slug } = await params;
+  const { duzenle, guncellendi } = await searchParams;
   const here = `/calismalar/${slug}/veri-girisi`;
   const email = await currentUserEmail();
   if (!email) return <TeamGate next={here} />;
@@ -25,6 +33,29 @@ export default async function DataEntry({ params }: { params: Promise<{ slug: st
   const spec = getFormSpec(slug);
   const cfg = studySheetConfig[slug];
   if (!study || !spec || !cfg) notFound();
+
+  let sheetRows: Record<string, string>[] = [];
+  let readError = false;
+  try {
+    sheetRows = await readRows(cfg.tab);
+  } catch (e) {
+    console.error(e);
+    readError = true;
+  }
+  const rows: RecordRow[] = sheetRows
+    .filter((r) => (r[cfg.uniqueCol] ?? "").trim())
+    .map((r) => ({
+      uid: r[cfg.uniqueCol].trim(),
+      code: r[cfg.idCol] ?? "",
+      visit: r["Ziyaret"] ?? "",
+      date: r["Tarih"] ?? "",
+      extra: cfg.listCols.map(([k]) => r[k] ?? ""),
+    }))
+    .reverse();
+  const editRow = duzenle ? sheetRows.find((r) => (r[cfg.uniqueCol] ?? "").trim() === duzenle) : undefined;
+  const initial = editRow
+    ? { uid: duzenle!, code: editRow[cfg.idCol] ?? "", visit: editRow["Ziyaret"] ?? "", date: editRow["Tarih"] ?? "", values: Object.fromEntries(spec.fields.map((f) => [f.key, editRow[f.key] ?? ""])) }
+    : undefined;
 
   return (
     <div className="space-y-6">
@@ -39,15 +70,27 @@ export default async function DataEntry({ params }: { params: Promise<{ slug: st
         )}
       </div>
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        <ul className="list-disc space-y-1 pl-5">
-          <li>Yalnızca anonim veri: ad, TC kimlik no, telefon, dosya numarası <b>girilmez</b>.</li>
-          <li>Hasta, çalışmaya özel kodla tanımlanır ({cfg.codePrefix}-001 gibi). Eşleştirme listesi sorumlu araştırmacıdadır.</li>
-          {study.ethicsApprovalNo && <li>Etik kurul onay no: {study.ethicsApprovalNo}</li>}
-        </ul>
-      </div>
+      {study.ethicsApprovalNo && <p className="text-sm text-slate-500">Etik kurul onay no: {study.ethicsApprovalNo}</p>}
 
-      <StudyForm slug={slug} spec={spec} sections={groupBySection(spec)} codePrefix={cfg.codePrefix} />
+      {readError ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">Kayıtlar Google Sheets'ten okunamadı.</p>
+      ) : (
+        <RecordList slug={slug} rows={rows} showVisit={spec.visits.length > 0} editHref={here} cols={cfg.listCols.map(([, l]) => l)} />
+      )}
+      {guncellendi && <p className="text-sm text-green-700">Güncellendi: {guncellendi}</p>}
+      {duzenle && !editRow && !readError && <p className="text-sm text-red-700">Düzenlenecek kayıt bulunamadı: {duzenle}</p>}
+
+      <div id="form">
+        <StudyForm
+          key={initial?.uid ?? "yeni"}
+          slug={slug}
+          spec={spec}
+          sections={groupBySection(spec)}
+          initial={initial}
+          lockDate={!!cfg.idWithDate}
+          cancelHref={here}
+        />
+      </div>
     </div>
   );
 }
