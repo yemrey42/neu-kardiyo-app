@@ -70,8 +70,8 @@ export const TOPICS: { slug: string; label: string; term: string }[] = [
   { slug: "hipertansiyon", label: "Hipertansiyon", term: '"Hypertension"[mh]' },
 ];
 
-// Kliniğin kendi yayınları (adres alanında kurum + kardiyoloji geçenler)
-export const CLINIC_TERM = '("Necmettin Erbakan"[ad]) AND (cardiol*[ad])';
+// NEÜ Meram Tıp Fakültesi yayınları (adres alanında kurum + tıp fakültesi/Meram geçenler)
+export const CLINIC_TERM = '("Necmettin Erbakan"[ad]) AND (medicine[ad] OR medical[ad] OR Meram[ad])';
 
 function params(extra: Record<string, string>) {
   const p = new URLSearchParams({ db: "pubmed", retmode: "json", tool: "neu-cardio-web", ...extra });
@@ -148,5 +148,5 @@ export async function latestCardiology(topicSlug: string) {
 }
 
 export async function clinicPublications() {
-  return searchPubMed(CLINIC_TERM, { max: 15 });
+  return searchPubMed(CLINIC_TERM, { max: 20 });
 }
