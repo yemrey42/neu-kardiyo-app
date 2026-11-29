@@ -25,6 +25,11 @@ export default function EducationPage() {
             <span className="mt-4 inline-block text-sm font-semibold text-brand group-hover:underline">Aç →</span>
           </Link>
         ))}
+        <div className="rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/60 p-6">
+          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">Yakında</p>
+          <h2 className="mt-1 text-lg font-semibold">Koroner Anjiyografi Eğitimi ve Simülasyonu</h2>
+          <p className="mt-2 text-sm text-slate-600">İlerleyen zamanlarda eklenecektir.</p>
+        </div>
       </div>
     </>
   );
