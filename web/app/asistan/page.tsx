@@ -34,6 +34,18 @@ const sections = [
       </>
     ),
   },
+  {
+    href: "/asistan/kongre-kareleri",
+    title: "Kongrelerden Kareler",
+    accent: "bg-amber-50 text-amber-700",
+    tint: "border-amber-200 to-amber-100/80 hover:border-amber-300",
+    icon: (
+      <>
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
+        <path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3" />
+      </>
+    ),
+  },
 ];
 
 export default async function AssistantsPage() {

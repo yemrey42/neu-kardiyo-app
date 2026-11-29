@@ -29,14 +29,26 @@ export async function trainingMedia(): Promise<{ presentations: TrainingFile[]; 
     src: `/egitim-arsivi/sunumlar/${encodeURIComponent(f)}`,
     title: title(f),
   }));
+  return { presentations, photos: await folderPhotos("egitim-arsivi/anilar") };
+}
+
+/** public/<dir> altındaki fotoğraflar (adı tarihle başlarsa en yenisi önce). Derleme sırasında okunur. */
+export async function folderPhotos(dir: string): Promise<TrainingFile[]> {
+  const abs = path.join(process.cwd(), "public", dir);
+  let files: string[] = [];
+  try {
+    files = fs.readdirSync(abs).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort((a, b) => b.localeCompare(a, "tr", { numeric: true }));
+  } catch {
+    return [];
+  }
   const photos: TrainingFile[] = [];
-  for (const f of list("anilar", /\.(jpe?g|png|webp)$/i)) {
+  for (const f of files) {
     try {
-      const m = await sharp(path.join(ROOT, "anilar", f)).metadata();
-      photos.push({ src: `/egitim-arsivi/anilar/${encodeURIComponent(f)}`, title: title(f), ratio: m.width && m.height ? m.width / m.height : undefined });
+      const m = await sharp(path.join(abs, f)).metadata();
+      photos.push({ src: `/${dir}/${encodeURIComponent(f)}`, title: title(f), ratio: m.width && m.height ? m.width / m.height : undefined });
     } catch {
       /* okunamayan dosyayı atla */
     }
   }
-  return { presentations, photos };
+  return photos;
 }

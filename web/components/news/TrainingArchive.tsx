@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoMasonry } from "@/components/PhotoMasonry";
 import { trainingMedia } from "@/lib/trainingMedia";
 
 // Haftalık eğitim toplantıları haberinin altında: sunumlar ve eğitimlerden anılar.
@@ -28,20 +28,7 @@ export async function TrainingArchive() {
         <section>
           <span aria-hidden className="block h-1 w-10 rounded-full bg-amber-500" />
           <h2 className="mt-3 text-2xl font-bold tracking-tight">Eğitimlerden anılar</h2>
-          <div className="mt-4 columns-1 gap-4 sm:columns-2 lg:columns-3">
-            {photos.map((p) => (
-              <a key={p.src} href={p.src} target="_blank" rel="noopener" className="mb-4 block break-inside-avoid overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
-                <Image
-                  src={p.src}
-                  alt={p.title}
-                  width={900}
-                  height={Math.round(900 / (p.ratio ?? 1.5))}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full transition duration-300 hover:scale-[1.02]"
-                />
-              </a>
-            ))}
-          </div>
+          <PhotoMasonry photos={photos} />
         </section>
       )}
     </div>
