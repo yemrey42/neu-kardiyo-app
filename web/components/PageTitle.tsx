@@ -11,7 +11,7 @@ const TONES: Record<Tone, { panel: string; bar: string }> = {
   rose: { panel: "from-rose-100 via-red-50/60 border-rose-200", bar: "bg-brand" },
 };
 
-export function PageTitle({ title, desc, tone }: { title: string; desc?: string; tone?: Tone }) {
+export function PageTitle({ title, desc, tone, flush }: { title: string; desc?: string; tone?: Tone; flush?: boolean }) {
   if (!tone) {
     return (
       <div className="mb-8">
@@ -22,7 +22,7 @@ export function PageTitle({ title, desc, tone }: { title: string; desc?: string;
   }
   const t = TONES[tone];
   return (
-    <div className={`mb-8 rounded-2xl border bg-gradient-to-r to-transparent px-6 py-6 sm:px-8 ${t.panel}`}>
+    <div className={`${flush ? "flex h-full flex-col justify-center" : "mb-8"} rounded-2xl border bg-gradient-to-r to-transparent px-6 py-6 sm:px-8 ${t.panel}`}>
       <span className={`block h-1 w-10 rounded-full ${t.bar}`} aria-hidden />
       <h1 className="mt-3 text-3xl font-bold text-slate-900">{title}</h1>
       {desc && <p className="mt-2 max-w-3xl text-slate-600">{desc}</p>}

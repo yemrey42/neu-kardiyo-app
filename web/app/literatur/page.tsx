@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
+import { DailyCase, allCases } from "@/components/DailyCase";
 import { TOPICS, clinicPublications, latestCardiology, type Article } from "@/lib/pubmed";
 
 export const metadata: Metadata = { title: "Güncel Literatür" };
@@ -41,10 +42,13 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-12">
-      <PageTitle tone="teal"
-        title="Literatürden Güncel Gelişmeler"
-        desc="Önde gelen kardiyoloji dergilerinde son 14 günde yayımlanan makaleler PubMed'den her gün otomatik güncellenir."
-      />
+      <div className={allCases().length ? "grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-stretch" : ""}>
+        <PageTitle tone="teal" flush={allCases().length > 0}
+          title="Literatürden Güncel Gelişmeler"
+          desc="Önde gelen kardiyoloji dergilerinde son 14 günde yayımlanan makaleler PubMed'den her gün otomatik güncellenir."
+        />
+        <DailyCase />
+      </div>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="order-2 space-y-12 lg:order-1">
