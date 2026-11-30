@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import pinnedTrends from "@/content/trend-yayinlar.json";
 import { TrendingPapers } from "@/components/TrendingPapers";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
 import { DailyCase, allCases } from "@/components/DailyCase";
@@ -43,6 +44,18 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
     safe(clinicPublications),
     safe(() => trendingCardiology()),
   ]);
+  // Elle eklenen öne çıkan yayınlar (content/trend-yayinlar.json) her zaman şeridin başında
+  const pinned: Article[] = pinnedTrends.pinned.map((p, i) => ({
+    pmid: `pin-${i}`,
+    title: p.title,
+    journal: p.journal,
+    date: "Öne çıkan",
+    authors: "",
+    url: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(`"${p.title}"[ti]`)}`,
+  }));
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const pinnedKeys = new Set(pinned.map((p) => norm(p.title)));
+  trending.items = [...pinned, ...trending.items.filter((a) => !pinnedKeys.has(norm(a.title)))];
   const hasCase = allCases().length > 0;
   const hasTrend = trending.items.length > 0;
 
