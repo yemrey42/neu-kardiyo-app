@@ -5,7 +5,8 @@ import "server-only";
 // İsteğe bağlı: NCBI_API_KEY (ncbi.nlm.nih.gov hesabından, saniyede 10 istek hakkı verir).
 
 const BASE = process.env.PUBMED_BASE_URL ?? "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
-const REVALIDATE = 60 * 60 * 24;
+// PubMed yanıtları 3 saat önbellekte kalır (gün içinde yeni eklenen makaleler de görünsün).
+const REVALIDATE = 60 * 60 * 3;
 
 export type Article = {
   pmid: string;
@@ -97,7 +98,15 @@ type Summary = {
   authors?: { name: string }[];
   articleids?: { idtype: string; value: string }[];
   pubtype?: string[];
+  history?: { pubstatus: string; date: string }[];
 };
+
+/** PubMed'e eklenme tarihi (Entrez), yoksa yayın tarihi; sıralama için. */
+function entrezTime(s: Summary) {
+  const h = s.history?.find((x) => x.pubstatus === "entrez") ?? s.history?.find((x) => x.pubstatus === "pubmed");
+  const t = Date.parse((h?.date ?? s.epubdate ?? s.pubdate ?? "").replace(/\//g, "-").replace(" ", "T"));
+  return Number.isFinite(t) ? t : 0;
+}
 
 export function toArticle(s: Summary): Article {
   const authors = s.authors ?? [];
@@ -117,11 +126,13 @@ export function toArticle(s: Summary): Article {
 const SKIP_TYPES = new Set(["Comment", "Erratum", "Published Erratum", "Retraction Notice", "News", "Retracted Publication"]);
 
 export async function searchPubMed(term: string, opts: { days?: number; max?: number } = {}): Promise<Article[]> {
+  const max = opts.max ?? 30;
+  // Önce son eklenenlerden geniş bir küme al, sonra PubMed'e eklenme tarihine göre en yeniden eskiye sırala.
+  // ("pub_date" sıralaması basılı sayı tarihine göre çalıştığı için yeni çıkan makaleler geride kalıyordu.)
   const search = await getJson(
     `${BASE}/esearch.fcgi?${params({
       term,
-      sort: "pub_date",
-      retmax: String(opts.max ?? 30),
+      retmax: String(Math.max(max * 5, 200)),
       ...(opts.days ? { datetype: "edat", reldate: String(opts.days) } : {}),
     })}`,
   );
@@ -132,6 +143,8 @@ export async function searchPubMed(term: string, opts: { days?: number; max?: nu
   return ids
     .map((uid) => result[uid] as Summary)
     .filter((s) => s && s.title && !(s.pubtype ?? []).some((t) => SKIP_TYPES.has(t)))
+    .sort((a, b) => entrezTime(b) - entrezTime(a))
+    .slice(0, max)
     .map(toArticle);
 }
 
