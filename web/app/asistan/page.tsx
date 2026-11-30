@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 import { currentUserEmail } from "@/lib/supabaseServer";
+import { topStreaks } from "@/lib/streakBoard";
+import { StreakLeaders } from "@/components/StreakLeaders";
 
 export const metadata: Metadata = { title: "Asistan Odası" };
 
@@ -49,7 +51,7 @@ const sections = [
 ];
 
 export default async function AssistantsPage() {
-  const signedIn = !!(await currentUserEmail());
+  const [signedIn, leaders] = await Promise.all([currentUserEmail().then(Boolean), topStreaks(3)]);
   return (
     <>
       <PageTitle tone="violet" title="Asistan Odası" desc="Kardiyoloji asistanlarımız için çalışma ve vaka tartışma alanı." />
@@ -68,6 +70,15 @@ export default async function AssistantsPage() {
           </Link>
         ))}
       </div>
+      <section className="mt-8 max-w-md rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="font-semibold text-slate-900">🏆 Seri liderleri</h2>
+          <Link href="/asistan/soru-bankasi" className="text-sm font-medium text-brand">
+            Seriye başla →
+          </Link>
+        </div>
+        <StreakLeaders top={leaders} />
+      </section>
     </>
   );
 }
