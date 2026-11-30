@@ -312,6 +312,7 @@ export const studyForms: Record<string, FormSpec> = {
       {"key": "Eppendorf Numarası", "label": "Eppendorf Numarası", "type": "text", "section": "Klinik"},
       {"key": "Yaş", "label": "Yaş", "type": "number", "section": "Klinik", "step": 1},
       {"key": "Cinsiyet", "label": "Cinsiyet", "type": "select", "section": "Klinik", "options": ["Erkek", "Kadın"]},
+      {"key": "HT tipi", "label": "HT tipi", "type": "select", "section": "Klinik", "options": ["", "Yeni tanı HT (6 ay)", "Kronik HT"]},
       {"key": "Boy", "label": "Boy (cm)", "type": "number", "section": "Klinik"},
       {"key": "Kilo", "label": "Kilo (kg)", "type": "number", "section": "Klinik"},
       {"key": "TA Sistol", "label": "TA Sistol (mmHg)", "type": "number", "section": "Klinik"},
