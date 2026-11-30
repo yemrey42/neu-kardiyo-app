@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import pinnedTrends from "@/content/trend-yayinlar.json";
 import { TrendingPapers } from "@/components/TrendingPapers";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
-import { DailyCase, allCases } from "@/components/DailyCase";
+import { DailyCase } from "@/components/DailyCase";
 import { TOPICS, clinicPublications, latestCardiology, trendingCardiology, type Article } from "@/lib/pubmed";
 
 export const metadata: Metadata = { title: "Güncel Literatür" };
@@ -44,20 +43,6 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
     safe(clinicPublications),
     safe(() => trendingCardiology()),
   ]);
-  // Elle eklenen öne çıkan yayınlar (content/trend-yayinlar.json) her zaman şeridin başında
-  const pinned: Article[] = pinnedTrends.pinned.map((p, i) => ({
-    pmid: `pin-${i}`,
-    title: p.title,
-    journal: p.journal,
-    date: "Öne çıkan",
-    authors: "",
-    url: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(`"${p.title}"[ti]`)}`,
-  }));
-  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const pinnedKeys = new Set(pinned.map((p) => norm(p.title)));
-  trending.items = [...pinned, ...trending.items.filter((a) => !pinnedKeys.has(norm(a.title)))];
-  const hasCase = allCases().length > 0;
-  const hasTrend = trending.items.length > 0;
 
   return (
     <div className="space-y-8">
@@ -65,12 +50,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
         <h1 className="text-xl font-bold text-slate-900">Literatürden Güncel Gelişmeler</h1>
       </div>
 
-      {(hasCase || hasTrend) && (
-        <div className={hasCase && hasTrend ? "grid gap-6 lg:grid-cols-2 lg:items-stretch" : ""}>
-          <DailyCase />
-          <TrendingPapers items={trending.items} />
-        </div>
-      )}
+      <DailyCase />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="order-2 space-y-8 lg:order-1">
@@ -112,8 +92,13 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
           </section>
         </div>
 
-        <aside className="order-1 lg:order-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
-          <MonthlyDigest />
+        <aside className="order-1 min-w-0 lg:order-2">
+          <div className="max-h-[70vh] overflow-y-auto rounded-2xl lg:max-h-[calc(100vh-22rem)] lg:min-h-[24rem]">
+            <MonthlyDigest />
+          </div>
+          <div className="mt-6">
+            <TrendingPapers items={trending.items} />
+          </div>
         </aside>
       </div>
 

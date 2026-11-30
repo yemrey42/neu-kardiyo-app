@@ -62,7 +62,15 @@ export function TrendingPapers({ items }: { items: Article[] }) {
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
       >
-        <div ref={box} className="flex gap-4 overflow-hidden px-12">
+        <div
+          ref={box}
+          className="flex w-full min-w-0 gap-4 overflow-x-auto overscroll-x-contain px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onTouchStart={() => (paused.current = true)}
+          onTouchEnd={() => {
+            paused.current = false;
+            resumeAt.current = performance.now() + 4000;
+          }}
+        >
           {loop.map((a, i) => (
             <a
               key={`${a.pmid}-${i}`}
