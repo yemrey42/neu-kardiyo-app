@@ -43,7 +43,11 @@ export function Hero() {
         <p className="mx-auto mt-4 max-w-xl text-base text-slate-200 sm:text-lg">
           Klinik haberleri, güncel literatür, eğitim ve araştırma tek bir yerde.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+      </motion.div>
+
+      {/* Düğmeler: telefonda başlığın altında, masaüstünde fotoğrafın altındaki boş zeminde (yüzlerin üstüne gelmesin) */}
+      <motion.div style={{ opacity: textOpacity }} className="relative z-10 -mt-6 px-6 pb-12 md:absolute md:inset-x-0 md:bottom-[5%] md:m-0 md:p-0">
+        <div className="flex justify-center gap-3">
           <Link href="/literatur" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-red-50">
             Güncel literatür
           </Link>
