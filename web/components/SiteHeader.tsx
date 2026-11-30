@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoLink } from "./LogoLink";
 
 const nav = [
   { href: "/haberler", label: "Haberler" },
@@ -13,9 +14,7 @@ export function SiteHeader() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold text-brand">
-          <span aria-hidden>🫀</span> NEÜ Kardiyoloji
-        </Link>
+        <LogoLink />
         <nav className="flex flex-wrap gap-4 text-sm font-medium">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-brand">

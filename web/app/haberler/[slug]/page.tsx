@@ -3,7 +3,6 @@ import Link from "next/link";
 import { news } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { TrainingArchive } from "@/components/news/TrainingArchive";
-import { Confetti } from "@/components/news/Confetti";
 
 export function generateStaticParams() {
   return news.map((n) => ({ slug: n.slug }));
@@ -21,7 +20,6 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
       <p className="mt-1 text-sm text-slate-500">{formatDate(item.date)}</p>
       <p className="mt-6 max-w-3xl leading-relaxed">{item.body}</p>
       {item.slug === "haftalik-egitim-programi" && <TrainingArchive />}
-      {item.slug === "web-sitemiz-yayinda" && <Confetti />}
     </article>
   );
 }

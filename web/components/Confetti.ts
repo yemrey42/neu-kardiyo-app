@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-
 const COLORS = ["#0d9488", "#f59e0b", "#e11d48", "#7c3aed", "#0284c7", "#10b981"];
 
-/** Sayfa açılınca ekranı kaplayan kısa bir konfeti patlaması (bağımlılıksız, canvas). */
-export function Confetti() {
-  useEffect(() => {
+/** Ekranı kaplayan kısa bir konfeti patlaması (bağımlılıksız, canvas). */
+export function burstConfetti() {
+  {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = document.createElement("canvas");
     canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60";
@@ -61,14 +59,11 @@ export function Confetti() {
         ctx.restore();
       }
       if (elapsed < 3500) raf = requestAnimationFrame(tick);
-      else canvas.remove();
+      else {
+        canvas.remove();
+        window.removeEventListener("resize", resize);
+      }
     };
     raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      canvas.remove();
-    };
-  }, []);
-  return null;
+  }
 }
