@@ -15,6 +15,12 @@ const MODES: { id: Mode; title: string; desc: string; icon: React.ReactNode }[] 
     icon: <path d="M4 12h3l2-6 4 12 2-6h5" />,
   },
   {
+    id: "seri",
+    title: "Seri",
+    desc: "İlk yanlışa kadar devam. En uzun doğru serini geçmeye çalış.",
+    icon: <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" />,
+  },
+  {
     id: "sinav",
     title: "Sınav",
     desc: "Süre işler, cevaplar sonda açılır. Soruları işaretleyip geri dönebilirsin.",
@@ -24,12 +30,6 @@ const MODES: { id: Mode; title: string; desc: string; icon: React.ReactNode }[] 
         <path d="M12 9v4l3 2M10 2h4" />
       </>
     ),
-  },
-  {
-    id: "seri",
-    title: "Seri",
-    desc: "İlk yanlışa kadar devam. En uzun doğru serini geçmeye çalış.",
-    icon: <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" />,
   },
 ];
 
@@ -151,11 +151,20 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
   const [session, setSession] = useState<Session | null>(null);
   const [askName, setAskName] = useState(false);
   const [player, setPlayer] = useState("");
+  const autoSeri = useRef(false);
   useEffect(() => {
+    let saved = "";
     try {
-      setPlayer(window.localStorage.getItem(NAME_KEY) ?? "");
+      saved = window.localStorage.getItem(NAME_KEY) ?? "";
     } catch {}
-  }, []);
+    setPlayer(saved);
+    // "Seriye başla" bağlantısı (?seri=1): doğrudan seriye girer; isim kayıtlıysa sormadan başlar.
+    if (ranked && new URLSearchParams(window.location.search).get("seri") === "1") {
+      autoSeri.current = true;
+      setMode("seri");
+      if (!saved) setAskName(true);
+    }
+  }, [ranked]);
 
   const byKind = useMemo(() => questions.filter((q) => kinds.includes(q.kind)), [questions, kinds]);
   const categories = useMemo(() => Object.entries(countBy(byKind, (q) => q.category)).sort((a, b) => a[0].localeCompare(b[0], "tr")), [byKind]);
@@ -170,6 +179,8 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
     (m: Mode, list: BankQuestion[], n: number, name?: string) => {
       const qs = shuffle(list).slice(0, n);
       if (!qs.length) return;
+      autoSeri.current = false;
+      if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
       const now = Date.now();
       setSession({
         mode: m,
@@ -192,6 +203,11 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
     },
     [updateProgress],
   );
+
+  useEffect(() => {
+    if (!autoSeri.current || askName || !player || !pool.length) return;
+    start("seri", pool, pool.length, player);
+  }, [askName, player, pool, start]);
 
   if (session && !session.finishedAt) {
     return <Player session={session} setSession={setSession} updateProgress={updateProgress} bestStreak={progress.bestStreak} />;

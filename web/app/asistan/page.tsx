@@ -73,7 +73,7 @@ export default async function AssistantsPage() {
       <section className="mt-8 max-w-md rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="font-semibold text-slate-900">🏆 Seri liderleri</h2>
-          <Link href="/asistan/soru-bankasi" className="text-sm font-medium text-brand">
+          <Link href="/asistan/soru-bankasi?seri=1" className="text-sm font-medium text-brand">
             Seriye başla →
           </Link>
         </div>
