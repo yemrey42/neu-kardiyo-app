@@ -151,18 +151,16 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
   const [session, setSession] = useState<Session | null>(null);
   const [askName, setAskName] = useState(false);
   const [player, setPlayer] = useState("");
-  const autoSeri = useRef(false);
   useEffect(() => {
     let saved = "";
     try {
       saved = window.localStorage.getItem(NAME_KEY) ?? "";
     } catch {}
     setPlayer(saved);
-    // "Seriye başla" bağlantısı (?seri=1): doğrudan seriye girer; isim kayıtlıysa sormadan başlar.
+    // "Seriye başla" bağlantısı (?seri=1): Seri seçili ve isim/rumuz kutusu açık gelir.
     if (ranked && new URLSearchParams(window.location.search).get("seri") === "1") {
-      autoSeri.current = true;
       setMode("seri");
-      if (!saved) setAskName(true);
+      setAskName(true);
     }
   }, [ranked]);
 
@@ -179,7 +177,6 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
     (m: Mode, list: BankQuestion[], n: number, name?: string) => {
       const qs = shuffle(list).slice(0, n);
       if (!qs.length) return;
-      autoSeri.current = false;
       if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
       const now = Date.now();
       setSession({
@@ -203,11 +200,6 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
     },
     [updateProgress],
   );
-
-  useEffect(() => {
-    if (!autoSeri.current || askName || !player || !pool.length) return;
-    start("seri", pool, pool.length, player);
-  }, [askName, player, pool, start]);
 
   if (session && !session.finishedAt) {
     return <Player session={session} setSession={setSession} updateProgress={updateProgress} bestStreak={progress.bestStreak} />;
