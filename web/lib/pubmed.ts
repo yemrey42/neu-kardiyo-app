@@ -160,6 +160,22 @@ export async function latestCardiology(topicSlug: string) {
   return searchPubMed(term, { days: 14, max: 40 });
 }
 
+// "Kardiyolojide trend yayınlar": büyük dergilerin son haftalardaki kardiyoloji yayınları.
+// Önce randomize çalışma / meta-analiz gibi ses getiren yayınlar, eksik kalırsa diğer orijinal makaleler.
+export const TREND_JOURNALS = ["N Engl J Med", "Lancet", "JAMA", "JAMA Cardiol", "Eur Heart J", "Circulation", "J Am Coll Cardiol"];
+const TREND_TYPES = '("Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR "Meta-Analysis"[pt] OR "Multicenter Study"[pt])';
+
+export async function trendingCardiology(max = 16) {
+  const general = GENERAL_JOURNALS.map((j) => `"${j}"[ta]`).join(" OR ");
+  const cardio = TREND_JOURNALS.filter((j) => !GENERAL_JOURNALS.includes(j)).map((j) => `"${j}"[ta]`).join(" OR ");
+  const base = `(${cardio} OR ((${general}) AND (${CARDIO_FILTER}))) AND hasabstract NOT (review[pt] OR editorial[pt] OR comment[pt])`;
+  const top = await searchPubMed(`${base} AND ${TREND_TYPES}`, { days: 45, max });
+  if (top.length >= max) return top;
+  const rest = await searchPubMed(base, { days: 21, max: max * 2 });
+  const seen = new Set(top.map((a) => a.pmid));
+  return [...top, ...rest.filter((a) => !seen.has(a.pmid))].slice(0, max);
+}
+
 export async function clinicPublications() {
   return searchPubMed(CLINIC_TERM, { max: 20 });
 }

@@ -36,3 +36,14 @@ body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-["] { animation: none !important; }
 }
+
+/* Literatür: trend yayınlar şeridi sağa doğru akar, üzerine gelince durur */
+@keyframes trend-strip {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.trend-strip { animation: trend-strip 90s linear infinite; }
+.trend-strip:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .trend-strip { animation: none; }
+}
