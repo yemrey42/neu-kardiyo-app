@@ -1,21 +1,68 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { Article } from "@/lib/pubmed";
 
-// "Kardiyolojide trend yayınlar": büyük dergilerin güncel kardiyoloji yayınları, sağa doğru akan şerit.
+// "Kardiyolojide trend yayınlar": büyük dergilerin güncel kardiyoloji yayınları.
+// Şerit kendiliğinden sağa doğru akar; oklarla kaydırılabilir, üzerine gelince durur.
 const SHORT: Record<string, string> = {
   "N Engl J Med": "NEJM",
   "J Am Coll Cardiol": "JACC",
-  "Eur Heart J": "Eur Heart J",
   "JAMA Cardiol": "JAMA Cardiology",
 };
+const STEP = 272; // kart genişliği (256) + boşluk (16)
+const SPEED = 0.4; // piksel / kare
 
 export function TrendingPapers({ items }: { items: Article[] }) {
+  const box = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const resumeAt = useRef(0);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || items.length === 0) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const half = () => el.scrollWidth / 2;
+    el.scrollLeft = half();
+    let pos = el.scrollLeft; // kesirli konum (scrollLeft tam sayıya yuvarlanabiliyor)
+    let raf = 0;
+    const tick = () => {
+      const h = half();
+      if (!reduce && !paused.current && performance.now() > resumeAt.current) {
+        pos -= SPEED;
+        el.scrollLeft = pos;
+      } else {
+        pos = el.scrollLeft;
+      }
+      if (pos <= 1) { pos += h; el.scrollLeft = pos; }
+      else if (pos >= h * 2 - el.clientWidth - 1) { pos -= h; el.scrollLeft = pos; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [items.length]);
+
   if (items.length === 0) return null;
   const loop = [...items, ...items];
+
+  const move = (dir: -1 | 1) => {
+    const el = box.current;
+    if (!el) return;
+    resumeAt.current = performance.now() + 4000; // ok tıklanınca bir süre kendiliğinden akmasın
+    el.scrollBy({ left: dir * STEP, behavior: "smooth" });
+  };
+
+  const arrow = "absolute top-1/2 z-10 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-lg text-brand shadow ring-1 ring-rose-200 hover:bg-rose-50";
+
   return (
     <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-orange-50 py-6 shadow-md shadow-rose-900/5">
       <p className="px-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Kardiyolojide trend yayınlar</p>
-      <div className="relative mt-4 flex flex-1 items-center overflow-hidden">
-        <div className="trend-strip flex w-max gap-4 px-2" style={{ animationDuration: `${items.length * 6}s` }}>
+      <div
+        className="relative mt-4 flex flex-1 items-center"
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = false)}
+      >
+        <div ref={box} className="flex gap-4 overflow-hidden px-12">
           {loop.map((a, i) => (
             <a
               key={`${a.pmid}-${i}`}
@@ -34,8 +81,8 @@ export function TrendingPapers({ items }: { items: Article[] }) {
             </a>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-rose-50" aria-hidden />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-orange-50" aria-hidden />
+        <button type="button" aria-label="Önceki" onClick={() => move(-1)} className={`${arrow} left-2`}>‹</button>
+        <button type="button" aria-label="Sonraki" onClick={() => move(1)} className={`${arrow} right-2`}>›</button>
       </div>
     </section>
   );
