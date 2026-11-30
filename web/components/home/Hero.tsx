@@ -30,7 +30,7 @@ export function Hero() {
           quality={90}
           sizes="100vw"
           placeholder="blur"
-          className="object-cover object-[50%_72%]"
+          className="object-cover object-[50%_62%]"
         />
         {/* Başlığın okunması için üstte ve altta hafif karartma */}
         <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_bottom,rgba(2,6,23,0.72)_0%,rgba(2,6,23,0.25)_32%,transparent_55%,rgba(2,6,23,0.35)_100%)] md:block" />
