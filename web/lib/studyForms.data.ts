@@ -377,6 +377,8 @@ export const studyForms: Record<string, FormSpec> = {
       {"key": "TY vel.", "label": "TY vel. (m/sn)", "type": "number", "section": "Eko"},
       {"key": "RVOT VTI", "label": "RVOT VTI (cm)", "type": "number", "section": "Eko"},
       {"key": "RVOT accT", "label": "RVOT accT (ms)", "type": "number", "section": "Eko"},
+      {"key": "RVFWstrain", "label": "RV serbest duvar strain (%)", "type": "number", "section": "Eko"},
+      {"key": "RVFAC", "label": "RV FAC (%)", "type": "number", "section": "Eko"},
     ],
   },
 };
