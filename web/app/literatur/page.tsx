@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PageTitle } from "@/components/PageTitle";
+import { TrendingPapers } from "@/components/TrendingPapers";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
 import { DailyCase, allCases } from "@/components/DailyCase";
-import { TOPICS, clinicPublications, latestCardiology, type Article } from "@/lib/pubmed";
+import { TOPICS, clinicPublications, latestCardiology, trendingCardiology, type Article } from "@/lib/pubmed";
 
 export const metadata: Metadata = { title: "Güncel Literatür" };
-// Sayfa günde bir kez yeniden oluşturulur; PubMed yanıtları da 24 saat önbellekte kalır.
+// PubMed yanıtları 3 saat önbellekte kalır (lib/pubmed.ts).
 export const revalidate = 86400;
 
 async function safe(fn: () => Promise<Article[]>) {
@@ -38,23 +38,33 @@ function ArticleList({ items }: { items: Article[] }) {
 
 export default async function LiteraturePage({ searchParams }: { searchParams: Promise<{ konu?: string }> }) {
   const { konu = "tumu" } = await searchParams;
-  const [latest, clinic] = await Promise.all([safe(() => latestCardiology(konu)), safe(clinicPublications)]);
+  const [latest, clinic, trending] = await Promise.all([
+    safe(() => latestCardiology(konu)),
+    safe(clinicPublications),
+    safe(() => trendingCardiology()),
+  ]);
+  const hasCase = allCases().length > 0;
+  const hasTrend = trending.items.length > 0;
 
   return (
-    <div className="space-y-12">
-      <div className={allCases().length ? "grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-stretch" : ""}>
-        <PageTitle tone="teal" flush={allCases().length > 0}
-          title="Literatürden Güncel Gelişmeler"
-          desc="Önde gelen kardiyoloji dergilerinde son 14 günde yayımlanan makaleler PubMed'den her gün otomatik güncellenir."
-        />
-        <DailyCase />
+    <div className="space-y-8">
+      <div className="rounded-xl border border-teal-200 bg-gradient-to-r from-teal-100 via-cyan-50 to-transparent px-5 py-3">
+        <h1 className="text-xl font-bold text-slate-900">Literatürden Güncel Gelişmeler</h1>
       </div>
 
+      {(hasCase || hasTrend) && (
+        <div className={hasCase && hasTrend ? "grid gap-6 lg:grid-cols-2 lg:items-stretch" : ""}>
+          <DailyCase />
+          <TrendingPapers items={trending.items} />
+        </div>
+      )}
+
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <div className="order-2 space-y-12 lg:order-1">
-          <section>
+        <div className="order-2 space-y-8 lg:order-1">
+          <section className="max-h-[75vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm lg:max-h-[calc(100vh-6rem)]">
+            <div className="sticky -top-6 z-10 -mx-6 -mt-6 mb-4 bg-slate-100 px-6 pb-3 pt-6">
             <h2 className="mb-4 text-xl font-semibold">Yeni yayınlar</h2>
-            <nav className="mb-4 flex flex-wrap gap-2 text-sm">
+            <nav className="flex flex-wrap gap-2 text-sm">
               {TOPICS.map((t) => (
                 <Link
                   key={t.slug}
@@ -67,6 +77,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
                 </Link>
               ))}
             </nav>
+            </div>
             {latest.error ? (
               <p className="text-sm text-slate-500">PubMed'e şu an ulaşılamıyor, daha sonra tekrar deneyin.</p>
             ) : latest.items.length === 0 ? (
@@ -76,7 +87,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
             )}
           </section>
 
-          <section>
+          <section className="max-h-[60vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm">
             <h2 className="mb-4 text-xl font-semibold">NEÜ Tıp Fakültesinden yayınlar</h2>
             {clinic.error ? (
               <p className="text-sm text-slate-500">PubMed'e şu an ulaşılamıyor.</p>
