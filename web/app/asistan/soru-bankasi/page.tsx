@@ -26,7 +26,7 @@ export default async function QuestionBankPage() {
           {notes.length > 0 && <span className="mt-1 block text-xs opacity-80">Sebep: {notes.join(" ")}</span>}
         </p>
       )}
-      <QuestionBank questions={questions} />
+      <QuestionBank questions={questions} ranked />
       {origin === "google" && notes.length > 0 && (
         <details className="mt-10 text-xs text-slate-500">
           <summary className="cursor-pointer">Tablo notları ({notes.length})</summary>

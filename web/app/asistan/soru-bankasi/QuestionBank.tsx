@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BankQuestion, Letter, QuestionKind } from "@/lib/questionTypes";
+import { StreakLeaders as Leaders, type Leader } from "@/components/StreakLeaders";
 import { clearProgress, loadProgress, recordAnswer, saveProgress, type Progress } from "./progress";
 
 type Mode = "pratik" | "sinav" | "seri";
@@ -34,6 +35,10 @@ const MODES: { id: Mode; title: string; desc: string; icon: React.ReactNode }[] 
 
 const KIND_LABEL: Record<QuestionKind, string> = { text: "Metin", photo: "Fotoğraflı", video: "Videolu" };
 const SECONDS_PER_QUESTION = 60;
+/** Sıralamalı seride soru başına süre (sn). Süre dolarsa seri bozulmadan sonraki soruya geçilir. */
+const RANKED_SECONDS = 30;
+const NAME_KEY = "neu-seri-isim";
+
 
 type Session = {
   mode: Mode;
@@ -46,6 +51,10 @@ type Session = {
   endsAt: number | null;
   finishedAt: number | null;
   streak: number;
+  /** Sıralamalı seride oyuncunun isim/rumuzu. */
+  player?: string;
+  timedOut: boolean[];
+  qStart: number;
 };
 
 function shuffle<T>(arr: T[]): T[] {
@@ -122,7 +131,7 @@ function fmtTime(sec: number) {
 
 // ---------------------------------------------------------------------------
 
-export function QuestionBank({ questions, atlas = true }: { questions: BankQuestion[]; atlas?: boolean }) {
+export function QuestionBank({ questions, atlas = true, ranked = false }: { questions: BankQuestion[]; atlas?: boolean; ranked?: boolean }) {
   const [progress, setProgress] = useState<Progress>({ q: {}, bestStreak: 0, sessions: 0 });
   useEffect(() => setProgress(loadProgress()), []);
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
@@ -140,6 +149,13 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
   const [count, setCount] = useState<number>(20);
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
+  const [askName, setAskName] = useState(false);
+  const [player, setPlayer] = useState("");
+  useEffect(() => {
+    try {
+      setPlayer(window.localStorage.getItem(NAME_KEY) ?? "");
+    } catch {}
+  }, []);
 
   const byKind = useMemo(() => questions.filter((q) => kinds.includes(q.kind)), [questions, kinds]);
   const categories = useMemo(() => Object.entries(countBy(byKind, (q) => q.category)).sort((a, b) => a[0].localeCompare(b[0], "tr")), [byKind]);
@@ -151,7 +167,7 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
   const take = mode === "seri" ? pool.length : Math.min(count, pool.length);
 
   const start = useCallback(
-    (m: Mode, list: BankQuestion[], n: number) => {
+    (m: Mode, list: BankQuestion[], n: number, name?: string) => {
       const qs = shuffle(list).slice(0, n);
       if (!qs.length) return;
       const now = Date.now();
@@ -166,7 +182,11 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
         endsAt: m === "sinav" ? now + qs.length * SECONDS_PER_QUESTION * 1000 : null,
         finishedAt: null,
         streak: 0,
+        player: m === "seri" ? name : undefined,
+        timedOut: qs.map(() => false),
+        qStart: now,
       });
+      setAskName(false);
       updateProgress((p) => ({ ...p, sessions: p.sessions + 1 }));
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
@@ -182,7 +202,7 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
         session={session}
         bestStreak={progress.bestStreak}
         onRetryWrong={(wrong) => start("pratik", wrong, wrong.length)}
-        onAgain={() => start(session.mode, pool.length ? pool : session.qs, session.mode === "seri" ? pool.length : session.qs.length)}
+        onAgain={() => start(session.mode, pool.length ? pool : session.qs, session.mode === "seri" ? pool.length : session.qs.length, session.player)}
         onSetup={() => setSession(null)}
       />
     );
@@ -196,7 +216,7 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
     <button
       type="button"
       disabled={!take}
-      onClick={() => start(mode, pool, take)}
+      onClick={() => (ranked && mode === "seri" ? setAskName(true) : start(mode, pool, take))}
       className="rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-40"
     >
       {MODES.find((m) => m.id === mode)?.title} başlat · {take} soru
@@ -272,10 +292,44 @@ export function QuestionBank({ questions, atlas = true }: { questions: BankQuest
                 : mode === "sinav"
                   ? `Süre ${fmtTime(take * SECONDS_PER_QUESTION)} (soru başına 1 dk)`
                   : mode === "seri"
-                    ? `Rekorun: ${progress.bestStreak}`
+                    ? ranked
+                      ? `Soru başına ${RANKED_SECONDS} sn · Rekorun: ${progress.bestStreak}`
+                      : `Rekorun: ${progress.bestStreak}`
                     : "Klavye: A–E ile seç, Enter ile ilerle."}
             </p>
           </div>
+
+          {askName && (
+            <form
+              className="flex flex-wrap items-center gap-2 rounded-xl bg-red-50/60 p-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const name = player.replace(/\s+/g, " ").trim().slice(0, 24);
+                if (!name) return;
+                try {
+                  window.localStorage.setItem(NAME_KEY, name);
+                } catch {}
+                start("seri", pool, take, name);
+              }}
+            >
+              <label htmlFor="seri-isim" className="text-sm font-medium text-slate-700">
+                İsim veya rumuz
+              </label>
+              <input
+                id="seri-isim"
+                autoFocus
+                required
+                maxLength={24}
+                value={player}
+                onChange={(e) => setPlayer(e.target.value)}
+                placeholder="ör. Dr. Kalp"
+                className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none sm:max-w-xs"
+              />
+              <button type="submit" disabled={!player.trim()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+                Başla
+              </button>
+            </form>
+          )}
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-sm">
             {mode !== "seri" && (
@@ -425,6 +479,7 @@ function Player({
   const chosen = answers[index];
   const isRevealed = revealed[index];
   const exam = mode === "sinav";
+  const timed = mode === "seri" && !!session.player;
   const [now, setNow] = useState(() => Date.now());
   const [pulse, setPulse] = useState(0);
   const [confirmEnd, setConfirmEnd] = useState(false);
@@ -442,10 +497,21 @@ function Player({
   }, [setSession, updateProgress]);
 
   useEffect(() => {
-    if (!session.endsAt) return;
-    const t = setInterval(() => setNow(Date.now()), 500);
+    if (!session.endsAt && !timed) return;
+    const t = setInterval(() => setNow(Date.now()), timed ? 200 : 500);
     return () => clearInterval(t);
-  }, [session.endsAt]);
+  }, [session.endsAt, timed]);
+  // Sıralamalı seri: süre dolarsa seri bozulmaz, sonraki soruya geçilir.
+  const qLeft = timed ? Math.max(0, RANKED_SECONDS - (now - session.qStart) / 1000) : 0;
+  useEffect(() => {
+    if (!timed || isRevealed || qLeft > 0) return;
+    setSession((s) => {
+      if (!s || s.finishedAt || s.revealed[s.index] || s.timedOut[s.index]) return s;
+      const timedOut = s.timedOut.map((t, i) => (i === s.index ? true : t));
+      if (s.index >= s.qs.length - 1) return { ...s, timedOut, finishedAt: Date.now() };
+      return { ...s, timedOut, index: s.index + 1, qStart: Date.now() };
+    });
+  }, [timed, isRevealed, qLeft, setSession]);
   useEffect(() => {
     if (session.endsAt && now >= session.endsAt) finish();
   }, [now, session.endsAt, finish]);
@@ -453,7 +519,7 @@ function Player({
   const goTo = useCallback(
     (i: number) => {
       setConfirmEnd(false);
-      setSession((s) => (s ? { ...s, index: Math.max(0, Math.min(s.qs.length - 1, i)) } : s));
+      setSession((s) => (s ? { ...s, index: Math.max(0, Math.min(s.qs.length - 1, i)), qStart: Date.now() } : s));
       topRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     },
     [setSession],
@@ -466,7 +532,7 @@ function Player({
         setSession((s) => (s ? { ...s, answers: s.answers.map((a, i) => (i === s.index ? letter : a)) } : s));
         return;
       }
-      if (isRevealed) return;
+      if (isRevealed || (timed && qLeft <= 0)) return;
       const correct = letter === q.correct;
       updateProgress((p) => {
         const next = recordAnswer(p, q.id, correct);
@@ -485,7 +551,7 @@ function Player({
           : s,
       );
     },
-    [q, exam, isRevealed, session.streak, setSession, updateProgress],
+    [q, exam, isRevealed, timed, qLeft, session.streak, setSession, updateProgress],
   );
 
   const next = useCallback(() => {
@@ -546,11 +612,24 @@ function Player({
                 {mode === "seri" && <span className="text-xs font-normal text-slate-500">/ rekor {Math.max(bestStreak, session.streak)}</span>}
               </span>
             )}
+            {timed && !isRevealed && (
+              <span className={`font-mono text-base font-semibold tabular-nums ${qLeft <= 10 ? "text-brand" : "text-slate-800"}`} aria-label="Bu soru için kalan süre">
+                {Math.ceil(qLeft)} sn
+              </span>
+            )}
             <button type="button" onClick={exam ? () => setConfirmEnd(true) : finish} className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-600 hover:border-brand hover:text-brand">
               Bitir
             </button>
           </div>
         </div>
+        {timed && (
+          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden>
+            <div
+              className={`h-full rounded-full transition-[width] duration-200 ease-linear ${qLeft <= 10 ? "bg-brand" : "bg-violet-500"}`}
+              style={{ width: `${isRevealed ? 0 : (qLeft / RANKED_SECONDS) * 100}%` }}
+            />
+          </div>
+        )}
         {mode !== "seri" && (
           <div className="mt-2.5 flex gap-[3px]" aria-hidden>
             {qs.map((qq, i) => {
@@ -586,6 +665,10 @@ function Player({
             </button>
           )}
         </div>
+
+        {timed && index > 0 && session.timedOut[index - 1] && !isRevealed && (
+          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Önceki sorunun süresi doldu; serin devam ediyor.</p>
+        )}
 
         {q.media && <Media media={q.media} />}
 
@@ -741,6 +824,19 @@ function Results({
 }) {
   const { mode, qs, answers } = session;
   const [onlyWrong, setOnlyWrong] = useState(true);
+  const [board, setBoard] = useState<{ top: Leader[]; saved: boolean } | null>(null);
+  const sent = useRef(false);
+  useEffect(() => {
+    if (mode !== "seri" || !session.player || sent.current) return;
+    sent.current = true;
+    const played = qs
+      .map((qq, i) => (session.revealed[i] ? { id: qq.id, a: answers[i] } : session.timedOut[i] ? { id: qq.id, a: null } : null))
+      .filter(Boolean);
+    fetch("/api/seri", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: session.player, answers: played }) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && setBoard({ top: d.top ?? [], saved: !!d.saved }))
+      .catch(() => {});
+  }, [mode, qs, answers, session]);
   // Seri ve pratikte yalnızca görülen sorular sayılır
   const seenIdx = qs.map((_, i) => i).filter((i) => mode === "sinav" || session.revealed[i]);
   const correct = seenIdx.filter((i) => answers[i] === qs[i].correct);
@@ -807,6 +903,13 @@ function Results({
           </div>
         </div>
       </section>
+
+      {board && board.top.length > 0 && (
+        <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
+          <h2 className="font-semibold text-slate-900">Seri liderleri</h2>
+          <Leaders top={board.top} me={session.player} />
+        </section>
+      )}
 
       {byCat.length > 1 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -879,3 +982,4 @@ function Results({
     </div>
   );
 }
+
