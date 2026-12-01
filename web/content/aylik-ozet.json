@@ -3,7 +3,7 @@
     {
       "month": "2026-11",
       "title": "Kasım 2026",
-      "intro": "AHA Bilimsel Oturumları 2026 (Chicago, 6-9 Kasım) ve TCT 2026'nın (San Diego) öne çıkan sonuçları.",
+      "intro": "AHA Bilimsel Oturumları 2026 (Chicago, 6-9 Kasım) ve TCT 2026'nın (San Diego) öne çıkan sonuçları ile ilk FXIa inhibitörünün FDA onayı.",
       "items": [
         {
           "category": "Kongre",
@@ -18,6 +18,20 @@
           "summary": "Ventriküler pacing ihtiyacı ≥%20 ve EF >%35 olan AV blok hastalarında (n=685) LBBAP; ölüm, KY yatışı veya pacing kaynaklı kardiyomiyopati birleşik sonlanımını azalttı (%8,5 vs %19,2; HR 0,41). Pacing kaynaklı KMP %0 vs %11,7. Çalışma ara analizde erken durduruldu; etki büyüklüğü abartılmış olabilir.",
           "source": "AHA 2026 · NEJM",
           "url": "https://www.tctmd.com/news/better-outcomes-lbb-vs-rv-pacing-atrioventricular-block"
+        },
+        {
+          "category": "Değişiklik",
+          "title": "FDA, ilk FXIa inhibitörü asundexian'ı onayladı",
+          "summary": "FDA 9 Kasım'da asundexian'ı (50 mg/gün), yakın zamanda geçirilmiş hafif-orta nonkardiyoembolik iskemik inme veya yüksek riskli TİA sonrası antiplatelet tedaviye ek olarak onayladı. Onay, OCEANIC-STROKE'a (n=12.327) dayanıyor: tekrarlayan iskemik inme azaldı (HR 0,74), majör kanamada anlamlı artış yok (HR 1,10). AF'de inme önlemi için onaylı değil.",
+          "source": "FDA · AJMC",
+          "url": "https://www.ajmc.com/view/fda-approves-asundexian-first-fxia-inhibitor-to-prevent-repeat-stroke"
+        },
+        {
+          "category": "Kongre",
+          "title": "STREAM: Yaşlılarda primer korumada statin kesilmesi",
+          "summary": "≥70 yaş, KVH'si olmayan ve en az iki kronik hastalığı bulunan 1.880 hastada statinin kesilmesi, 2 yıllık ölüm/MI/iskemik inme açısından non-inferior bulundu. Ancak olaylar kesilen kolda daha sıktı (%12,7 vs %9,2); yaklaşık her 40 kişiden birinde 2 yılda ek bir olay. Kesme kararı risk-yarar konuşmasıyla verilmeli.",
+          "source": "AHA 2026 · NEJM",
+          "url": "https://www.tctmd.com/news/elderly-patients-statins-primary-prevention-can-stop-its-not-risk-free-stream"
         },
         {
           "category": "Kongre",
