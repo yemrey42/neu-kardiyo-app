@@ -54,7 +54,8 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="order-2 space-y-8 lg:order-1">
-          <section className="max-h-[75vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm lg:max-h-[calc(100vh-6rem)]">
+          {/* key: konu değişince yalnızca liste başa döner; sayfa yerinde kalır */}
+          <section key={konu} className="max-h-[75vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm lg:max-h-[calc(100vh-6rem)]">
             <div className="sticky -top-6 z-10 -mx-6 -mt-6 mb-4 bg-slate-100 px-6 pb-3 pt-6">
             <h2 className="mb-4 text-xl font-semibold">Yeni yayınlar</h2>
             <nav className="flex flex-wrap gap-2 text-sm">
@@ -62,6 +63,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
                 <Link
                   key={t.slug}
                   href={t.slug === "tumu" ? "/literatur" : `/literatur?konu=${t.slug}`}
+                  scroll={false}
                   className={`rounded-full border px-3 py-1 ${
                     t.slug === konu ? "border-brand bg-brand text-white" : "border-slate-300 bg-white hover:border-brand"
                   }`}
