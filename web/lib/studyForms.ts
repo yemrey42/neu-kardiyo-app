@@ -58,6 +58,17 @@ export function computeDerived(slug: string, row: Row): Row {
     out["Endpoint başarılı"] = recurrence ? "False" : "True";
   }
 
+  if (slug === "ivig-eko") {
+    const e = num(row["Mitral E (cm/sn)"]);
+    const a = num(row["Mitral A (cm/sn)"]);
+    const eSep = num(row["Septal e' (cm/sn)"]);
+    const eLat = num(row["Lateral e' (cm/sn)"]);
+    const eMean = eSep > 0 && eLat > 0 ? (eSep + eLat) / 2 : eSep || eLat;
+    out["E/A"] = a > 0 ? fmt(e / a, 2) : "";
+    out["Ortalama E/e'"] = e > 0 && eMean > 0 ? fmt(e / eMean, 1) : "";
+    out["LAVI (mL/m2)"] = bsa > 0 ? fmt(num(row["LAESV (mL)"]) / bsa, 1) : "";
+  }
+
   if (slug === "pbmv-rv-pa") {
     const mvaPlan = num(row["MVA planimetri (cm2)"]);
     const mvaPht = num(row["MVA PHT (cm2)"]);

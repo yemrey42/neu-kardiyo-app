@@ -16,6 +16,13 @@ export type StudySheetConfig = {
 const TWO_VISITS = { "1. Başlangıç": "BASLANGIC", "2. Kontrol": "KONTROL" };
 
 export const studySheetConfig: Record<string, StudySheetConfig> = {
+  // Yeni çalışma (2026-12-02): kendi sekmesi, hasta başına tek kayıt.
+  "ivig-eko": {
+    tab: "IVIG-EKO",
+    idCol: "Dosya No",
+    uniqueCol: "Dosya No",
+    listCols: [["Hekim", "Hekim"], ["Çalışma Grubu", "Grup"], ["LVEF (%)", "LVEF"], ["LV GLS (%)", "LV GLS"], ["LA Reservoir Strain (%)", "LA strain"], ["LAVI (mL/m2)", "LAVI"]],
+  },
   "h-type-ht": {
     tab: "h-type HT",
     idCol: "Dosya Numarası",
