@@ -58,6 +58,26 @@ export function computeDerived(slug: string, row: Row): Row {
     out["Endpoint başarılı"] = recurrence ? "False" : "True";
   }
 
+  if (slug === "ivig-eko") {
+    const e = num(row["Mitral E (cm/sn)"]);
+    const a = num(row["Mitral A (cm/sn)"]);
+    const eSep = num(row["Septal e' (cm/sn)"]);
+    const eLat = num(row["Lateral e' (cm/sn)"]);
+    const eMean = eSep > 0 && eLat > 0 ? (eSep + eLat) / 2 : eSep || eLat;
+    out["E/A"] = a > 0 ? fmt(e / a, 2) : "";
+    out["Ortalama E/e'"] = e > 0 && eMean > 0 ? fmt(e / eMean, 1) : "";
+    out["E/septal e'"] = e > 0 && eSep > 0 ? fmt(e / eSep, 1) : "";
+    out["E/lateral e'"] = e > 0 && eLat > 0 ? fmt(e / eLat, 1) : "";
+    const edv = num(row["LVEDV (mL)"]);
+    const esv = num(row["LVESV (mL)"]);
+    out["SV (mL)"] = edv > 0 && esv > 0 ? fmt(edv - esv, 1) : "";
+    out["LVEDVi (mL/m2)"] = bsa > 0 && edv > 0 ? fmt(edv / bsa, 1) : "";
+    out["LVESVi (mL/m2)"] = bsa > 0 && esv > 0 ? fmt(esv / bsa, 1) : "";
+    out["LAVI (mL/m2)"] = bsa > 0 ? fmt(num(row["LAESV (mL)"]) / bsa, 1) : "";
+    const laedv = num(row["LAEDV (mL)"]);
+    out["LACI"] = laedv > 0 && edv > 0 ? fmt(laedv / edv, 3) : "";
+  }
+
   if (slug === "pbmv-rv-pa") {
     const mvaPlan = num(row["MVA planimetri (cm2)"]);
     const mvaPht = num(row["MVA PHT (cm2)"]);

@@ -112,6 +112,14 @@ export type Study = {
 // Streamlit'teki "NEÜ Klinik Çalışmalar" listesi
 export const studies: Study[] = [
   {
+    slug: "ivig-eko",
+    title: "IVIG – Subklinik Kardiyak Etkilenme",
+    area: "Ekokardiyografi",
+    summary: "Düzenli IVIG alan, EF'si korunmuş hastalarda LV GLS ve LA rezervuar strain ile subklinik kardiyak disfonksiyon; immün disregülasyon ve enfeksiyon endikasyonu gruplarının karşılaştırması.",
+    ethicsApprovalNo: null,
+    status: "aktif",
+  },
+  {
     slug: "h-type-ht",
     title: "H-Type HT Çalışması",
     area: "Hipertansiyon",
