@@ -384,7 +384,7 @@ export const studyForms: Record<string, FormSpec> = {
   },
   "ivig-eko": {
     visits: [],
-    computed: ["BMI", "BSA", "E/A", "Ortalama E/e'", "E/septal e'", "E/lateral e'", "sPAB (mmHg)", "SV (mL)", "LVEDVi (mL/m2)", "LVESVi (mL/m2)", "LAVI (mL/m2)"],
+    computed: ["BMI", "BSA", "E/A", "Ortalama E/e'", "E/septal e'", "E/lateral e'", "sPAB (mmHg)", "SV (mL)", "LVEDVi (mL/m2)", "LVESVi (mL/m2)", "LAVI (mL/m2)", "LACI"],
     fields: [
       {"key": "Hekim", "label": "Veriyi Giren Hekim (Zorunlu)", "type": "text", "section": "Klinik"},
       {"key": "Yaş", "label": "Yaş", "type": "number", "section": "Klinik", "step": 1},
@@ -410,6 +410,7 @@ export const studyForms: Record<string, FormSpec> = {
       {"key": "RAP (mmHg)", "label": "Tahmini RAP (VCI'ye göre, mmHg)", "type": "select", "section": "Eko – Diyastolik fonksiyon", "options": ["", "3", "8", "15"]},
       {"key": "LA Reservoir Strain (%)", "label": "LA rezervuar strain (%)", "type": "number", "section": "Eko – Sol atriyum"},
       {"key": "LAESV (mL)", "label": "LAESV (mL)", "type": "number", "section": "Eko – Sol atriyum"},
+      {"key": "LAEDV (mL)", "label": "LAEDV (mL) (LA diyastol sonu, minimum hacim)", "type": "number", "section": "Eko – Sol atriyum"},
       {"key": "MR Derecesi", "label": "MR derecesi (0-4)", "type": "select", "section": "Kapaklar / Perikard", "options": ["", "0", "1", "2", "3", "4"]},
       {"key": "TR Derecesi", "label": "TR derecesi (0-4)", "type": "select", "section": "Kapaklar / Perikard", "options": ["", "0", "1", "2", "3", "4"]},
       {"key": "AR Derecesi", "label": "AR derecesi (0-4)", "type": "select", "section": "Kapaklar / Perikard", "options": ["", "0", "1", "2", "3", "4"]},

@@ -77,6 +77,8 @@ export function computeDerived(slug: string, row: Row): Row {
     out["LVEDVi (mL/m2)"] = bsa > 0 && edv > 0 ? fmt(edv / bsa, 1) : "";
     out["LVESVi (mL/m2)"] = bsa > 0 && esv > 0 ? fmt(esv / bsa, 1) : "";
     out["LAVI (mL/m2)"] = bsa > 0 ? fmt(num(row["LAESV (mL)"]) / bsa, 1) : "";
+    const laedv = num(row["LAEDV (mL)"]);
+    out["LACI"] = laedv > 0 && edv > 0 ? fmt(laedv / edv, 3) : "";
   }
 
   if (slug === "pbmv-rv-pa") {
