@@ -68,12 +68,9 @@ export function computeDerived(slug: string, row: Row): Row {
     out["Ortalama E/e'"] = e > 0 && eMean > 0 ? fmt(e / eMean, 1) : "";
     out["E/septal e'"] = e > 0 && eSep > 0 ? fmt(e / eSep, 1) : "";
     out["E/lateral e'"] = e > 0 && eLat > 0 ? fmt(e / eLat, 1) : "";
-    const tr = num(row["TR Vmax (m/sn)"]);
-    out["sPAB (mmHg)"] = tr > 0 ? fmt(4 * tr ** 2 + num(row["RAP (mmHg)"]), 1) : "";
     const edv = num(row["LVEDV (mL)"]);
     const esv = num(row["LVESV (mL)"]);
     out["SV (mL)"] = edv > 0 && esv > 0 ? fmt(edv - esv, 1) : "";
-    if (!num(row["LVEF (%)"]) && edv > 0 && esv > 0) out["LVEF (%)"] = fmt(((edv - esv) / edv) * 100, 1);
     out["LVEDVi (mL/m2)"] = bsa > 0 && edv > 0 ? fmt(edv / bsa, 1) : "";
     out["LVESVi (mL/m2)"] = bsa > 0 && esv > 0 ? fmt(esv / bsa, 1) : "";
     out["LAVI (mL/m2)"] = bsa > 0 ? fmt(num(row["LAESV (mL)"]) / bsa, 1) : "";
