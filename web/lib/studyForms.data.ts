@@ -384,7 +384,7 @@ export const studyForms: Record<string, FormSpec> = {
   },
   "ivig-eko": {
     visits: [],
-    computed: ["BMI", "BSA", "E/A", "Ortalama E/e'", "LAVI (mL/m2)"],
+    computed: ["BMI", "BSA", "E/A", "Ortalama E/e'", "E/septal e'", "E/lateral e'", "sPAB (mmHg)", "SV (mL)", "LVEDVi (mL/m2)", "LVESVi (mL/m2)", "LAVI (mL/m2)"],
     fields: [
       {"key": "Hekim", "label": "Veriyi Giren Hekim (Zorunlu)", "type": "text", "section": "Klinik"},
       {"key": "Yaş", "label": "Yaş", "type": "number", "section": "Klinik", "step": 1},
@@ -396,7 +396,7 @@ export const studyForms: Record<string, FormSpec> = {
       {"key": "NT-proBNP", "label": "NT-proBNP (pg/mL)", "type": "number", "section": "Laboratuvar"},
       {"key": "CRP", "label": "CRP (mg/L)", "type": "number", "section": "Laboratuvar"},
       {"key": "Kalp Hızı (/dk)", "label": "Kalp hızı (/dk)", "type": "number", "section": "Eko – LV", "step": 1},
-      {"key": "LVEF (%)", "label": "LVEF (%)", "type": "number", "section": "Eko – LV"},
+      {"key": "LVEF (%)", "label": "LVEF (%) (boş bırakılırsa hacimlerden hesaplanır)", "type": "number", "section": "Eko – LV"},
       {"key": "LVEDD (mm)", "label": "LVEDD (mm)", "type": "number", "section": "Eko – LV"},
       {"key": "LVESD (mm)", "label": "LVESD (mm)", "type": "number", "section": "Eko – LV"},
       {"key": "LVEDV (mL)", "label": "LVEDV (mL)", "type": "number", "section": "Eko – LV"},
@@ -407,7 +407,7 @@ export const studyForms: Record<string, FormSpec> = {
       {"key": "Septal e' (cm/sn)", "label": "Septal e' (cm/sn)", "type": "number", "section": "Eko – Diyastolik fonksiyon"},
       {"key": "Lateral e' (cm/sn)", "label": "Lateral e' (cm/sn)", "type": "number", "section": "Eko – Diyastolik fonksiyon"},
       {"key": "TR Vmax (m/sn)", "label": "TR Vmax (m/sn)", "type": "number", "section": "Eko – Diyastolik fonksiyon"},
-      {"key": "sPAB (mmHg)", "label": "Tahmini sPAB (mmHg)", "type": "number", "section": "Eko – Diyastolik fonksiyon"},
+      {"key": "RAP (mmHg)", "label": "Tahmini RAP (VCI'ye göre, mmHg)", "type": "select", "section": "Eko – Diyastolik fonksiyon", "options": ["", "3", "8", "15"]},
       {"key": "LA Reservoir Strain (%)", "label": "LA rezervuar strain (%)", "type": "number", "section": "Eko – Sol atriyum"},
       {"key": "LAESV (mL)", "label": "LAESV (mL)", "type": "number", "section": "Eko – Sol atriyum"},
       {"key": "MR Derecesi", "label": "MR derecesi (0-4)", "type": "select", "section": "Kapaklar / Perikard", "options": ["", "0", "1", "2", "3", "4"]},
