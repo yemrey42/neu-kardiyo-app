@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "date": "2026-12-04",
+      "title": "Kalp içinde kürdan: aorta–sağ ventrikül fistülü ve infektif endokardit",
+      "summary": "Düşme sonrası göğüs ağrısıyla başvurup sirkumfleks PKG yapılan, ardından tamponad nedeniyle perikardiyal drenaj uygulanan 72 yaşındaki erkek hasta bir ay sonra halsizlikle döndü; floroskopi ve toraks BT'de görülmeyen yabancı cisim, TTE'de sağ ventrikül inferior duvarına gömülü, akustik gölge veren lineer hiperekoik yapı olarak saptandı ve sağ Valsalva sinüsünden sağ ventriküle sürekli soldan sağa akımlı fistül izlendi. Cerrahide yabancı cismin kürdan olduğu anlaşıldı, triküspit vejetasyonları ve aort anülüs komşuluğunda enfekte doku bulundu; fistül onarılarak aort kapak replasmanı ve triküspit onarımı yapıldı, hasta IV antibiyotik sonrası taburcu edildi.",
+      "modality": "TTE",
+      "source": "European Heart Journal - Case Reports · 2 Aralık 2026",
+      "url": "https://doi.org/10.1093/ehjcr/ytag874"
+    },
+    {
       "date": "2026-12-03",
       "title": "Kardiyak BT'de gözden kaçan LVAD outflow greft anastomoz darlığı",
       "summary": "HeartMate 3 LVAD'li 54 yaşındaki erkek hastada cihazın tahmini akımı 5,2 L/dk olmasına karşın ilerleyici hipoperfüzyon ve kötüleşen böbrek fonksiyonu gelişti; sağ kalp kateterizasyonunda biventriküler dolum basınçları yüksek, kardiyak indeks 1,9 L/dk/m² bulundu ve transaksiyel BT anjiyografi başlangıçta normal raporlandı. Multiplanar reformat ve en face planimetri ile yeniden değerlendirmede outflow greft-aort anastomozunda alan bazlı %70 darlık saptandı, sinematik render ile 3B gösterildi; anjiyografi ve IVUS ile doğrulanan darlık kaplı stentle tedavi edildi.",
