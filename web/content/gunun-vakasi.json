@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "date": "2026-12-03",
+      "title": "Kardiyak BT'de gözden kaçan LVAD outflow greft anastomoz darlığı",
+      "summary": "HeartMate 3 LVAD'li 54 yaşındaki erkek hastada cihazın tahmini akımı 5,2 L/dk olmasına karşın ilerleyici hipoperfüzyon ve kötüleşen böbrek fonksiyonu gelişti; sağ kalp kateterizasyonunda biventriküler dolum basınçları yüksek, kardiyak indeks 1,9 L/dk/m² bulundu ve transaksiyel BT anjiyografi başlangıçta normal raporlandı. Multiplanar reformat ve en face planimetri ile yeniden değerlendirmede outflow greft-aort anastomozunda alan bazlı %70 darlık saptandı, sinematik render ile 3B gösterildi; anjiyografi ve IVUS ile doğrulanan darlık kaplı stentle tedavi edildi.",
+      "modality": "Kardiyak BT",
+      "source": "JACC: Case Reports · 1 Aralık 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117317/"
+    },
+    {
       "date": "2026-12-02",
       "title": "Atipik kor triatriatum sinistrumda iki ayrı bölgede sol atriyal trombüs: seri TEE ile izlem",
       "summary": "Tekrarlayan çarpıntı, baş dönmesi ve göğüste sıkışma yakınmalarıyla başvuran, hipertansiyonlu 70 yaşındaki erkek hastada TEE sol atriyumu ana ve aksesuar odacığa ayıran fenestrasyonlu bir membran (en büyük fenestrasyon yaklaşık 18 mm) ile aksesuar odacıkta 23 × 16 mm mobil trombüs ve sol atriyal apendikste 27 × 12 mm geniş tabanlı trombüs gösterdi. Ablasyon ertelendi, cerrahiyi reddeden hastaya antikoagülan başlandı ve 34 gün sonraki kontrol TEE'de her iki trombüsün kaybolduğu görülerek ablasyon klinik olarak belirgin embolik olay olmadan yapıldı.",
