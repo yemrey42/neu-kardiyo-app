@@ -1,7 +1,7 @@
 import Link from "next/link";
 import data from "@/content/gunun-vakasi.json";
 
-// "Günün vakası": literatürden, ek videosu olan bir kardiyak görüntüleme vakası.
+// "Günün vakası": literatürden güncel bir kardiyak görüntüleme vakası.
 // İçerik web/content/gunun-vakasi.json'dan gelir; her gün zamanlanmış görev en başa yeni vaka ekler.
 export type DailyCaseItem = {
   date: string; // YYYY-MM-DD (sitede gösterildiği gün)
@@ -10,6 +10,7 @@ export type DailyCaseItem = {
   modality: string; // ör. "TEE", "Kardiyak MR"
   source: string; // ör. "JACC Case Reports · 2026"
   url: string;
+  video?: boolean; // makalede ek video varsa true; etiket yalnızca o zaman gösterilir
 };
 
 export function allCases(): DailyCaseItem[] {
@@ -27,7 +28,7 @@ export function CaseCard({ c, large = false }: { c: DailyCaseItem; large?: boole
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded bg-white px-1.5 py-0.5 font-semibold uppercase tracking-wide text-violet-700 ring-1 ring-violet-200">{c.modality}</span>
         <span className="text-slate-500">{formatCaseDate(c.date)}</span>
-        <span className="text-violet-700">▶ video</span>
+        {c.video && <span className="text-violet-700">▶ video</span>}
       </div>
       <h3 className={`mt-2 font-semibold leading-snug text-slate-900 ${large ? "text-lg" : ""}`}>{c.title}</h3>
       <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.summary}</p>
