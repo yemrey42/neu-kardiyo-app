@@ -72,7 +72,11 @@ export const TOPICS: { slug: string; label: string; term: string }[] = [
 ];
 
 // NEÜ Meram Tıp Fakültesi yayınları (adres alanında kurum + tıp fakültesi/Meram geçenler)
-export const CLINIC_TERM = '("Necmettin Erbakan"[ad]) AND (medicine[ad] OR medical[ad] OR Meram[ad])';
+// NEÜ Tıp Fakültesi Kardiyoloji'nin yer aldığı yayınlar (ilk/son yazar olması gerekmez; katkı yeterli).
+// PubMed [ad] araması yazarların adreslerini ayrı ayrı eşleştirdiği için, sonuçlar ayrıca
+// tek bir adreste hem "Necmettin Erbakan" hem "Kardiyoloji/Cardiology" geçiyor mu diye kontrol edilir.
+export const CLINIC_TERM = '"Necmettin Erbakan"[ad] AND (cardiology[ad] OR kardiyoloji[ad])';
+const CLINIC_AFFIL = (a: string) => /erbakan/i.test(a) && /cardiolog|kardiyoloj/i.test(a);
 
 function params(extra: Record<string, string>) {
   const p = new URLSearchParams({ db: "pubmed", retmode: "json", tool: "neu-cardio-web", ...extra });
@@ -176,6 +180,29 @@ export async function trendingCardiology(max = 16) {
   return [...top, ...rest.filter((a) => !seen.has(a.pmid))].slice(0, max);
 }
 
-export async function clinicPublications() {
-  return searchPubMed(CLINIC_TERM, { max: 20 });
+export async function clinicPublications(max = 20): Promise<Article[]> {
+  const search = await getJson(`${BASE}/esearch.fcgi?${params({ term: CLINIC_TERM, retmax: "150", sort: "pub_date" })}`);
+  const ids: string[] = search?.esearchresult?.idlist ?? [];
+  if (ids.length === 0) return [];
+  const res = await fetch(`${BASE}/efetch.fcgi?${params({ id: ids.join(","), retmode: "xml" })}`, {
+    next: { revalidate: REVALIDATE },
+  });
+  if (!res.ok) throw new Error(`PubMed ${res.status}`);
+  const xml = await res.text();
+  const keep = new Set<string>();
+  for (const art of xml.split("<PubmedArticle>").slice(1)) {
+    const pmid = art.match(/<PMID[^>]*>(\d+)<\/PMID>/)?.[1];
+    const affs = [...art.matchAll(/<Affiliation>([\s\S]*?)<\/Affiliation>/g)].map((m) => m[1]);
+    if (pmid && affs.some(CLINIC_AFFIL)) keep.add(pmid);
+  }
+  const verified = ids.filter((id) => keep.has(id)).slice(0, max * 2);
+  if (verified.length === 0) return [];
+  const summary = await getJson(`${BASE}/esummary.fcgi?${params({ id: verified.join(",") })}`);
+  const result = summary?.result ?? {};
+  return verified
+    .map((uid) => result[uid] as Summary)
+    .filter((s) => s && s.title && !(s.pubtype ?? []).some((t) => SKIP_TYPES.has(t)))
+    .sort((a, b) => entrezTime(b) - entrezTime(a))
+    .slice(0, max)
+    .map(toArticle);
 }
