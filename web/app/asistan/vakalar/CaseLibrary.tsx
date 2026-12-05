@@ -192,6 +192,63 @@ function Viewer({ m }: { m: CaseMedia }) {
   );
 }
 
+/** Vakanın kendi linkini paylaşır (cevap paylaşılmaz). Telefonda sistemin paylaşım menüsü açılır
+ *  (WhatsApp vb.); masaüstünde WhatsApp ve "linki kopyala" seçenekleri çıkar. */
+function ShareCase({ c }: { c: ClinicalCase }) {
+  const [menu, setMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const url = () => `${location.origin}${location.pathname}#${encodeURIComponent(c.id)}`;
+  const text = () => {
+    const q = (c.title || c.question).replace(/\s+/g, " ").trim();
+    return `🫀 NEÜ Kardiyoloji – Kliniğimizden Vakalar\n${q.length > 140 ? q.slice(0, 137) + "…" : q}\nSen ne düşünüyorsun?`;
+  };
+  const share = async () => {
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: "Kliniğimizden Vakalar", text: text(), url: url() });
+      } catch {}
+      return;
+    }
+    setMenu((m) => !m);
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+  return (
+    <span className="relative">
+      <button type="button" onClick={share} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 hover:border-brand hover:text-brand">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+        </svg>
+        Paylaş
+      </button>
+      {menu && (
+        <span className="absolute right-0 z-20 mt-2 flex w-52 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-lg">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`${text()}\n${url()}`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenu(false)}
+            className="px-4 py-2.5 hover:bg-emerald-50"
+          >
+            💬 WhatsApp'ta paylaş
+          </a>
+          <button type="button" onClick={copy} className="px-4 py-2.5 text-left hover:bg-slate-50">
+            {copied ? "✓ Link kopyalandı" : "🔗 Linki kopyala"}
+          </button>
+        </span>
+      )}
+    </span>
+  );
+}
+
 function CaseView({
   c,
   onBack,
@@ -221,6 +278,7 @@ function CaseView({
           ← Tüm vakalar
         </button>
         <span className="flex gap-2">
+          <ShareCase c={c} />
           <button type="button" disabled={!onPrev} onClick={onPrev} className="rounded-lg border border-slate-300 px-3 py-1.5 disabled:opacity-30">
             ← Önceki
           </button>
