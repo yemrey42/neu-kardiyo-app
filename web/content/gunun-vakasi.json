@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "date": "2026-12-05",
+      "title": "Sol ventrikül çıkış yoluna embolize ASD okluderinin perkütan kurtarılması",
+      "summary": "16 mm Amplatzer septal okluder implantasyonundan yaklaşık 4 saat sonra çarpıntı gelişen 71 yaşındaki kadın hastada ekokardiyografi, cihazın sol ventrikül çıkış yoluna embolize olduğunu gösterdi. Doğrudan retrograd snare ile yakalama başarısız olunca komşu kılavuz tel üzerinden snare ile dolaylı kontrol sağlandı ve hızlı ventriküler pacing eşliğinde aortaya çekilen cihaz 18F arteriyel kılıftan çıkarıldı; geçici iletim bozukluğu taburculuk öncesi düzeldi, hasta 6. ayda asemptomatikti.",
+      "modality": "TEE",
+      "source": "JACC: Case Reports · 3 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111778"
+    },
+    {
       "date": "2026-12-04",
       "title": "Kalp içinde kürdan: aorta–sağ ventrikül fistülü ve infektif endokardit",
       "summary": "Düşme sonrası göğüs ağrısıyla başvurup sirkumfleks PKG yapılan, ardından tamponad nedeniyle perikardiyal drenaj uygulanan 72 yaşındaki erkek hasta bir ay sonra halsizlikle döndü; floroskopi ve toraks BT'de görülmeyen yabancı cisim, TTE'de sağ ventrikül inferior duvarına gömülü, akustik gölge veren lineer hiperekoik yapı olarak saptandı ve sağ Valsalva sinüsünden sağ ventriküle sürekli soldan sağa akımlı fistül izlendi. Cerrahide yabancı cismin kürdan olduğu anlaşıldı, triküspit vejetasyonları ve aort anülüs komşuluğunda enfekte doku bulundu; fistül onarılarak aort kapak replasmanı ve triküspit onarımı yapıldı, hasta IV antibiyotik sonrası taburcu edildi.",
