@@ -83,7 +83,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
           </section>
 
           <section className="max-h-[60vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">NEÜ Tıp Fakültesinden yayınlar</h2>
+            <h2 className="mb-4 text-xl font-semibold">Kliniğimizin yer aldığı yayınlar</h2>
             {clinic.error ? (
               <p className="text-sm text-slate-500">PubMed'e şu an ulaşılamıyor.</p>
             ) : clinic.items.length === 0 ? (
