@@ -1,5 +1,6 @@
 import Link from "next/link";
 import digest from "@/content/aylik-ozet.json";
+import { ShareButton } from "@/components/ShareButton";
 
 // Literatür sayfasının sağ sütunu: ayda bir hazırlanan kısa özet.
 // İçerik web/content/aylik-ozet.json dosyasından gelir; en yeni ay en üstte durur.
@@ -13,19 +14,28 @@ const CATEGORY_STYLE: Record<string, string> = {
   Değişiklik: "bg-emerald-50 text-emerald-700",
 };
 
-export function IssueItems({ items }: { items: Item[] }) {
+export function IssueItems({ month, monthTitle, items }: { month: string; monthTitle: string; items: Item[] }) {
   return (
     <ul className="space-y-3">
-      {items.map((it) => (
-        <li key={it.title} className="rounded-xl bg-white/80 p-4 shadow-sm ring-1 ring-teal-200">
+      {items.map((it, i) => (
+        <li key={it.title} id={`${month}-${i + 1}`} className="scroll-mt-24 rounded-xl bg-white/80 p-4 shadow-sm ring-1 ring-teal-200">
           <span className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${CATEGORY_STYLE[it.category] ?? "bg-slate-100 text-slate-600"}`}>
             {it.category}
           </span>
           <h3 className="mt-2 font-semibold leading-snug text-slate-900">{it.title}</h3>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">{it.summary}</p>
-          <a href={it.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-teal-700 hover:underline">
-            {it.source} ↗
-          </a>
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <a href={it.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-teal-700 hover:underline">
+              {it.source} ↗
+            </a>
+            <ShareButton
+              title={it.title}
+              heading={`📰 NEÜ Kardiyoloji – Önemli Gelişmeler (${monthTitle})`}
+              snippet={it.title}
+              url={`/literatur/aylik-ozet#${month}-${i + 1}`}
+              ask=""
+            />
+          </div>
         </li>
       ))}
     </ul>
@@ -49,7 +59,7 @@ export function MonthlyDigest() {
       </h2>
       {latest.intro && <p className="mt-2 text-sm text-slate-600">{latest.intro}</p>}
       <div className="mt-5">
-        <IssueItems items={latest.items} />
+        <IssueItems month={latest.month} monthTitle={latest.title} items={latest.items} />
       </div>
       <div className="mt-6 border-t border-teal-200 pt-4">
         {older.length > 0 && (
