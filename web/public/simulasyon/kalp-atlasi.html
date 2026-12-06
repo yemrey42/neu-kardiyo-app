@@ -67,6 +67,8 @@
     .feedback a,.reference{display:inline-block;color:#346456;font-size:11px;margin-top:6px}
     .actions{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:10px}
     .text-button{background:none;border:none;font-size:11px;color:#4c6c60;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+    .share-wrap{position:relative;margin-left:auto}.share-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;color:#334155;cursor:pointer}.share-btn:hover{border-color:#b91c1c;color:#b91c1c}
+    .share-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;min-width:190px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 10px 25px rgba(15,23,42,.15);overflow:hidden}.share-menu[hidden]{display:none}.share-menu a,.share-menu button{padding:9px 14px;font-size:13px;text-align:left;color:#0f172a;text-decoration:none;background:none;border:none;cursor:pointer}.share-menu a:hover{background:#ecfdf5}.share-menu button:hover{background:#f8fafc}
     .flag-status,.bank-notice{color:#5d6b63;font-size:12px;line-height:1.45}.flag-status{margin-top:5px}
     .bank-notice{margin:12px 0 0}.model-foot{display:flex;justify-content:space-between;gap:8px;align-items:start;margin:9px 2px 0;line-height:1.45;font-size:11px;color:var(--mute)}
     .login-notice{margin:16px 0 6px;padding:18px 16px;border:1px solid #d2dfd1;border-radius:9px;background:#eff5ec;color:#315745;font-size:15px;line-height:1.55}
@@ -114,7 +116,7 @@
       <div id="exercise"><h2 class="question" id="stem"></h2><div class="options" id="choices" role="group" aria-labelledby="stem"></div><div id="feedback" class="feedback" role="status" hidden></div></div>
       <div class="end" id="complete" hidden><h3>Bu yapı tamamlandı.</h3><p id="result"></p></div>
       <button class="primary" id="submit" type="button">Yanıtı kontrol et</button>
-      <div class="actions"><button class="text-button mobile-back" id="to-model">↑ Modele dön</button><button class="text-button" id="flag" hidden>Soruyu düzeltme için bildir</button></div><p class="flag-status" role="status" id="flag-status"></p>
+      <div class="actions"><button class="text-button mobile-back" id="to-model">↑ Modele dön</button><button class="text-button" id="flag" hidden>Soruyu düzeltme için bildir</button><span class="share-wrap" id="share-wrap"><button type="button" class="share-btn" id="share"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Paylaş</button><span class="share-menu" id="share-menu" hidden><a id="share-wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp'ta paylaş</a><button type="button" id="share-copy">🔗 Linki kopyala</button></span></span></div><p class="flag-status" role="status" id="flag-status"></p>
       </div>
     </section>
   </main>
@@ -808,6 +810,7 @@ function render(){
   byId('submit').textContent=rec.done?'Bu yapıyı yeniden çöz':answered?(rec.index+1===bank.length?'Sonucu gör':'Sonraki soru  →'):'Yanıtı kontrol et';
   byId('result').textContent=bank.length+' soruda '+score+' doğru, '+(totalAnswered-score)+' yanlış. Başka bir yapı seçerek devam edebilirsiniz.';
   byId('flag').hidden=true;
+  byId('share-wrap').hidden=rec.done;byId('share-menu').hidden=true;
   byId('flag-status').textContent=state.flags.has(q.id)?'Düzeltme isteği kaydedildi.':state.pendingFlag?.qid===q.id?'Kaydediliyor…':'';
   const available=allRegions.filter(r=>bankFor(r.id).length);
   const done=available.reduce((n,r)=>n+(recordFor(r.id).done?1:0),0);
@@ -826,6 +829,30 @@ for(const group of [...new Set(allRegions.map(r=>r.group))]){
   select.append(og);
 }
 select.onchange=()=>choose(select.value,true);
+// Soru paylaşımı: link soru bankasında o soruyu tek başına açar (?soru=<id>); cevap paylaşılmaz.
+function shareInfo(){
+  const {q}=current();
+  const url=location.origin+'/asistan/soru-bankasi?soru='+encodeURIComponent(q.id);
+  const stem=String(q.stem||'').replace(/\s+/g,' ').trim();
+  const text='🫀 NEÜ Kardiyoloji – Teorik Soru Bankası\n'+(stem.length>140?stem.slice(0,137)+'…':stem)+'\nSen ne düşünüyorsun?';
+  return {url,text};
+}
+byId('share').onclick=async()=>{
+  if(!bankFor(state.region).length)return;
+  const {url,text}=shareInfo();
+  if(navigator.share&&matchMedia('(pointer: coarse)').matches){
+    try{await navigator.share({title:'Teorik Soru Bankası',text,url});}catch{}
+    return;
+  }
+  byId('share-wa').href='https://wa.me/?text='+encodeURIComponent(text+'\n'+url);
+  byId('share-copy').textContent='🔗 Linki kopyala';
+  byId('share-menu').hidden=!byId('share-menu').hidden;
+};
+byId('share-wa').onclick=()=>{byId('share-menu').hidden=true;};
+byId('share-copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(shareInfo().url);byId('share-copy').textContent='✓ Link kopyalandı';}catch{}
+};
+document.addEventListener('click',e=>{if(!byId('share-wrap').contains(e.target))byId('share-menu').hidden=true;});
 byId('to-model').onclick=()=>byId('viewport').scrollIntoView({block:'center'});
 let atlasStreak=0;
 byId('submit').onclick=()=>{
