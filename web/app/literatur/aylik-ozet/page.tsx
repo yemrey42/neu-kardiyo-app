@@ -28,7 +28,7 @@ export default function DigestArchivePage() {
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">{iss.title}</h2>
               {iss.intro && <p className="mt-1 text-sm text-slate-600">{iss.intro}</p>}
               <div className="mt-5">
-                <IssueItems items={iss.items} />
+                <IssueItems month={iss.month} monthTitle={iss.title} items={iss.items} />
               </div>
             </section>
           ))}
