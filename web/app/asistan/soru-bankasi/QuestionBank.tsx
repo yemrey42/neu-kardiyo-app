@@ -1,5 +1,7 @@
 "use client";
 
+import { ShareButton } from "@/components/ShareButton";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BankQuestion, Letter, QuestionKind } from "@/lib/questionTypes";
 import { StreakLeaders as Leaders, type Leader } from "@/components/StreakLeaders";
@@ -200,6 +202,18 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
     },
     [updateProgress],
   );
+
+  // Paylaşılan soru linki (?soru=<id>): o soru tek başına pratik olarak açılır.
+  const sharedOpened = useRef(false);
+  useEffect(() => {
+    if (sharedOpened.current) return;
+    const id = new URLSearchParams(window.location.search).get("soru");
+    const q = id ? questions.find((x) => x.id === id) : undefined;
+    if (q) {
+      sharedOpened.current = true;
+      start("pratik", [q], 1);
+    }
+  }, [questions, start]);
 
   if (session && !session.finishedAt) {
     return <Player session={session} setSession={setSession} updateProgress={updateProgress} bestStreak={progress.bestStreak} />;
@@ -663,6 +677,16 @@ function Player({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">{q.category}</span>
           {q.kind !== "text" && <span className="rounded-full bg-sky-50 px-2.5 py-1 font-medium text-sky-700">{KIND_LABEL[q.kind]}</span>}
+          {!exam && !timed && (
+            <span className="ml-auto">
+              <ShareButton
+                title="Teorik Soru Bankası"
+                heading="🫀 NEÜ Kardiyoloji – Teorik Soru Bankası"
+                snippet={q.text}
+                url={() => `${location.origin}${location.pathname}?soru=${encodeURIComponent(q.id)}`}
+              />
+            </span>
+          )}
           {exam && (
             <button
               type="button"
