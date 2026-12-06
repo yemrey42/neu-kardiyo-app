@@ -1,6 +1,34 @@
 {
   "issues": [
     {
+      "month": "2026-12",
+      "title": "Aralık 2026",
+      "intro": "EACVI 2026 (Milano, 3-5 Aralık), Avrupa Kardiyovasküler Görüntüleme Derneği'nin yıllık kongresi, öne çıkan sonuçlar.",
+      "items": [
+        {
+          "category": "Kongre",
+          "title": "HFpEF'te SGLT2 inhibitörü: kapak yetersizlikleri ve remodeling geriledi",
+          "summary": "SGLT2 inhibitörü başlanan 41 HFpEF hastasında 52. haftada kapsamlı ekokardiyografide orta-ağır mitral yetersizliği oranı %53,7'den %14,6'ya indi, ağır triküspit yetersizliği tamamen kayboldu. LV kütle indeksi, sol atriyum hacim indeksi ve alanı, sağ atriyum alanı ve pulmoner arter basıncı azaldı; E/A ve E/e' anlamlı değişmedi. Kontrol grubu olmayan küçük, prospektif bir çalışma.",
+          "source": "EACVI 2026 · ESC basın bülteni",
+          "url": "https://www.escardio.org/news/press/press-releases/heart-failure-drugs-may-also-improve-heart-valve-function-imaging-study-suggests/"
+        },
+        {
+          "category": "Kongre",
+          "title": "CAUGHT-CAD radyomik analizi: statinler plağı LDL düşüşünden bağımsız değiştiriyor",
+          "summary": "Asemptomatik, orta riskli 355 kişide (870 plak) başlangıçta ve 3 yıl sonra koroner BT anjiyografi ile yapılan radyomik analizde, tekrarlanabilir 2.436 özelliğin %12'sindeki değişim sürekli statin kullanımıyla ilişkiliydi; LDL-K düşüşüyle ilişkili özellik bulunmadı. Statinlerin plak yapısını kolesterol düşürmenin ötesinde etkileyebileceğini düşündürüyor.",
+          "source": "EACVI 2026 · ESC basın bülteni",
+          "url": "https://www.escardio.org/news/press/press-releases/statins-alter-the-composition-of-atherosclerotic-plaques-independently-of-cholesterol-lowering/"
+        },
+        {
+          "category": "Kongre",
+          "title": "Atriyal fonksiyonel triküspit yetersizliği: masum değil, erken sevk",
+          "summary": "EACVI–Kore Ekokardiyografi Derneği ortak oturumunun mesajları: Atriyal fonksiyonel TY ayrı ama ilerleyici bir fenotip; orantısız sağ atriyum genişlemesi (RA/RV end-sistolik alan oranı >2,1) ilerleme riskini gösteriyor ve ilerleyen hastalarda 5 yılda MACE riski 11 kat artıyor. İzlemde yalnızca yetersizlik derecesine değil RA, triküspit anulus, RV fonksiyonu ve RV–PA eşleşmesine bakılmalı; 3B eko bu değerlendirmede daha çok kullanılmalı. Erken ritim kontrolü atriyal ters remodeling ile TY'yi azaltabilir; ileri RV disfonksiyonu beklenmeden girişim için sevk edilmeli.",
+          "source": "EACVI 2026 sonrası EACVI–KSE oturumu · EACVI Başkanı D. Muraru",
+          "url": "https://www.escardio.org/events/congresses/eacvi-congress/"
+        }
+      ]
+    },
+    {
       "month": "2026-11",
       "title": "Kasım 2026",
       "intro": "AHA Bilimsel Oturumları 2026 (Chicago, 6-9 Kasım) ve TCT 2026'nın (San Diego) öne çıkan sonuçları ile ilk FXIa inhibitörünün FDA onayı.",
