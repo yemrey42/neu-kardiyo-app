@@ -26,9 +26,10 @@ const CORE: FieldDef[] = [
 ];
 const EXTRA_SINUS: FieldDef[] = [
   { key: "lars", label: "LA rezervuar strain", unit: "%", min: 3, max: 50, step: 1, hint: "LARS" },
-  { key: "arA", label: "Ar – A süresi", unit: "ms", min: -60, max: 80, step: 5, hint: "pulmoner ven" },
   { key: "pvSD", label: "Pulmoner ven S/D", unit: "", min: 0.2, max: 2.5, step: 0.05 },
-  { key: "dt", label: "Deselerasyon zamanı", unit: "ms", min: 80, max: 350, step: 5 },
+  { key: "ivrt", label: "IVRT", unit: "ms", min: 30, max: 140, step: 1 },
+  { key: "arA", label: "Ar – A süresi", unit: "ms", min: -60, max: 80, step: 5, hint: "pulmoner ven" },
+  { key: "dt", label: "Deselerasyon zamanı", unit: "ms", min: 80, max: 350, step: 5, hint: "çizim için" },
 ];
 const AF_FIELDS: FieldDef[] = [
   { key: "E", label: "Mitral E", unit: "cm/s", min: 20, max: 160, step: 1, hint: "5–10 atım ort." },
@@ -268,6 +269,7 @@ const PITFALLS: { title: string; text: string }[] = [
   { title: "Konstriktif perikardit", text: "Lateral e' septal e''den düşük olabilir (annulus reversus); E/e' dolum basıncını olduğundan düşük gösterir." },
   { title: "Sol dal bloğu, sağ ventrikül pacing", text: "Septal e' bozulur; lateral e' kullanın ya da ortalamayı dikkatle yorumlayın." },
   { title: "Ağır/eksantrik TR, kötü zarflı TR sinyali", text: "TR Vmax düşük ölçülür. Eksik zarfı 'normal' saymayın, 'ölçülmedi' bırakın." },
+  { title: "Kılavuzun kapsamı dışı", text: "Ciddi primer MY, her derecede MD, orta-ağır MAK, mitral onarım/replasman/TEER, kalp nakli, LVAD, konstriksiyon ve kalp dışı pulmoner hipertansiyonda bu algoritma kullanılmaz; özel kriterler gerekir." },
   { title: "Sporcu, anemi, gebelik, bradikardi", text: "LA dilatasyonu dolum basıncı artışı olmadan da görülebilir; LAVI'yi tek başına kullanmayın." },
   { title: "Taşikardi, birinci derece AV blok", text: "E ve A birleşebilir (füzyon). A başlangıcında E hızı > 20 cm/s ise E/A yorumlanmaz." },
   { title: "Orta-ağır mitral yetmezlik/darlık", text: "E ve LAVI kapaktan etkilenir; IVRT ve Ar – A daha yararlıdır." },
@@ -300,17 +302,6 @@ export function DiastolicTool() {
             </button>
           ))}
         </div>
-        {!af && (
-          <label className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm">
-            <input
-              type="checkbox"
-              checked={inputs.myocardialDisease}
-              onChange={(e) => setInputs((s) => ({ ...s, myocardialDisease: e.target.checked }))}
-              className="h-4 w-4 accent-[var(--color-brand)]"
-            />
-            EF &lt; %50 ya da miyokard hastalığı var
-          </label>
-        )}
         <label className="flex items-center gap-2 text-sm text-slate-600">
           Yaş
           <input
@@ -378,7 +369,7 @@ export function DiastolicTool() {
           {!af && (
             <div>
               <button type="button" onClick={() => setShowExtra((x) => !x)} className="text-sm font-semibold text-brand">
-                {showExtra ? "▾" : "▸"} Ek parametreler (belirsizlikte yardımcı)
+                {showExtra ? "▾" : "▸"} Ek değişkenler (LARS, pulmoner ven, IVRT, Ar – A)
               </button>
               {showExtra && (
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -394,27 +385,18 @@ export function DiastolicTool() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          {result.screening && (
+          <h3 className="font-semibold">{af ? "AF'de dolum basıncı kriterleri" : "1. Ana belirteçler (EF'ten bağımsız)"}</h3>
+          <p className="mb-3 text-xs text-slate-500">
+            {af
+              ? "AF'de birden fazla anormal bulgu yüksek LAP lehine."
+              : "Üçü normal → normal; üçü anormal → LAP yüksek (E/A < 2 Evre II, ≥ 2 Evre III); yalnız e' azalmış ve E/A ≤ 0,8 → Evre I. Diğer tüm durumlar → ek değişkenler."}
+          </p>
+          <CriteriaList items={result.criteria} />
+          {result.tieBreakers.length > 0 && (
             <>
-              <h3 className="font-semibold">1. Diyastolik disfonksiyon var mı?</h3>
-              <p className="mb-3 text-xs text-slate-500">EF normal ve miyokard hastalığı yoksa: kriterlerin yarısından fazlası anormalse disfonksiyon.</p>
-              <CriteriaList items={result.screening.criteria} />
-              <hr className="my-4 border-slate-200" />
-            </>
-          )}
-          {!result.normalFunction && (
-            <>
-              <h3 className="font-semibold">{result.screening ? "2. " : ""}Dolum basıncı kriterleri</h3>
-              <p className="mb-3 text-xs text-slate-500">
-                {af ? "AF'de birden fazla anormal bulgu yüksek LAP lehine." : "Ara bölgede (E/A 0,8–2): 3 kriterden ≥2 anormal → yüksek, ≥2 normal → normal."}
-              </p>
-              <CriteriaList items={result.criteria} />
-              {result.tieBreakers.length > 0 && (
-                <>
-                  <h4 className="mt-4 text-sm font-semibold text-slate-700">Ek parametreler</h4>
-                  <CriteriaList items={result.tieBreakers} />
-                </>
-              )}
+              <h4 className="mt-4 text-sm font-semibold text-slate-700">2. Ek değişkenler</h4>
+              <p className="mb-2 text-xs text-slate-500">Biri anormalse LAP yüksek; ölçülenlerin hepsi normalse LAP büyük olasılıkla normal. Hiçbiri yoksa Ar – A gibi destekleyici yöntemler.</p>
+              <CriteriaList items={result.tieBreakers} />
             </>
           )}
         </div>
@@ -445,7 +427,7 @@ export function DiastolicTool() {
       </div>
 
       <p className="text-xs text-slate-500">
-        Kaynak: ASE/EACVI 2016 diyastolik fonksiyon önerileri; LA strain için EACVI 2022 uzlaşı raporu. Eğitim amaçlıdır, klinik değerlendirmenin yerine geçmez.
+        Kaynak: Nagueh SF ve ark. ASE 2025 diyastolik fonksiyon ve HFpEF tanısı güncellemesi, J Am Soc Echocardiogr 2025;38:537-569. Eğitim amaçlıdır, klinik değerlendirmenin yerine geçmez.
       </p>
     </div>
   );
