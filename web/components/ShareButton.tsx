@@ -4,12 +4,26 @@ import { useState } from "react";
 
 /** Bir soruyu/vakayı kendi linkiyle paylaşır (cevap paylaşılmaz). Telefonda sistemin paylaşım menüsü açılır
  *  (WhatsApp vb.); masaüstünde "WhatsApp'ta paylaş" ve "Linki kopyala" seçenekleri çıkar. */
-export function ShareButton({ title, heading, snippet, url }: { title: string; heading: string; snippet: string; url: () => string }) {
+export function ShareButton({
+  title,
+  heading,
+  snippet,
+  url: urlProp,
+  ask = "Sen ne düşünüyorsun?",
+}: {
+  title: string;
+  heading: string;
+  snippet: string;
+  /** Tam adres döndüren fonksiyon ya da sitenin içinden bir yol ("/literatur/..."); sunucu bileşenleri yol verir. */
+  url: string | (() => string);
+  ask?: string;
+}) {
+  const url = () => (typeof urlProp === "function" ? urlProp() : urlProp.startsWith("/") ? location.origin + urlProp : urlProp);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const text = () => {
     const q = snippet.replace(/\s+/g, " ").trim();
-    return `${heading}\n${q.length > 140 ? q.slice(0, 137) + "…" : q}\nSen ne düşünüyorsun?`;
+    return `${heading}\n${q.length > 140 ? q.slice(0, 137) + "…" : q}${ask ? `\n${ask}` : ""}`;
   };
   const share = async () => {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
