@@ -1,5 +1,6 @@
 import Link from "next/link";
 import data from "@/content/gunun-vakasi.json";
+import { ShareButton } from "@/components/ShareButton";
 
 // "Günün vakası": literatürden güncel bir kardiyak görüntüleme vakası.
 // İçerik web/content/gunun-vakasi.json'dan gelir; her gün zamanlanmış görev en başa yeni vaka ekler.
@@ -24,7 +25,7 @@ export function formatCaseDate(d: string) {
 
 export function CaseCard({ c, large = false }: { c: DailyCaseItem; large?: boolean }) {
   return (
-    <article>
+    <article id={c.date} className="scroll-mt-24">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded bg-white px-1.5 py-0.5 font-semibold uppercase tracking-wide text-violet-700 ring-1 ring-violet-200">{c.modality}</span>
         <span className="text-slate-500">{formatCaseDate(c.date)}</span>
@@ -32,9 +33,18 @@ export function CaseCard({ c, large = false }: { c: DailyCaseItem; large?: boole
       </div>
       <h3 className={`mt-2 font-semibold leading-snug text-slate-900 ${large ? "text-lg" : ""}`}>{c.title}</h3>
       <p className="mt-1 text-sm leading-relaxed text-slate-600">{c.summary}</p>
-      <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-violet-700 hover:underline">
-        {c.source} ↗
-      </a>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-violet-700 hover:underline">
+          {c.source} ↗
+        </a>
+        <ShareButton
+          title="Günün Vakası"
+          heading={`🫀 NEÜ Kardiyoloji – Günün Vakası (${formatCaseDate(c.date)})`}
+          snippet={c.title}
+          ask=""
+          url={`/literatur/gunun-vakasi#${c.date}`}
+        />
+      </div>
     </article>
   );
 }
