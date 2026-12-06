@@ -3,7 +3,7 @@
     {
       "month": "2026-12",
       "title": "Aralık 2026",
-      "intro": "EACVI 2026 (Milano, 3-5 Aralık), Avrupa Kardiyovasküler Görüntüleme Derneği'nin yıllık kongresi, öne çıkan sonuçlar.",
+      "intro": "EACVI 2026 (Milano, 3-5 Aralık) kongresinden öne çıkanlar ve ayın önemli yayınları.",
       "items": [
         {
           "category": "Kongre",
@@ -25,6 +25,13 @@
           "summary": "EACVI–Kore Ekokardiyografi Derneği ortak oturumunun mesajları: Atriyal fonksiyonel TY ayrı ama ilerleyici bir fenotip; orantısız sağ atriyum genişlemesi (RA/RV end-sistolik alan oranı >2,1) ilerleme riskini gösteriyor ve ilerleyen hastalarda 5 yılda MACE riski 11 kat artıyor. İzlemde yalnızca yetersizlik derecesine değil RA, triküspit anulus, RV fonksiyonu ve RV–PA eşleşmesine bakılmalı; 3B eko bu değerlendirmede daha çok kullanılmalı. Erken ritim kontrolü atriyal ters remodeling ile TY'yi azaltabilir; ileri RV disfonksiyonu beklenmeden girişim için sevk edilmeli.",
           "source": "EACVI 2026 sonrası EACVI–KSE oturumu · EACVI Başkanı D. Muraru",
           "url": "https://www.escardio.org/events/congresses/eacvi-congress/"
+        },
+        {
+          "category": "Meta-analiz",
+          "title": "LV trombüsünde DOAK, VKA kadar etkili ve daha az kanamalı",
+          "summary": "35 çalışma (7 RKÇ, 28 gözlemsel), 6.437 hasta (DOAK 2.421, VKA 4.016): tüm çalışmalarda DOAK ile trombüs çözülmesi benzer (OR 1,17; %95 GA 0,99-1,39), majör kanama (OR 0,62; 0,48-0,79) ve iskemik inme (OR 0,77; 0,65-0,92) daha az; tüm nedenli ölüm farksız (OR 0,86). Yalnız RKÇ'lerde hiçbir sonlanımda anlamlı fark yok ve ardışık deneme analizi kararsız; kanıt ağırlıklı olarak gözlemsel.",
+          "source": "Elbenawi H ve ark. · Eur Heart J Open 2026",
+          "url": "https://doi.org/10.1093/ehjopen/oeag184"
         }
       ]
     },
