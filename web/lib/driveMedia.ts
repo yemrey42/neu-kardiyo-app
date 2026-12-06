@@ -17,7 +17,7 @@ export type DriveIndex = { at: number; byName: Map<string, DriveFile[]>; byId: M
 
 let cache: DriveIndex | null = null;
 
-async function listFolder(token: string, folderId: string) {
+async function listFolder(token: string, folderId: string, fresh = false) {
   const out: Omit<DriveFile, "folder">[] = [];
   let pageToken = "";
   do {
@@ -29,7 +29,12 @@ async function listFolder(token: string, folderId: string) {
       includeItemsFromAllDrives: "true",
     });
     if (pageToken) params.set("pageToken", pageToken);
-    const res = await fetch(`${DRIVE}?${params}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    // Soru tablosuyla aynı 5 dk yenileme (yalnızca zorla yenilemede no-store): "no-store" derlemede sayfayı statik üretimden düşürüp
+    // Drive dizinini boş bırakıyordu (görselli sorular medyasız ve yanlış bölümde kalabiliyordu).
+    const res = await fetch(`${DRIVE}?${params}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      ...(fresh ? { cache: "no-store" } : { next: { revalidate: 300 } }),
+    } as RequestInit);
     if (!res.ok) throw new Error(`Drive listesi ${res.status}`);
     const data = (await res.json()) as { nextPageToken?: string; files?: Omit<DriveFile, "folder">[] };
     out.push(...(data.files ?? []));
@@ -44,9 +49,9 @@ export const nameKey = (s: string) => s.trim().toLocaleLowerCase("tr");
 export async function driveIndex(force = false): Promise<DriveIndex> {
   if (cache && !force && Date.now() - cache.at < TTL) return cache;
   const token = await googleAccessToken(SCOPES);
-  const top = await listFolder(token, MEDIA_FOLDER_ID);
+  const top = await listFolder(token, MEDIA_FOLDER_ID, force);
   const subs = top.filter((f) => f.mimeType === FOLDER_MIME);
-  const subFiles = await Promise.all(subs.map((s) => listFolder(token, s.id)));
+  const subFiles = await Promise.all(subs.map((s) => listFolder(token, s.id, force)));
   const all: DriveFile[] = [
     ...top.map((f) => ({ ...f, folder: "" })),
     ...subFiles.flatMap((files, i) => files.map((f) => ({ ...f, folder: subs[i].name }))),
