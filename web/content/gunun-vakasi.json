@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "date": "2026-12-06",
+      "title": "Geç gadolinyum tutulumu olmadan başlayan, hızla ilerleyen AL kardiyak amiloidoz",
+      "summary": "İlerleyici nefes darlığıyla başvuran 46 yaşındaki kadın hastada ilk 1,5 T kardiyak MR'da biventriküler fonksiyon korunmuş ve geç gadolinyum tutulumu (LGE) yoktu, ancak native T1 belirgin olarak yüksekti. Yaklaşık dokuz ay sonra korunmuş ejeksiyon fraksiyonlu dekompanse kalp yetersizliği ve nefrotik düzeyde proteinüri gelişen hastada apikal koruma ile yeni diffüz subendokardiyal LGE saptandı; lambda kısıtlı klon ve yağ yastıkçığı biyopsisiyle AL-lambda amiloid tanısı doğrulandı.",
+      "modality": "Kardiyak MR",
+      "source": "JACC: Case Reports · 3 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111646"
+    },
+    {
       "date": "2026-12-05",
       "title": "Sol ventrikül çıkış yoluna embolize ASD okluderinin perkütan kurtarılması",
       "summary": "16 mm Amplatzer septal okluder implantasyonundan yaklaşık 4 saat sonra çarpıntı gelişen 71 yaşındaki kadın hastada ekokardiyografi, cihazın sol ventrikül çıkış yoluna embolize olduğunu gösterdi. Doğrudan retrograd snare ile yakalama başarısız olunca komşu kılavuz tel üzerinden snare ile dolaylı kontrol sağlandı ve hızlı ventriküler pacing eşliğinde aortaya çekilen cihaz 18F arteriyel kılıftan çıkarıldı; geçici iletim bozukluğu taburculuk öncesi düzeldi, hasta 6. ayda asemptomatikti.",
