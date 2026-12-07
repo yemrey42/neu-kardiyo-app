@@ -55,6 +55,8 @@ export type ClinicalCase = {
   media: CaseMedia[];
   options?: { letter: Letter; text: string }[];
   correct?: Letter;
+  /** Aynı görüntünün altındaki sonraki sorular (tabloda aynı dosya adını kullanan satırlar). */
+  followUps?: ClinicalCase[];
 };
 
 export function questionToCase(q: BankQuestion): ClinicalCase {
@@ -72,4 +74,21 @@ export function questionToCase(q: BankQuestion): ClinicalCase {
     options: q.options,
     correct: q.correct,
   };
+}
+
+/** Aynı medya dosyasını kullanan satırları tek vakada toplar: ilk satır ana soru, diğerleri sırayla alt sorular. */
+export function questionsToCases(qs: BankQuestion[]): ClinicalCase[] {
+  const out: ClinicalCase[] = [];
+  const byMedia = new Map<string, ClinicalCase>();
+  for (const q of qs) {
+    const key = (q.mediaFile || q.media?.src || "").trim().toLocaleLowerCase("tr");
+    const head = key ? byMedia.get(key) : undefined;
+    const c = questionToCase(q);
+    if (head) (head.followUps ??= []).push({ ...c, media: [] });
+    else {
+      out.push(c);
+      if (key) byMedia.set(key, c);
+    }
+  }
+  return out;
 }
