@@ -23,7 +23,8 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
     setSeen(loadSeen());
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
-      setOpenId(cases.some((c) => c.id === id) ? id : null);
+      const hit = cases.find((c) => c.id === id || c.followUps?.some((f) => f.id === id));
+      setOpenId(hit ? hit.id : null);
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -100,6 +101,7 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
               <p className="text-xs font-medium uppercase tracking-wide text-brand">{c.category}</p>
               {c.title && <h2 className="mt-1 font-semibold text-slate-900">{c.title}</h2>}
               <p className={`mt-1 line-clamp-3 text-sm ${c.title ? "text-slate-600" : "text-slate-800"}`}>{c.history || c.question}</p>
+              {c.followUps?.length ? <p className="mt-2 text-xs font-medium text-slate-500">{c.followUps.length + 1} soru</p> : null}
             </div>
           </button>
         ))}
@@ -207,13 +209,6 @@ function CaseView({
   onReveal: () => void;
 }) {
   const [active, setActive] = useState(0);
-  const [pick, setPick] = useState<Letter | null>(null);
-  const [revealed, setRevealed] = useState(false);
-  const reveal = () => {
-    setRevealed(true);
-    onReveal();
-  };
-  const mc = c.options && c.correct;
 
   return (
     <div className="space-y-5">
@@ -268,7 +263,27 @@ function CaseView({
               <p className="whitespace-pre-line">{c.history}</p>
             </div>
           )}
+          <QuestionCard c={c} label={c.followUps?.length ? "Soru 1" : undefined} onReveal={onReveal} />
+          {c.followUps?.map((f, i) => (
+            <QuestionCard key={f.id} c={f} label={`Soru ${i + 2}`} onReveal={() => {}} />
+          ))}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string; onReveal: () => void }) {
+  const [pick, setPick] = useState<Letter | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const reveal = () => {
+    setRevealed(true);
+    onReveal();
+  };
+  const mc = c.options && c.correct;
+  return (
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            {label && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>}
             <p className="whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-900">{c.question}</p>
 
             {mc && (
@@ -319,8 +334,5 @@ function CaseView({
               </div>
             )}
           </div>
-        </section>
-      </div>
-    </div>
   );
 }
