@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 import { bySection, loadQuestionBank } from "@/lib/questionBank";
-import { questionsToCases } from "@/lib/questionTypes";
+import { questionToCase } from "@/lib/questionTypes";
 import { CaseLibrary } from "./CaseLibrary";
 
 export const metadata: Metadata = { title: "Kliniğimizden Vakalar" };
@@ -11,7 +11,7 @@ export const revalidate = 300;
 
 export default async function CasesPage() {
   const { questions, origin } = await loadQuestionBank();
-  const cases = origin === "google" ? questionsToCases(bySection(questions, "neu")).reverse() : [];
+  const cases = origin === "google" ? bySection(questions, "neu").map(questionToCase).reverse() : [];
   return (
     <>
       <Link href="/asistan" className="mb-3 inline-block text-sm text-brand">← Asistan Odası</Link>
