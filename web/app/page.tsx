@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { news } from "@/lib/content";
+import { allNews } from "@/lib/newsPosts";
 import { formatDate } from "@/lib/format";
 import { Hero } from "@/components/home/Hero";
 import { ModuleStory } from "@/components/home/ModuleStory";
 import { Reveal } from "@/components/home/Reveal";
 import { PhotoStrip } from "@/components/home/PhotoStrip";
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const news = await allNews();
   return (
     <div>
       <Hero />

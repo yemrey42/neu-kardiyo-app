@@ -19,15 +19,17 @@ export async function proxy(request: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
+  // "editor" rolü (yalnızca haber paylaşımı) ekip içeriğine erişemez.
+  const team = !!data.user && data.user.app_metadata?.role !== "editor";
   // Ekokardiyografi Odası modüllerinin HTML dosyaları girişsiz doğrudan açılmasın.
   // Eğitim sunumları da yalnızca giriş yapan ekibe.
-  if (!data.user && request.nextUrl.pathname.startsWith("/egitim-arsivi/sunumlar/")) {
+  if (!team && request.nextUrl.pathname.startsWith("/egitim-arsivi/sunumlar/")) {
     return NextResponse.redirect(new URL("/giris?next=/haberler/haftalik-egitim-programi", request.url));
   }
-  if (!data.user && request.nextUrl.pathname.startsWith("/moduller/")) {
+  if (!team && request.nextUrl.pathname.startsWith("/moduller/")) {
     return NextResponse.redirect(new URL("/eko-odasi", request.url));
   }
   return response;
 }
 
-export const config = { matcher: ["/calismalar/:path*", "/giris", "/asistan/:path*", "/eko-odasi/:path*", "/moduller/:path*", "/egitim-arsivi/sunumlar/:path*", "/api/soru-medya", "/api/eko-rapor"] };
+export const config = { matcher: ["/calismalar/:path*", "/giris", "/asistan/:path*", "/eko-odasi/:path*", "/moduller/:path*", "/egitim-arsivi/sunumlar/:path*", "/api/soru-medya", "/api/eko-rapor", "/haberler/yonet"] };

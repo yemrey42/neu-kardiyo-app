@@ -20,10 +20,10 @@ export const news: NewsItem[] = [
   },
   {
     slug: "haftalik-egitim-programi",
-    title: "Haftalık eğitim toplantıları",
+    title: "Kliniğimizden anılar",
     date: "2026-11-20",
-    summary: "Asistan eğitim programı, eğitim sunumları ve eğitimlerden anılar.",
-    body: "Kliniğimizde her hafta asistan eğitim toplantıları ve olgu sunumları yapılmaktadır. Toplantılarda sunulan eğitim sunumları ve eğitimlerden kareler bu sayfada yer alır.",
+    summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi ve eğitimlerimizden kareler.",
+    body: "Kliniğimizin anjiyo laboratuvarından, servisinden, koroner yoğun bakımından, ekokardiyografi laboratuvarından ve haftalık eğitim toplantılarından kareler.",
   },
 ];
 
