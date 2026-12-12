@@ -30,6 +30,8 @@ export type BankQuestion = {
   media?: QuestionMedia;
   /** Kalp atlasındaki yapılar (aorta, mitral, lv ...); yalnızca metin sorularında. */
   regions?: string[];
+  /** Tablodaki İngilizce kolonlar (SoruEN, A_EN..E_EN, AciklamaEN, KategoriEN) doluysa sitenin /en sürümünde kullanılır. */
+  en?: { text: string; options: { letter: Letter; text: string }[]; explanation: string; category?: string };
 };
 
 export type QuestionBankData = {
