@@ -157,7 +157,7 @@ export const studies: Study[] = [
     area: "Yapısal kalp",
     summary: "Perkütan balon mitral valvüloplasti öncesi ve sonrası RV-PA eşleşmesi.",
     ethicsApprovalNo: null,
-    status: "pasif",
+    status: "aktif",
   },
 ];
 
