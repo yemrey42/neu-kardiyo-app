@@ -51,7 +51,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
           href="/literatur/klinigimizin-yayinlari"
           className="rounded-full border border-teal-300 bg-white px-4 py-1.5 text-sm font-semibold text-teal-800 shadow-sm transition hover:scale-105 hover:border-brand hover:text-brand"
         >
-          Kliniğimizin yayınları →
+          Kliniğimizin yer aldığı yayınlar →
         </Link>
       </div>
 

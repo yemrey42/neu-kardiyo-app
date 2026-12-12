@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
 import { clinicPublications, type Article } from "@/lib/pubmed";
 
-export const metadata: Metadata = { title: "Kliniğimizin Yayınları" };
+export const metadata: Metadata = { title: "Kliniğimizin Yer Aldığı Yayınlar" };
 export const revalidate = 86400;
 
 export default async function ClinicPublicationsPage() {
@@ -18,7 +18,7 @@ export default async function ClinicPublicationsPage() {
   return (
     <>
       <Link href="/literatur" className="text-sm text-brand">← Literatür</Link>
-      <PageTitle tone="teal" title="Kliniğimizin Yayınları" desc="NEÜ Kardiyoloji'nin yer aldığı PubMed yayınları." />
+      <PageTitle tone="teal" title="Kliniğimizin Yer Aldığı Yayınlar" desc="NEÜ Kardiyoloji'nin yer aldığı PubMed yayınları." />
       {error ? (
         <p className="text-sm text-slate-500">PubMed'e şu an ulaşılamıyor.</p>
       ) : (
