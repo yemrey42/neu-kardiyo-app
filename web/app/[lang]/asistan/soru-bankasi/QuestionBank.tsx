@@ -6,25 +6,32 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BankQuestion, Letter, QuestionKind } from "@/lib/questionTypes";
 import { StreakLeaders as Leaders, type Leader } from "@/components/StreakLeaders";
 import { clearProgress, loadProgress, recordAnswer, saveProgress, type Progress } from "./progress";
+import { useLang, useT } from "@/lib/useLang";
 
 type Mode = "pratik" | "sinav" | "seri";
 
-const MODES: { id: Mode; title: string; desc: string; icon: React.ReactNode }[] = [
+const MODES: { id: Mode; title: string; desc: string; titleEn: string; descEn: string; icon: React.ReactNode }[] = [
   {
     id: "pratik",
     title: "Pratik",
+    titleEn: "Practice",
+    descEn: "Tap a structure on the heart model and answer its questions. The explanation appears straight away.",
     desc: "Kalp modelinde bir yapıya dokun, o yapının sorularını çöz. Açıklama hemen gelir.",
     icon: <path d="M4 12h3l2-6 4 12 2-6h5" />,
   },
   {
     id: "seri",
     title: "Seri",
+    titleEn: "Streak",
+    descEn: "Keep going until your first wrong answer. Try to beat your longest streak.",
     desc: "İlk yanlışa kadar devam. En uzun doğru serini geçmeye çalış.",
     icon: <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" />,
   },
   {
     id: "sinav",
     title: "Sınav",
+    titleEn: "Exam",
+    descEn: "The clock runs and answers are revealed at the end. You can flag questions and come back to them.",
     desc: "Süre işler, cevaplar sonda açılır. Soruları işaretleyip geri dönebilirsin.",
     icon: (
       <>
@@ -35,7 +42,7 @@ const MODES: { id: Mode; title: string; desc: string; icon: React.ReactNode }[] 
   },
 ];
 
-const KIND_LABEL: Record<QuestionKind, string> = { text: "Metin", photo: "Fotoğraflı", video: "Videolu" };
+const KIND_LABEL: Record<QuestionKind, [string, string]> = { text: ["Metin", "Text"], photo: ["Fotoğraflı", "Image"], video: ["Videolu", "Video"] };
 const SECONDS_PER_QUESTION = 60;
 /** Sıralamalı seride soru başına süre (sn). Süre dolarsa seri bozulmadan sonraki soruya geçilir. */
 const RANKED_SECONDS = 30;
@@ -80,11 +87,13 @@ function Icon({ children, className = "h-6 w-6" }: { children: React.ReactNode; 
 }
 
 function Ring({ value, size = 120, label }: { value: number; size?: number; label?: string }) {
+  const en = useLang() === "en";
+  const pct = en ? `${Math.round(value * 100)}%` : `%${Math.round(value * 100)}`;
   const r = size / 2 - 9;
   const c = 2 * Math.PI * r;
   const color = value >= 0.7 ? "#059669" : value >= 0.5 ? "#d97706" : "#b91c1c";
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`%${Math.round(value * 100)}`}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={pct}>
       <circle cx={size / 2} cy={size / 2} r={r} stroke="#e2e8f0" strokeWidth={9} fill="none" />
       {value > 0 && <circle
         cx={size / 2}
@@ -99,7 +108,7 @@ function Ring({ value, size = 120, label }: { value: number; size?: number; labe
         style={{ transition: "stroke-dasharray .6s ease" }}
       />}
       <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" className="fill-slate-900" fontSize={size / 4.4} fontWeight={700}>
-        %{Math.round(value * 100)}
+        {pct}
       </text>
       {label && (
         <text x="50%" y={size / 2 + size / 5.5} textAnchor="middle" className="fill-slate-500" fontSize={size / 11}>
@@ -134,6 +143,8 @@ function fmtTime(sec: number) {
 // ---------------------------------------------------------------------------
 
 export function QuestionBank({ questions, atlas = true, ranked = false }: { questions: BankQuestion[]; atlas?: boolean; ranked?: boolean }) {
+  const t = useT();
+  const en = useLang() === "en";
   const [progress, setProgress] = useState<Progress>({ q: {}, bestStreak: 0, sessions: 0 });
   useEffect(() => setProgress(loadProgress()), []);
   const updateProgress = useCallback((fn: (p: Progress) => Progress) => {
@@ -241,7 +252,7 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
       onClick={() => (ranked && mode === "seri" ? setAskName(true) : start(mode, pool, take))}
       className="rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-40"
     >
-      {MODES.find((m) => m.id === mode)?.title} başlat · {take} soru
+      {t(`${MODES.find((m) => m.id === mode)?.title} başlat · ${take} soru`, `Start ${MODES.find((m) => m.id === mode)?.titleEn.toLowerCase()} · ${take} questions`)}
     </button>
   );
 
@@ -251,16 +262,16 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm">
         <span className="flex items-center gap-3">
           <Ring value={solvedIds.length ? solvedCorrect / solvedIds.length : 0} size={52} />
-          <span className="font-semibold text-slate-900">İlerlemen</span>
+          <span className="font-semibold text-slate-900">{t("İlerlemen", "Your progress")}</span>
         </span>
         <span className="text-slate-600">
-          Çözülen <b className="tabular-nums text-slate-900">{solvedIds.length}/{questions.length}</b>
+          {t("Çözülen", "Answered")} <b className="tabular-nums text-slate-900">{solvedIds.length}/{questions.length}</b>
         </span>
         <span className="text-slate-600">
-          Doğru <b className="tabular-nums text-slate-900">{solvedCorrect}</b>
+          {t("Doğru", "Correct")} <b className="tabular-nums text-slate-900">{solvedCorrect}</b>
         </span>
         <span className="text-slate-600">
-          En iyi seri <b className="tabular-nums text-slate-900">{progress.bestStreak}</b>
+          {t("En iyi seri", "Best streak")} <b className="tabular-nums text-slate-900">{progress.bestStreak}</b>
         </span>
         <span className="ml-auto">
           <ResetButton onReset={() => setProgress(clearProgress())} disabled={!solvedIds.length} />
@@ -283,9 +294,13 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
                 <Icon>{m.icon}</Icon>
               </span>
               <span className="block min-w-0">
-                <span className="block font-semibold text-slate-900">{m.title}</span>
+                <span className="block font-semibold text-slate-900">{en ? m.titleEn : m.title}</span>
                 <span className="mt-0.5 block text-sm leading-snug text-slate-600">
-                  {m.id === "pratik" && !atlas ? "Her cevaptan sonra doğrusu, açıklaması ve kaynağı hemen gelir." : m.desc}
+                  {m.id === "pratik" && !atlas
+                    ? t("Her cevaptan sonra doğrusu, açıklaması ve kaynağı hemen gelir.", "After each answer, the correct option, explanation and source appear straight away.")
+                    : en
+                      ? m.descEn
+                      : m.desc}
                 </span>
               </span>
             </button>
@@ -297,9 +312,9 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
         <section className="space-y-3">
           <HeartAtlas questions={questions} onAnswer={(id, ok) => updateProgress((p) => recordAnswer(p, id, ok))} />
           <p className="text-sm text-slate-500">
-            Atlasta yeri olmayan sorular da dahil, konudan bağımsız çözmek için{" "}
+            {t("Atlasta yeri olmayan sorular da dahil, konudan bağımsız çözmek için", "To answer questions from all topics, including those not on the atlas,")}{" "}
             <button type="button" className="font-medium text-brand underline" onClick={() => start("pratik", byKind, Math.min(20, byKind.length))}>
-              karışık pratik başlat
+              {t("karışık pratik başlat", "start mixed practice")}
             </button>
             .
           </p>
@@ -310,14 +325,14 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
             {startButton}
             <p className="text-sm text-slate-500">
               {!take
-                ? "Bu seçimle soru yok; filtreleri genişlet."
+                ? t("Bu seçimle soru yok; filtreleri genişlet.", "No questions match this selection; widen the filters.")
                 : mode === "sinav"
-                  ? `Süre ${fmtTime(take * SECONDS_PER_QUESTION)} (soru başına 1 dk)`
+                  ? t(`Süre ${fmtTime(take * SECONDS_PER_QUESTION)} (soru başına 1 dk)`, `Time ${fmtTime(take * SECONDS_PER_QUESTION)} (1 min per question)`)
                   : mode === "seri"
                     ? ranked
-                      ? `Soru başına ${RANKED_SECONDS} sn · Rekorun: ${progress.bestStreak}`
-                      : `Rekorun: ${progress.bestStreak}`
-                    : "Klavye: A–E ile seç, Enter ile ilerle."}
+                      ? t(`Soru başına ${RANKED_SECONDS} sn · Rekorun: ${progress.bestStreak}`, `${RANKED_SECONDS} s per question · Your record: ${progress.bestStreak}`)
+                      : t(`Rekorun: ${progress.bestStreak}`, `Your record: ${progress.bestStreak}`)
+                    : t("Klavye: A–E ile seç, Enter ile ilerle.", "Keyboard: choose with A–E, press Enter to continue.")}
             </p>
           </div>
 
@@ -335,7 +350,7 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
               }}
             >
               <label htmlFor="seri-isim" className="text-sm font-medium text-slate-700">
-                İsim veya rumuz
+                {t("İsim veya rumuz", "Name or nickname")}
               </label>
               <input
                 id="seri-isim"
@@ -344,11 +359,11 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
                 maxLength={24}
                 value={player}
                 onChange={(e) => setPlayer(e.target.value)}
-                placeholder="ör. Dr. Kalp"
+                placeholder={t("ör. Dr. Kalp", "e.g. Dr. Heart")}
                 className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none sm:max-w-xs"
               />
               <button type="submit" disabled={!player.trim()} className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
-                Başla
+                {t("Başla", "Start")}
               </button>
             </form>
           )}
@@ -356,45 +371,45 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-sm">
             {mode !== "seri" && (
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-slate-500">Soru sayısı</span>
+                <span className="text-slate-500">{t("Soru sayısı", "Questions")}</span>
                 {[10, 20, 40].map((n) => (
                   <Chip key={n} on={count === n} onClick={() => setCount(n)}>
                     {n}
                   </Chip>
                 ))}
                 <Chip on={count >= 9999} onClick={() => setCount(9999)}>
-                  Tümü
+                  {t("Tümü", "All")}
                 </Chip>
               </span>
             )}
             {kindsAvailable.length > 1 && (
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-slate-500">Tür</span>
+                <span className="text-slate-500">{t("Tür", "Type")}</span>
                 {kindsAvailable.map((k) => (
                   <Chip
                     key={k}
                     on={kinds.includes(k)}
                     onClick={() => setKinds((ks) => (ks.includes(k) ? (ks.length > 1 ? ks.filter((x) => x !== k) : ks) : [...ks, k]))}
                   >
-                    {KIND_LABEL[k]}
+                    {KIND_LABEL[k][en ? 1 : 0]}
                   </Chip>
                 ))}
               </span>
             )}
             <label className={`flex items-center gap-2 ${wrongAvailable ? "text-slate-700" : "text-slate-400"}`}>
               <input type="checkbox" className="h-4 w-4 accent-brand" checked={onlyWrong} disabled={!wrongAvailable} onChange={(e) => setOnlyWrong(e.target.checked)} />
-              Yalnızca yanlışlarım ({wrongAvailable})
+              {t("Yalnızca yanlışlarım", "Only my wrong answers")} ({wrongAvailable})
             </label>
           </div>
 
           <details className="group border-t border-slate-100 pt-3 text-sm">
             <summary className="flex cursor-pointer list-none items-center gap-2 text-slate-600">
               <span className="text-xs transition group-open:rotate-90">▶</span>
-              Konu: <b className="font-medium text-slate-900">{cats.length ? cats.join(", ") : `Tümü (${byKind.length})`}</b>
+              {t("Konu:", "Topic:")} <b className="font-medium text-slate-900">{cats.length ? cats.join(", ") : `${t("Tümü", "All")} (${byKind.length})`}</b>
             </summary>
             <div className="mt-3 flex flex-wrap gap-2">
               <Chip on={!cats.length} onClick={() => setCats([])}>
-                Tümü
+                {t("Tümü", "All")}
               </Chip>
               {categories.map(([c, n]) => (
                 <Chip key={c} on={cats.includes(c)} onClick={() => setCats((cs) => (cs.includes(c) ? cs.filter((x) => x !== c) : [...cs, c]))}>
@@ -414,6 +429,8 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
 type AtlasEntry = { id: string; stem: string; options: [string, string][]; key: string; why: string; source: [string, string] };
 
 function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnswer: (id: string, correct: boolean) => void }) {
+  const t = useT();
+  const lang = useLang();
   const ref = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(720);
   const banks = useMemo(() => {
@@ -453,8 +470,8 @@ function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnsw
   return (
     <iframe
       ref={ref}
-      src="/simulasyon/kalp-atlasi.html?embed=1"
-      title="Kalp atlası: yapıya dokun, sorularını çöz"
+      src={`/simulasyon/kalp-atlasi.html?embed=1${lang === "en" ? "&lang=en" : ""}`}
+      title={t("Kalp atlası: yapıya dokun, sorularını çöz", "Heart atlas: tap a structure and answer its questions")}
       className="block w-full rounded-2xl border border-slate-200"
       style={{ height }}
       onLoad={() => ref.current?.contentWindow?.postMessage({ type: "neu-atlas:init", banks, status: "ready" }, window.location.origin)}
@@ -463,22 +480,23 @@ function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnsw
 }
 
 function ResetButton({ onReset, disabled }: { onReset: () => void; disabled: boolean }) {
+  const t = useT();
   const [ask, setAsk] = useState(false);
   if (disabled) return null;
   return ask ? (
     <p className="text-xs text-slate-600">
-      İlerleme silinsin mi?{" "}
+      {t("İlerleme silinsin mi?", "Delete your progress?")}{" "}
       <button className="font-semibold text-brand" onClick={() => (onReset(), setAsk(false))}>
-        Evet, sil
+        {t("Evet, sil", "Yes, delete")}
       </button>{" "}
       ·{" "}
       <button className="underline" onClick={() => setAsk(false)}>
-        Vazgeç
+        {t("Vazgeç", "Cancel")}
       </button>
     </p>
   ) : (
     <button className="text-xs text-slate-400 underline hover:text-slate-600" onClick={() => setAsk(true)}>
-      İlerlemeyi sıfırla
+      {t("İlerlemeyi sıfırla", "Reset progress")}
     </button>
   );
 }
@@ -496,6 +514,8 @@ function Player({
   updateProgress: (fn: (p: Progress) => Progress) => void;
   bestStreak: number;
 }) {
+  const t = useT();
+  const en = useLang() === "en";
   const { mode, qs, index, answers, revealed } = session;
   const q = qs[index];
   const chosen = answers[index];
@@ -615,32 +635,32 @@ function Player({
       <div className="sticky top-2 z-10 -mx-4 mb-4 border-b border-slate-200 bg-slate-50/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:bg-white/90">
         <div className="flex items-center justify-between gap-3 text-sm">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand">{MODES.find((m) => m.id === mode)?.title}</span>
+            <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand">{en ? MODES.find((m) => m.id === mode)?.titleEn : MODES.find((m) => m.id === mode)?.title}</span>
             <span className="font-medium tabular-nums text-slate-700">
-              {mode === "seri" ? `${index + 1}. soru` : `${index + 1} / ${qs.length}`}
+              {mode === "seri" ? t(`${index + 1}. soru`, `Question ${index + 1}`) : `${index + 1} / ${qs.length}`}
             </span>
           </div>
           <div className="flex items-center gap-3">
             {exam ? (
-              <span className={`font-mono text-base font-semibold tabular-nums ${remaining < 60 ? "text-brand" : "text-slate-800"}`} aria-label="Kalan süre">
+              <span className={`font-mono text-base font-semibold tabular-nums ${remaining < 60 ? "text-brand" : "text-slate-800"}`} aria-label={t("Kalan süre", "Time left")}>
                 {fmtTime(remaining)}
               </span>
             ) : (
-              <span className="flex items-center gap-1.5 font-semibold text-slate-800" aria-label="Doğru serisi">
+              <span className="flex items-center gap-1.5 font-semibold text-slate-800" aria-label={t("Doğru serisi", "Correct streak")}>
                 <svg key={pulse} viewBox="0 0 24 24" className={`h-5 w-5 ${session.streak ? "fill-brand text-brand" : "fill-slate-200 text-slate-300"} ${pulse ? "animate-[heartbeat_0.8s_ease-in-out]" : ""}`} aria-hidden>
                   <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" />
                 </svg>
                 <span className="tabular-nums">{session.streak}</span>
-                {mode === "seri" && <span className="text-xs font-normal text-slate-500">/ rekor {Math.max(bestStreak, session.streak)}</span>}
+                {mode === "seri" && <span className="text-xs font-normal text-slate-500">/ {t("rekor", "record")} {Math.max(bestStreak, session.streak)}</span>}
               </span>
             )}
             {timed && !isRevealed && (
-              <span className={`font-mono text-base font-semibold tabular-nums ${qLeft <= 10 ? "text-brand" : "text-slate-800"}`} aria-label="Bu soru için kalan süre">
-                {Math.ceil(qLeft)} sn
+              <span className={`font-mono text-base font-semibold tabular-nums ${qLeft <= 10 ? "text-brand" : "text-slate-800"}`} aria-label={t("Bu soru için kalan süre", "Time left for this question")}>
+                {Math.ceil(qLeft)} {t("sn", "s")}
               </span>
             )}
             <button type="button" onClick={exam ? () => setConfirmEnd(true) : finish} className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-600 hover:border-brand hover:text-brand">
-              Bitir
+              {t("Bitir", "Finish")}
             </button>
           </div>
         </div>
@@ -676,12 +696,12 @@ function Player({
       <article key={q.id} className="animate-[qin_.35s_ease-out] rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600">{q.category}</span>
-          {q.kind !== "text" && <span className="rounded-full bg-sky-50 px-2.5 py-1 font-medium text-sky-700">{KIND_LABEL[q.kind]}</span>}
+          {q.kind !== "text" && <span className="rounded-full bg-sky-50 px-2.5 py-1 font-medium text-sky-700">{KIND_LABEL[q.kind][en ? 1 : 0]}</span>}
           {!exam && !timed && (
             <span className="ml-auto">
               <ShareButton
-                title="Teorik Soru Bankası"
-                heading="🫀 NEÜ Kardiyoloji – Teorik Soru Bankası"
+                title={t("Teorik Soru Bankası", "Theory Question Bank")}
+                heading={t("🫀 NEÜ Kardiyoloji – Teorik Soru Bankası", "🫀 NEU Cardiology – Theory Question Bank")}
                 snippet={q.text}
                 url={() => `${location.origin}${location.pathname}?soru=${encodeURIComponent(q.id)}`}
               />
@@ -693,20 +713,20 @@ function Player({
               onClick={() => setSession((s) => (s ? { ...s, flagged: s.flagged.map((f, i) => (i === s.index ? !f : f)) } : s))}
               className={`ml-auto rounded-full px-2.5 py-1 font-medium ${session.flagged[index] ? "bg-amber-100 text-amber-800" : "text-slate-500 hover:bg-slate-100"}`}
             >
-              {session.flagged[index] ? "★ İşaretli" : "☆ Sonra bak"}
+              {session.flagged[index] ? t("★ İşaretli", "★ Flagged") : t("☆ Sonra bak", "☆ Review later")}
             </button>
           )}
         </div>
 
         {timed && index > 0 && session.timedOut[index - 1] && !isRevealed && (
-          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Önceki sorunun süresi doldu; serin devam ediyor.</p>
+          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("Önceki sorunun süresi doldu; serin devam ediyor.", "Time ran out on the previous question; your streak continues.")}</p>
         )}
 
         {q.media && <Media media={q.media} />}
 
         <h2 className="mt-4 whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-900 sm:text-xl">{q.text}</h2>
 
-        <div className="mt-5 space-y-2.5" role="radiogroup" aria-label="Seçenekler">
+        <div className="mt-5 space-y-2.5" role="radiogroup" aria-label={t("Seçenekler", "Options")}>
           {q.options.map((o) => {
             const picked = chosen === o.letter;
             const isCorrect = o.letter === q.correct;
@@ -745,9 +765,9 @@ function Player({
 
         {!exam && isRevealed && (
           <div className={`mt-5 animate-[qin_.3s_ease-out] rounded-xl p-4 text-sm ${chosen === q.correct ? "bg-emerald-50 text-emerald-950" : "bg-amber-50 text-amber-950"}`}>
-            <p className="font-semibold">{chosen === q.correct ? "Doğru!" : `Doğru cevap: ${q.correct}`}</p>
+            <p className="font-semibold">{chosen === q.correct ? t("Doğru!", "Correct!") : t(`Doğru cevap: ${q.correct}`, `Correct answer: ${q.correct}`)}</p>
             {q.explanation && <p className="mt-1 whitespace-pre-line leading-relaxed">{q.explanation}</p>}
-            {q.source && <p className="mt-2 text-xs opacity-70">Kaynak: {q.source}</p>}
+            {q.source && <p className="mt-2 text-xs opacity-70">{t("Kaynak", "Source")}: {q.source}</p>}
           </div>
         )}
 
@@ -755,14 +775,20 @@ function Player({
         <div className="mt-6 flex items-center justify-between gap-3">
           {exam ? (
             <button type="button" disabled={index === 0} onClick={() => goTo(index - 1)} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm disabled:opacity-30">
-              ← Önceki
+              {t("← Önceki", "← Previous")}
             </button>
           ) : (
-            <span className="text-sm tabular-nums text-slate-500">{mode === "pratik" ? `${correctSoFar} doğru` : ""}</span>
+            <span className="text-sm tabular-nums text-slate-500">{mode === "pratik" ? t(`${correctSoFar} doğru`, `${correctSoFar} correct`) : ""}</span>
           )}
           {(exam || isRevealed) && (
             <button type="button" onClick={next} className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">
-              {seriLost ? "Sonucu gör" : index === qs.length - 1 ? (exam ? "Sınavı bitir" : "Sonucu gör") : "Sonraki →"}
+              {seriLost
+                ? t("Sonucu gör", "See result")
+                : index === qs.length - 1
+                  ? exam
+                    ? t("Sınavı bitir", "Finish exam")
+                    : t("Sonucu gör", "See result")
+                  : t("Sonraki →", "Next →")}
             </button>
           )}
         </div>
@@ -771,23 +797,24 @@ function Player({
       {exam && confirmEnd && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
           <span>
-            {qs.length - answeredCount > 0 ? `${qs.length - answeredCount} soru boş. ` : ""}Sınavı bitirmek istiyor musun?
+            {qs.length - answeredCount > 0 ? t(`${qs.length - answeredCount} soru boş. `, `${qs.length - answeredCount} unanswered. `) : ""}
+            {t("Sınavı bitirmek istiyor musun?", "Do you want to finish the exam?")}
           </span>
           <span className="flex gap-2">
             <button onClick={() => setConfirmEnd(false)} className="rounded-lg border border-amber-300 px-3 py-1.5">
-              Devam et
+              {t("Devam et", "Continue")}
             </button>
             <button onClick={finish} className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white">
-              Bitir ve değerlendir
+              {t("Bitir ve değerlendir", "Finish and score")}
             </button>
           </span>
         </div>
       )}
 
       {exam && (
-        <nav className="mt-5 rounded-2xl border border-slate-200 bg-white p-4" aria-label="Soru haritası">
+        <nav className="mt-5 rounded-2xl border border-slate-200 bg-white p-4" aria-label={t("Soru haritası", "Question map")}>
           <p className="mb-3 text-xs text-slate-500">
-            {answeredCount}/{qs.length} cevaplandı · ← → ile gezin
+            {answeredCount}/{qs.length} {t("cevaplandı · ← → ile gezin", "answered · use ← → to move")}
           </p>
           <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">
             {qs.map((qq, i) => (
@@ -799,7 +826,7 @@ function Player({
                 } ${answers[i] ? "bg-slate-700 text-white" : session.flagged[i] ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
               >
                 {i + 1}
-                {session.flagged[i] && <span className="absolute -right-1 -top-1.5 text-[11px] text-amber-500" aria-label="işaretli">★</span>}
+                {session.flagged[i] && <span className="absolute -right-1 -top-1.5 text-[11px] text-amber-500" aria-label={t("işaretli", "flagged")}>★</span>}
               </button>
             ))}
           </div>
@@ -810,20 +837,21 @@ function Player({
 }
 
 function Media({ media }: { media: NonNullable<BankQuestion["media"]> }) {
+  const t = useT();
   const [zoom, setZoom] = useState(false);
   const [failed, setFailed] = useState(false);
-  if (failed) return <p className="mt-4 rounded-xl bg-slate-100 p-6 text-center text-sm text-slate-500">Görsel yüklenemedi.</p>;
+  if (failed) return <p className="mt-4 rounded-xl bg-slate-100 p-6 text-center text-sm text-slate-500">{t("Görsel yüklenemedi.", "The image could not be loaded.")}</p>;
   if (media.type === "image") {
     return (
       <>
-        <button type="button" onClick={() => setZoom(true)} className="mt-4 block w-full overflow-hidden rounded-xl bg-slate-900" aria-label="Görseli büyüt">
+        <button type="button" onClick={() => setZoom(true)} className="mt-4 block w-full overflow-hidden rounded-xl bg-slate-900" aria-label={t("Görseli büyüt", "Enlarge image")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={media.src} alt="Soru görseli" className="mx-auto max-h-[420px] w-auto object-contain" onError={() => setFailed(true)} />
+          <img src={media.src} alt={t("Soru görseli", "Question image")} className="mx-auto max-h-[420px] w-auto object-contain" onError={() => setFailed(true)} />
         </button>
         {zoom && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setZoom(false)} role="dialog" aria-label="Büyük görsel">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setZoom(false)} role="dialog" aria-label={t("Büyük görsel", "Large image")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={media.src} alt="Soru görseli" className="max-h-full max-w-full object-contain" />
+            <img src={media.src} alt={t("Soru görseli", "Question image")} className="max-h-full max-w-full object-contain" />
           </div>
         )}
       </>
@@ -834,7 +862,7 @@ function Media({ media }: { media: NonNullable<BankQuestion["media"]> }) {
   }
   return (
     <div className="mt-4 aspect-video overflow-hidden rounded-xl bg-black">
-      <iframe src={media.src} title="Soru videosu" allow="autoplay" className="h-full w-full" />
+      <iframe src={media.src} title={t("Soru videosu", "Question video")} allow="autoplay" className="h-full w-full" />
     </div>
   );
 }
@@ -854,6 +882,7 @@ function Results({
   onAgain: () => void;
   onSetup: () => void;
 }) {
+  const t = useT();
   const { mode, qs, answers } = session;
   const [onlyWrong, setOnlyWrong] = useState(true);
   const [board, setBoard] = useState<{ top: Leader[]; saved: boolean } | null>(null);
@@ -890,13 +919,13 @@ function Results({
   const message =
     mode === "seri"
       ? streakRun >= bestStreak && streakRun > 0
-        ? "Yeni rekor!"
-        : `Serin ${streakRun} doğruda bitti.`
+        ? t("Yeni rekor!", "New record!")
+        : t(`Serin ${streakRun} doğruda bitti.`, `Your streak ended at ${streakRun} correct.`)
       : ratio >= 0.85
-        ? "Harika iş."
+        ? t("Harika iş.", "Great work.")
         : ratio >= 0.6
-          ? "İyi gidiyorsun."
-          : "Tekrar etmeye değer konular var.";
+          ? t("İyi gidiyorsun.", "You're doing well.")
+          : t("Tekrar etmeye değer konular var.", "Some topics are worth reviewing.");
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -904,7 +933,7 @@ function Results({
         {mode === "seri" ? (
           <div className="flex h-[136px] w-[136px] shrink-0 flex-col items-center justify-center rounded-full bg-red-50">
             <span className="text-5xl font-bold text-brand">{streakRun}</span>
-            <span className="text-xs text-slate-500">doğru seri</span>
+            <span className="text-xs text-slate-500">{t("doğru seri", "correct streak")}</span>
           </div>
         ) : (
           <Ring value={ratio} size={136} />
@@ -913,9 +942,9 @@ function Results({
           <p className="text-2xl font-bold text-slate-900">{message}</p>
           <p className="mt-1 text-slate-600">
             {mode === "seri"
-              ? `Rekorun: ${bestStreak}`
-              : `${correct.length} doğru · ${wrong.length - (mode === "sinav" ? qs.filter((_, i) => !answers[i]).length : 0)} yanlış${
-                  mode === "sinav" ? ` · ${qs.filter((_, i) => !answers[i]).length} boş` : ""
+              ? t(`Rekorun: ${bestStreak}`, `Your record: ${bestStreak}`)
+              : `${correct.length} ${t("doğru", "correct")} · ${wrong.length - (mode === "sinav" ? qs.filter((_, i) => !answers[i]).length : 0)} ${t("yanlış", "wrong")}${
+                  mode === "sinav" ? ` · ${qs.filter((_, i) => !answers[i]).length} ${t("boş", "unanswered")}` : ""
                 }`}
             {" · "}
             {fmtTime(secs)}
@@ -923,14 +952,14 @@ function Results({
           <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
             {wrong.length > 0 && (
               <button onClick={() => onRetryWrong(wrong.map((i) => qs[i]))} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
-                Yanlışları tekrar çöz ({wrong.length})
+                {t("Yanlışları tekrar çöz", "Retry wrong answers")} ({wrong.length})
               </button>
             )}
             <button onClick={onAgain} className="rounded-xl border border-slate-300 px-4 py-2 text-sm hover:border-brand">
-              Yeni test
+              {t("Yeni test", "New test")}
             </button>
             <button onClick={onSetup} className="rounded-xl border border-slate-300 px-4 py-2 text-sm hover:border-brand">
-              Ayarlara dön
+              {t("Ayarlara dön", "Back to settings")}
             </button>
           </div>
         </div>
@@ -938,14 +967,14 @@ function Results({
 
       {board && board.top.length > 0 && (
         <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
-          <h2 className="font-semibold text-slate-900">Seri liderleri</h2>
+          <h2 className="font-semibold text-slate-900">{t("Seri liderleri", "Streak leaders")}</h2>
           <Leaders top={board.top} me={session.player} />
         </section>
       )}
 
       {byCat.length > 1 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="font-semibold">Konulara göre</h2>
+          <h2 className="font-semibold">{t("Konulara göre", "By topic")}</h2>
           <ul className="mt-4 space-y-3">
             {byCat.map(([c, { ok, n }]) => (
               <li key={c} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 text-sm">
@@ -965,17 +994,17 @@ function Results({
       {seenIdx.length > 0 && (
         <section>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-semibold">Soruların üzerinden geç</h2>
+            <h2 className="font-semibold">{t("Soruların üzerinden geç", "Review the questions")}</h2>
             <div className="flex gap-2">
               <Chip on={onlyWrong} onClick={() => setOnlyWrong(true)}>
-                Yanlış / boş
+                {t("Yanlış / boş", "Wrong / unanswered")}
               </Chip>
               <Chip on={!onlyWrong} onClick={() => setOnlyWrong(false)}>
-                Tümü
+                {t("Tümü", "All")}
               </Chip>
             </div>
           </div>
-          {!list.length && <p className="rounded-2xl bg-emerald-50 p-5 text-sm text-emerald-900">Yanlışın yok.</p>}
+          {!list.length && <p className="rounded-2xl bg-emerald-50 p-5 text-sm text-emerald-900">{t("Yanlışın yok.", "No wrong answers.")}</p>}
           <ol className="space-y-3">
             {list.map((i) => {
               const qq = qs[i];
@@ -994,15 +1023,15 @@ function Results({
                     <div className="mt-3 space-y-2 border-t border-slate-100 pt-3 text-sm">
                       {qq.media && <Media media={qq.media} />}
                       <p>
-                        <span className="text-slate-500">Senin cevabın: </span>
-                        {a ? `${a}) ${qq.options.find((o) => o.letter === a)?.text ?? ""}` : "boş"}
+                        <span className="text-slate-500">{t("Senin cevabın: ", "Your answer: ")}</span>
+                        {a ? `${a}) ${qq.options.find((o) => o.letter === a)?.text ?? ""}` : t("boş", "unanswered")}
                       </p>
                       <p className="text-emerald-800">
-                        <span className="text-slate-500">Doğru: </span>
+                        <span className="text-slate-500">{t("Doğru: ", "Correct: ")}</span>
                         {qq.correct}) {qq.options.find((o) => o.letter === qq.correct)?.text}
                       </p>
                       {qq.explanation && <p className="whitespace-pre-line leading-relaxed text-slate-700">{qq.explanation}</p>}
-                      {qq.source && <p className="text-xs text-slate-500">Kaynak: {qq.source}</p>}
+                      {qq.source && <p className="text-xs text-slate-500">{t("Kaynak", "Source")}: {qq.source}</p>}
                     </div>
                   </details>
                 </li>

@@ -110,8 +110,21 @@ export function parseQuestionRows(kind: QuestionKind, values: string[][], tabLab
     const category = col(row, "Kategori") || "Genel";
     const tags = anatomyCols.map((i) => String(row[i] ?? "").trim()).filter(Boolean).join(";");
     const regions = kind === "text" ? atlasRegions(tags, col(row, "Kategori"), text) : [];
+    // İngilizce kolonlar: soru ve tüm dolu seçenekler İngilizce yazılmışsa kullanılır.
+    const enText = col(row, "SoruEN", "Soru_EN");
+    const enOptions = options.map((o) => ({ letter: o.letter, text: col(row, `${o.letter}_EN`, `${o.letter}EN`) }));
+    const en =
+      enText && enOptions.every((o) => o.text)
+        ? {
+            text: enText,
+            options: enOptions,
+            explanation: col(row, "AciklamaEN", "Aciklama_EN", "AçıklamaEN"),
+            category: col(row, "KategoriEN", "Kategori_EN") || undefined,
+          }
+        : undefined;
     out.push({
       id,
+      en,
       kind,
       section: kind === "text" ? "theory" : "neu",
       mediaFile: mediaFile || undefined,
@@ -229,6 +242,14 @@ async function assignSections(questions: BankQuestion[], useDrive: boolean, note
     q.section = folder.includes("doppler") ? "doppler" : folder.includes("neu") || folder.includes("vaka") ? "neu" : BOOK.test(q.source ?? "") ? "doppler" : "neu";
   }
   if (missing) notes.push(`${missing} görselli sorunun dosyası Drive klasöründe bulunamadı (dosya adını kontrol edin).`);
+}
+
+/** Sitenin İngilizce sürümü için: İngilizcesi olan soruların metinlerini değiştirir (kimlik ve doğru cevap aynı kalır). */
+export function localizeQuestions(questions: BankQuestion[], lang: "tr" | "en"): BankQuestion[] {
+  if (lang !== "en") return questions.map(({ en: _en, ...q }) => q);
+  return questions.map(({ en, ...q }) =>
+    en ? { ...q, text: en.text, options: en.options, explanation: en.explanation || q.explanation, category: en.category || q.category } : q,
+  );
 }
 
 export function bySection(questions: BankQuestion[], section: QuestionSection) {

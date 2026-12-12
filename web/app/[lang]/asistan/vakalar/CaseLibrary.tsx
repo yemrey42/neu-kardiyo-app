@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ShareButton } from "@/components/ShareButton";
 import type { CaseMedia, ClinicalCase, Letter } from "@/lib/questionTypes";
+import { useT } from "@/lib/useLang";
 
 const SEEN_KEY = "neu-vakalar-v1";
 
@@ -15,6 +16,7 @@ function loadSeen(): Record<string, 1> {
 }
 
 export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
+  const t = useT();
   const [openId, setOpenId] = useState<string | null>(null);
   const [cat, setCat] = useState<string | null>(null);
   const [seen, setSeen] = useState<Record<string, 1>>({});
@@ -77,7 +79,7 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
                 cat === c ? "border-brand bg-brand text-white" : "border-slate-300 bg-white text-slate-700 hover:border-brand"
               }`}
             >
-              {c ?? "Tümü"}
+              {c ?? t("Tümü", "All")}
             </button>
           ))}
         </div>
@@ -91,11 +93,11 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
             className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
           >
             <div className="relative aspect-video bg-slate-900">
-              {c.media[0] ? <Thumb m={c.media[0]} /> : <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">Görsel yok</span>}
+              {c.media[0] ? <Thumb m={c.media[0]} /> : <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">{t("Görsel yok", "No image")}</span>}
               {c.media.length > 1 && (
-                <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">{c.media.length} görüntü</span>
+                <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">{c.media.length} {t("görüntü", "images")}</span>
               )}
-              {seen[c.id] && <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">Çözüldü</span>}
+              {seen[c.id] && <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-medium text-white">{t("Çözüldü", "Solved")}</span>}
             </div>
             <div className="p-4">
               <p className="text-xs font-medium uppercase tracking-wide text-brand">{c.category}</p>
@@ -129,9 +131,10 @@ function Signature({ small = false }: { small?: boolean }) {
 
 /** Kartta küçük önizleme: video ise ilk kare, değilse görsel. */
 function Thumb({ m }: { m: CaseMedia }) {
+  const t = useT();
   const [asVideo, setAsVideo] = useState(m.type === "video");
   const [failed, setFailed] = useState(false);
-  if (failed) return <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">Önizleme yok</span>;
+  if (failed) return <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">{t("Önizleme yok", "No preview")}</span>;
   return asVideo ? (
     <>
       <video {...guard} src={`${m.src}#t=0.1`} muted playsInline preload="metadata" disablePictureInPicture className={`h-full w-full object-cover ${noSave}`} onError={() => setFailed(true)} />
@@ -147,11 +150,12 @@ function Thumb({ m }: { m: CaseMedia }) {
 }
 
 function Viewer({ m }: { m: CaseMedia }) {
+  const t = useT();
   const [asVideo, setAsVideo] = useState(m.type === "video");
   const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  if (failed) return <div className="grid aspect-video place-items-center rounded-xl bg-slate-900 text-sm text-slate-400">Görüntü yüklenemedi.</div>;
+  if (failed) return <div className="grid aspect-video place-items-center rounded-xl bg-slate-900 text-sm text-slate-400">{t("Görüntü yüklenemedi.", "The image could not be loaded.")}</div>;
   if (asVideo) {
     // Tarayıcının kendi tam ekranı imzayı gizleyeceği için tam ekran, imzayla birlikte kutunun kendisine uygulanır.
     const full = () => (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen?.())?.catch?.(() => {});
@@ -173,7 +177,7 @@ function Viewer({ m }: { m: CaseMedia }) {
           onError={() => setFailed(true)}
         />
         <Signature />
-        <button type="button" onClick={full} className="absolute left-3 top-3 rounded-md bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/75" aria-label="Tam ekran">
+        <button type="button" onClick={full} className="absolute left-3 top-3 rounded-md bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/75" aria-label={t("Tam ekran", "Full screen")}>
           ⛶ Tam ekran
         </button>
       </div>
@@ -181,14 +185,14 @@ function Viewer({ m }: { m: CaseMedia }) {
   }
   return (
     <>
-      <button type="button" {...guard} onClick={() => setZoom(true)} className={`block w-full overflow-hidden rounded-xl bg-black ${noSave}`} aria-label="Büyüt">
+      <button type="button" {...guard} onClick={() => setZoom(true)} className={`block w-full overflow-hidden rounded-xl bg-black ${noSave}`} aria-label={t("Büyüt", "Enlarge")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...guard} src={m.src} alt="Vaka görüntüsü" className={`mx-auto max-h-[70vh] w-auto object-contain ${noSave}`} onError={() => (m.type === "auto" ? setAsVideo(true) : setFailed(true))} />
+        <img {...guard} src={m.src} alt={t("Vaka görüntüsü", "Case image")} className={`mx-auto max-h-[70vh] w-auto object-contain ${noSave}`} onError={() => (m.type === "auto" ? setAsVideo(true) : setFailed(true))} />
       </button>
       {zoom && (
-        <div {...guard} className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 ${noSave}`} onClick={() => setZoom(false)} role="dialog" aria-label="Büyük görüntü">
+        <div {...guard} className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 ${noSave}`} onClick={() => setZoom(false)} role="dialog" aria-label={t("Büyük görüntü", "Large image")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...guard} src={m.src} alt="Vaka görüntüsü" className={`max-h-full max-w-full object-contain ${noSave}`} />
+          <img {...guard} src={m.src} alt={t("Vaka görüntüsü", "Case image")} className={`max-h-full max-w-full object-contain ${noSave}`} />
         </div>
       )}
     </>
@@ -208,26 +212,27 @@ function CaseView({
   onNext?: () => void;
   onReveal: () => void;
 }) {
+  const t = useT();
   const [active, setActive] = useState(0);
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3 text-sm">
         <button type="button" onClick={onBack} className="text-brand">
-          ← Tüm vakalar
+          {t("← Tüm vakalar", "← All cases")}
         </button>
         <span className="flex gap-2">
           <ShareButton
-            title="Kliniğimizden Vakalar"
-            heading="🫀 NEÜ Kardiyoloji – Kliniğimizden Vakalar"
+            title={t("Kliniğimizden Vakalar", "Cases from Our Clinic")}
+            heading={t("🫀 NEÜ Kardiyoloji – Kliniğimizden Vakalar", "🫀 NEU Cardiology – Cases from Our Clinic")}
             snippet={c.title || c.question}
             url={() => `${location.origin}${location.pathname}#${encodeURIComponent(c.id)}`}
           />
           <button type="button" disabled={!onPrev} onClick={onPrev} className="rounded-lg border border-slate-300 px-3 py-1.5 disabled:opacity-30">
-            ← Önceki
+            {t("← Önceki", "← Previous")}
           </button>
           <button type="button" disabled={!onNext} onClick={onNext} className="rounded-lg border border-slate-300 px-3 py-1.5 disabled:opacity-30">
-            Sonraki →
+            {t("Sonraki →", "Next →")}
           </button>
         </span>
       </div>
@@ -243,7 +248,7 @@ function CaseView({
                   type="button"
                   onClick={() => setActive(i)}
                   className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-900 ${i === active ? "ring-2 ring-brand ring-offset-2" : "opacity-70 hover:opacity-100"}`}
-                  aria-label={`Görüntü ${i + 1}`}
+                  aria-label={`${t("Görüntü", "Image")} ${i + 1}`}
                 >
                   <Thumb m={m} />
                 </button>
@@ -259,13 +264,13 @@ function CaseView({
           </div>
           {c.history && (
             <div className="rounded-xl bg-slate-100 p-4 text-sm leading-relaxed text-slate-700">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Öykü</p>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{t("Öykü", "History")}</p>
               <p className="whitespace-pre-line">{c.history}</p>
             </div>
           )}
-          <QuestionCard c={c} label={c.followUps?.length ? "Soru 1" : undefined} onReveal={onReveal} />
+          <QuestionCard c={c} label={c.followUps?.length ? t("Soru 1", "Question 1") : undefined} onReveal={onReveal} />
           {c.followUps?.map((f, i) => (
-            <QuestionCard key={f.id} c={f} label={`Soru ${i + 2}`} onReveal={() => {}} />
+            <QuestionCard key={f.id} c={f} label={`${t("Soru", "Question")} ${i + 2}`} onReveal={() => {}} />
           ))}
         </section>
       </div>
@@ -275,6 +280,7 @@ function CaseView({
 
 function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string; onReveal: () => void }) {
   const [pick, setPick] = useState<Letter | null>(null);
+  const t = useT();
   const [revealed, setRevealed] = useState(false);
   const reveal = () => {
     setRevealed(true);
@@ -316,21 +322,21 @@ function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string;
 
             {!revealed && !mc && (
               <button type="button" onClick={reveal} className="mt-5 w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark">
-                Cevabı göster
+                {t("Cevabı göster", "Show answer")}
               </button>
             )}
 
             {revealed && (
               <div className="mt-5 animate-[qin_.3s_ease-out] space-y-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-950">
-                {mc && <p className="font-semibold">{pick === c.correct ? "Doğru!" : `Doğru cevap: ${c.correct}`}</p>}
+                {mc && <p className="font-semibold">{pick === c.correct ? t("Doğru!", "Correct!") : t(`Doğru cevap: ${c.correct}`, `Correct answer: ${c.correct}`)}</p>}
                 {c.answer && (
                   <p className="whitespace-pre-line">
-                    <b>Cevap: </b>
+                    <b>{t("Cevap: ", "Answer: ")}</b>
                     {c.answer}
                   </p>
                 )}
                 {c.explanation && <p className="whitespace-pre-line leading-relaxed">{c.explanation}</p>}
-                {c.source && <p className="text-xs opacity-70">Kaynak: {c.source}</p>}
+                {c.source && <p className="text-xs opacity-70">{t("Kaynak", "Source")}: {c.source}</p>}
               </div>
             )}
           </div>
