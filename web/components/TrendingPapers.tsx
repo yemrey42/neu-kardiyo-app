@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import type { Article } from "@/lib/pubmed";
+import { tx } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 // "Kardiyolojide trend yayınlar": büyük dergilerin güncel kardiyoloji yayınları.
 // Şerit kendiliğinden sağa doğru akar; oklarla kaydırılabilir, üzerine gelince durur.
@@ -14,6 +16,7 @@ const STEP = 272; // kart genişliği (256) + boşluk (16)
 const SPEED = 0.4; // piksel / kare
 
 export function TrendingPapers({ items }: { items: Article[] }) {
+  const lang = useLang();
   const box = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
   const resumeAt = useRef(0);
@@ -56,7 +59,7 @@ export function TrendingPapers({ items }: { items: Article[] }) {
 
   return (
     <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-orange-50 py-6 shadow-md shadow-rose-900/5">
-      <p className="px-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Kardiyolojide trend yayınlar</p>
+      <p className="px-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand">{tx(lang, "Kardiyolojide trend yayınlar", "Trending in cardiology")}</p>
       <div
         className="relative mt-4 flex flex-1 items-center"
         onMouseEnter={() => (paused.current = true)}
@@ -89,8 +92,8 @@ export function TrendingPapers({ items }: { items: Article[] }) {
             </a>
           ))}
         </div>
-        <button type="button" aria-label="Önceki" onClick={() => move(-1)} className={`${arrow} left-2`}>‹</button>
-        <button type="button" aria-label="Sonraki" onClick={() => move(1)} className={`${arrow} right-2`}>›</button>
+        <button type="button" aria-label={tx(lang, "Önceki", "Previous")} onClick={() => move(-1)} className={`${arrow} left-2`}>‹</button>
+        <button type="button" aria-label={tx(lang, "Sonraki", "Next")} onClick={() => move(1)} className={`${arrow} right-2`}>›</button>
       </div>
     </section>
   );

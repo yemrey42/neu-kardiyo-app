@@ -61,14 +61,14 @@ const CARDIO_FILTER = [
   "(stroke[ti] AND (atrial[tiab] OR cardi*[tiab]))",
 ].join(" OR ");
 
-export const TOPICS: { slug: string; label: string; term: string }[] = [
-  { slug: "tumu", label: "Tümü", term: "" },
-  { slug: "kalp-yetersizligi", label: "Kalp yetersizliği", term: '"Heart Failure"[mh] OR "heart failure"[tiab]' },
-  { slug: "elektrofizyoloji", label: "Elektrofizyoloji", term: '"Arrhythmias, Cardiac"[mh] OR "atrial fibrillation"[tiab] OR "pacing"[tiab] OR "ablation"[tiab]' },
-  { slug: "koroner", label: "Koroner / girişimsel", term: '"Coronary Artery Disease"[mh] OR "Percutaneous Coronary Intervention"[mh] OR "acute coronary syndrome"[tiab]' },
-  { slug: "kapak", label: "Kapak / yapısal", term: '"Heart Valve Diseases"[mh] OR "TAVI"[tiab] OR "TAVR"[tiab] OR "mitral"[tiab]' },
-  { slug: "goruntuleme", label: "Görüntüleme", term: '"Echocardiography"[mh] OR "strain"[tiab] OR "cardiac magnetic resonance"[tiab]' },
-  { slug: "hipertansiyon", label: "Hipertansiyon", term: '"Hypertension"[mh]' },
+export const TOPICS: { slug: string; label: string; labelEn: string; term: string }[] = [
+  { slug: "tumu", label: "Tümü", labelEn: "All", term: "" },
+  { slug: "kalp-yetersizligi", label: "Kalp yetersizliği", labelEn: "Heart failure", term: '"Heart Failure"[mh] OR "heart failure"[tiab]' },
+  { slug: "elektrofizyoloji", label: "Elektrofizyoloji", labelEn: "Electrophysiology", term: '"Arrhythmias, Cardiac"[mh] OR "atrial fibrillation"[tiab] OR "pacing"[tiab] OR "ablation"[tiab]' },
+  { slug: "koroner", label: "Koroner / girişimsel", labelEn: "Coronary / interventional", term: '"Coronary Artery Disease"[mh] OR "Percutaneous Coronary Intervention"[mh] OR "acute coronary syndrome"[tiab]' },
+  { slug: "kapak", label: "Kapak / yapısal", labelEn: "Valve / structural", term: '"Heart Valve Diseases"[mh] OR "TAVI"[tiab] OR "TAVR"[tiab] OR "mitral"[tiab]' },
+  { slug: "goruntuleme", label: "Görüntüleme", labelEn: "Imaging", term: '"Echocardiography"[mh] OR "strain"[tiab] OR "cardiac magnetic resonance"[tiab]' },
+  { slug: "hipertansiyon", label: "Hipertansiyon", labelEn: "Hypertension", term: '"Hypertension"[mh]' },
 ];
 
 // NEÜ Meram Tıp Fakültesi yayınları (adres alanında kurum + tıp fakültesi/Meram geçenler)

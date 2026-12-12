@@ -1,0 +1,46 @@
+import Link from "@/components/LocalLink";
+import type { Metadata } from "next";
+import { PageTitle } from "@/components/PageTitle";
+import { imagingModules } from "@/lib/content";
+import { currentUserEmail } from "@/lib/supabaseServer";
+import { getLang } from "@/lib/lang";
+import { pick, tx } from "@/lib/i18n";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: tx(await getLang(), "Ekokardiyografi Odası", "Echocardiography Room") };
+}
+
+export default async function ImagingPage() {
+  // Sayfa herkese açık (başlıklar görünür); rapor asistanı ve modüller giriş ister.
+  const signedIn = !!(await currentUserEmail());
+  const lang = await getLang();
+  const open = signedIn ? tx(lang, "Aç →", "Open →") : tx(lang, "🔒 Giriş yaparak aç →", "🔒 Sign in to open →");
+  return (
+    <>
+      <PageTitle tone="emerald" title={tx(lang, "Ekokardiyografi Odası", "Echocardiography Room")} desc={tx(lang, "Ekokardiyografi eğitim modülleri ve araçları.", "Echocardiography training modules and tools.")} />
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <Link
+          href="/eko-odasi/rapor-asistani"
+          className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+        >
+          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{tx(lang, "Yapay zekâ aracı", "AI tool")}</p>
+          <h2 className="mt-1 text-xl font-semibold text-slate-900">{tx(lang, "TTE/TEE Rapor Asistanı", "TTE/TEE Report Assistant")}</h2>
+          <p className="mt-1 text-slate-600">{tx(lang, "Klinik rapor metnini standart rapora çevirir; sonuç ve düzeltme önerileri ekler.", "Turns a clinical report into a standard report and adds a conclusion and suggested corrections.")}</p>
+          <span className="mt-4 inline-block text-sm font-medium text-brand">{open}</span>
+        </Link>
+        {imagingModules.map((m) => (
+          <Link
+            key={m.slug}
+            href={`/eko-odasi/${m.slug}`}
+            className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+          >
+            <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{pick(lang, m.kind, m.kindEn)}</p>
+            <h2 className="mt-1 text-xl font-semibold text-slate-900">{pick(lang, m.title, m.titleEn)}</h2>
+            <p className="mt-1 text-slate-600">{pick(lang, m.desc, m.descEn)}</p>
+            <span className="mt-4 inline-block text-sm font-medium text-brand">{open}</span>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+}

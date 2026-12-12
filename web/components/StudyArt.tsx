@@ -124,7 +124,7 @@ function Afmr({ t }: { t: Tone }) {
   );
 }
 
-function Ablation({ t }: { t: Tone }) {
+function Ablation({ t, en }: { t: Tone; en?: boolean }) {
   return (
     <>
       {/* AF (düzensiz) → şok → sinüs ritmi */}
@@ -134,7 +134,7 @@ function Ablation({ t }: { t: Tone }) {
       <path d="M232 80 h18 c3 -8 7 -8 10 0 h6 l4 -42 l5 56 l4 -14 h12 c4 -12 10 -12 14 0 h16 c3 -8 7 -8 10 0 h6 l4 -42 l5 56 l4 -14 h12"
         stroke="#16a34a" strokeWidth="2.8" fill="none" strokeLinejoin="round" />
       <text x="70" y="126" textAnchor="middle" fontSize="11" fontWeight="700" fill={t.ink}>AF</text>
-      <text x="310" y="126" textAnchor="middle" fontSize="11" fontWeight="700" fill="#16a34a">Sinüs ritmi</text>
+      <text x="310" y="126" textAnchor="middle" fontSize="11" fontWeight="700" fill="#16a34a">{en ? "Sinus rhythm" : "Sinüs ritmi"}</text>
     </>
   );
 }
@@ -275,7 +275,7 @@ function Congress({ t }: { t: Tone }) {
   );
 }
 
-const ART: Record<string, (p: { t: Tone }) => React.ReactElement> = {
+const ART: Record<string, (p: { t: Tone; en?: boolean }) => React.ReactElement> = {
   "ivig-eko": Ivig,
   "h-type-ht": HType,
   "av-blok-pacing": Pacing,
@@ -288,14 +288,14 @@ const ART: Record<string, (p: { t: Tone }) => React.ReactElement> = {
   kongre: Congress,
 };
 
-export function StudyArt({ slug, muted = false, height = "h-36" }: { slug: string; muted?: boolean; height?: string }) {
+export function StudyArt({ slug, muted = false, height = "h-36", en = false }: { slug: string; muted?: boolean; height?: string; en?: boolean }) {
   const Art = ART[slug];
   if (!Art) return null;
   const t = TONES[slug];
   return (
     <div className={muted ? "grayscale" : ""} style={{ background: `linear-gradient(135deg, ${t.from}, ${t.to})` }}>
       <svg viewBox="0 -6 400 152" role="img" aria-hidden="true" className={`mx-auto block w-full ${height}`} preserveAspectRatio="xMidYMid meet">
-        <Art t={t} />
+        <Art t={t} en={en} />
       </svg>
     </div>
   );

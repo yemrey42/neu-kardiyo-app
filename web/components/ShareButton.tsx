@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { localHref, tx } from "@/lib/i18n";
+import { useLang } from "@/lib/useLang";
 
 /** Bir soruyu/vakayı kendi linkiyle paylaşır (cevap paylaşılmaz). Telefonda sistemin paylaşım menüsü açılır
  *  (WhatsApp vb.); masaüstünde "WhatsApp'ta paylaş" ve "Linki kopyala" seçenekleri çıkar. */
@@ -9,7 +11,7 @@ export function ShareButton({
   heading,
   snippet,
   url: urlProp,
-  ask = "Sen ne düşünüyorsun?",
+  ask,
 }: {
   title: string;
   heading: string;
@@ -18,7 +20,10 @@ export function ShareButton({
   url: string | (() => string);
   ask?: string;
 }) {
-  const url = () => (typeof urlProp === "function" ? urlProp() : urlProp.startsWith("/") ? location.origin + urlProp : urlProp);
+  const lang = useLang();
+  ask ??= tx(lang, "Sen ne düşünüyorsun?", "What do you think?");
+  const url = () =>
+    typeof urlProp === "function" ? urlProp() : urlProp.startsWith("/") ? location.origin + localHref(lang, urlProp) : urlProp;
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const text = () => {
@@ -50,7 +55,7 @@ export function ShareButton({
           <circle cx="18" cy="19" r="3" />
           <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
         </svg>
-        Paylaş
+        {tx(lang, "Paylaş", "Share")}
       </button>
       {menu && (
         <span className="absolute right-0 z-20 mt-2 flex w-52 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left text-sm shadow-lg">
@@ -61,10 +66,10 @@ export function ShareButton({
             onClick={() => setMenu(false)}
             className="px-4 py-2.5 hover:bg-emerald-50"
           >
-            💬 WhatsApp'ta paylaş
+            💬 {tx(lang, "WhatsApp'ta paylaş", "Share on WhatsApp")}
           </a>
           <button type="button" onClick={copy} className="px-4 py-2.5 text-left hover:bg-slate-50">
-            {copied ? "✓ Link kopyalandı" : "🔗 Linki kopyala"}
+            {copied ? tx(lang, "✓ Link kopyalandı", "✓ Link copied") : tx(lang, "🔗 Linki kopyala", "🔗 Copy link")}
           </button>
         </span>
       )}
