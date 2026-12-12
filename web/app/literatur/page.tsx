@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { TrendingPapers } from "@/components/TrendingPapers";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
 import { DailyCase } from "@/components/DailyCase";
-import { TOPICS, clinicPublications, latestCardiology, trendingCardiology, type Article } from "@/lib/pubmed";
+import { TOPICS, latestCardiology, trendingCardiology, type Article } from "@/lib/pubmed";
 
 export const metadata: Metadata = { title: "Güncel Literatür" };
 // PubMed yanıtları 3 saat önbellekte kalır (lib/pubmed.ts).
@@ -38,16 +38,21 @@ function ArticleList({ items }: { items: Article[] }) {
 
 export default async function LiteraturePage({ searchParams }: { searchParams: Promise<{ konu?: string }> }) {
   const { konu = "tumu" } = await searchParams;
-  const [latest, clinic, trending] = await Promise.all([
+  const [latest, trending] = await Promise.all([
     safe(() => latestCardiology(konu)),
-    safe(clinicPublications),
     safe(() => trendingCardiology()),
   ]);
 
   return (
     <div className="space-y-8">
-      <div className="rounded-xl border border-teal-200 bg-gradient-to-r from-teal-100 via-cyan-50 to-transparent px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-gradient-to-r from-teal-100 via-cyan-50 to-transparent px-5 py-3">
         <h1 className="text-xl font-bold text-slate-900">Literatürden Güncel Gelişmeler</h1>
+        <Link
+          href="/literatur/klinigimizin-yayinlari"
+          className="rounded-full border border-teal-300 bg-white px-4 py-1.5 text-sm font-semibold text-teal-800 shadow-sm transition hover:scale-105 hover:border-brand hover:text-brand"
+        >
+          Kliniğimizin yayınları →
+        </Link>
       </div>
 
       <DailyCase />
@@ -79,17 +84,6 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
               <p className="text-sm text-slate-500">Bu konuda son 14 günde yayın bulunamadı.</p>
             ) : (
               <ArticleList items={latest.items} />
-            )}
-          </section>
-
-          <section className="max-h-[60vh] overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100 p-6 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">Kliniğimizin yer aldığı yayınlar</h2>
-            {clinic.error ? (
-              <p className="text-sm text-slate-500">PubMed'e şu an ulaşılamıyor.</p>
-            ) : clinic.items.length === 0 ? (
-              <p className="text-sm text-slate-500">Henüz yayın bulunamadı.</p>
-            ) : (
-              <ArticleList items={clinic.items} />
             )}
           </section>
         </div>
