@@ -1,6 +1,14 @@
 {
   "cases": [
     {
+      "date": "2026-12-12",
+      "title": "PFO kapatma sonrası erken aort erozyonu ve aorto-sol atriyal fistül",
+      "summary": "44 yaşındaki erkek hastada 35 mm Amplatzer PFO oklüder ile perkütan PFO kapatmadan 5 gün sonra plöritik göğüs ağrısı ve inflamatuvar bulgular gelişti. Transözofageal ekokardiyografi aort erozyonu ve aorto-sol atriyal fistülü gösterdi, hasta acil cerrahi onarıma alındı; yazarlar PFO kapatma sonrası yeni göğüs ağrısı veya perikardiyal efüzyonun erozyon açısından değerlendirilmesi gerektiğini vurguluyor.",
+      "modality": "TEE",
+      "source": "JACC: Case Reports · 10 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111822"
+    },
+    {
       "date": "2026-12-11",
       "title": "Ciddi aort darlığı ve LVOT obstrüksiyonu: TAVİ öncesi miyozin inhibisyonu",
       "summary": "Semptomatik ciddi aort darlığı ve obstrüktif hipertrofik kardiyomiyopatisi olan 81 yaşındaki erkek hastada belirgin LVOT obstrüksiyonu vardı. Sabit kapak darlığının TAVİ ile giderilmesi, süren dinamik LVOT obstrüksiyonu nedeniyle akut hemodinamik kollapsa yol açabileceğinden, yüksek cerrahi risk ve septal ablasyona uygun olmayan anatomi nedeniyle farmakolojik miyozin inhibisyonu başlandı. 12 haftada LVOT gradiyentleri belirgin azaldı; hemodinamik optimizasyon sonrası transfemoral TAVİ işlem sırasında instabilite olmadan başarıyla yapıldı ve hasta izlemde asemptomatik, ventrikül fonksiyonu korunmuş olarak kaldı. Ana mesaj: AD ve obstrüktif HKMP birlikteliğinde miyozin inhibitörü TAVİ'ye noninvaziv bir köprü olabilir.",
