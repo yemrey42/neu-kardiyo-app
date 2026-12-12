@@ -12,13 +12,18 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   if (!email || !password) return { ok: false, message: "E-posta ve şifre girin." };
 
   let error: unknown;
+  let role: unknown;
   try {
     const supabase = await getSupabaseServerClient();
-    ({ error } = await supabase.auth.signInWithPassword({ email, password }));
+    const res = await supabase.auth.signInWithPassword({ email, password });
+    error = res.error;
+    role = res.data.user?.app_metadata?.role;
   } catch (e) {
     return { ok: false, message: (e as Error).message };
   }
   if (error) return { ok: false, message: "E-posta veya şifre hatalı.", email };
+  // Yalnızca haber paylaşımı yetkisi olan hesap doğrudan Haber Yönetimi'ne gider.
+  if (role === "editor") redirect("/haberler/yonet");
   redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/calismalar");
 }
 

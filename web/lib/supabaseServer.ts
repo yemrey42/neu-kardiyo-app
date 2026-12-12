@@ -22,9 +22,25 @@ export async function getSupabaseServerClient() {
   });
 }
 
-/** Giriş yapmış kullanıcının e-postası; yoksa null. */
-export async function currentUserEmail(): Promise<string | null> {
+export type SiteUser = { email: string; role: string | null };
+
+/** Giriş yapmış kullanıcı ve rolü (Supabase app_metadata.role; yalnızca yönetici değiştirebilir). */
+export async function currentUser(): Promise<SiteUser | null> {
   const supabase = await getSupabaseServerClient();
   const { data } = await supabase.auth.getUser();
-  return data.user?.email ?? null;
+  if (!data.user?.email) return null;
+  const role = data.user.app_metadata?.role;
+  return { email: data.user.email, role: typeof role === "string" ? role : null };
+}
+
+/** Haber Yönetimi'ni kullanabilir mi ("editor" veya "admin"). */
+export const canEditNews = (u: SiteUser | null) => u?.role === "editor" || u?.role === "admin";
+
+/**
+ * Ekip üyesinin e-postası; yoksa null. "editor" rolündeki hesaplar (yalnızca haber paylaşımı)
+ * burada giriş yapmamış sayılır, böylece çalışmalar, Asistan/Eko Odası vb. onlara kapalı kalır.
+ */
+export async function currentUserEmail(): Promise<string | null> {
+  const u = await currentUser();
+  return u && u.role !== "editor" ? u.email : null;
 }
