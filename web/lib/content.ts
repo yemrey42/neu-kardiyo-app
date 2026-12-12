@@ -7,6 +7,9 @@ export type NewsItem = {
   date: string; // ISO
   summary: string;
   body: string;
+  titleEn?: string;
+  summaryEn?: string;
+  bodyEn?: string;
 };
 
 export const news: NewsItem[] = [
@@ -17,6 +20,10 @@ export const news: NewsItem[] = [
     summary: "Haberler, literatür, eğitim, soru bankası ve klinik çalışmalar tek çatı altında.",
     body:
       "NEÜ Kardiyoloji Kliniği'nin yeni web sitesi hazırlık aşamasındadır. Klinik içi duyurular, eğitim içerikleri ve yürütülen çalışmalar bu sitede yer alacaktır.",
+    titleEn: "Our clinic website is being built",
+    summaryEn: "News, literature, education, a question bank and clinical studies under one roof.",
+    bodyEn:
+      "The new website of the NEU Cardiology Clinic is under construction. Clinic announcements, educational content and our ongoing studies will be published here.",
   },
   {
     slug: "haftalik-egitim-programi",
@@ -24,6 +31,9 @@ export const news: NewsItem[] = [
     date: "2026-11-20",
     summary: "Asistan eğitim programı, eğitim sunumları ve eğitimlerden anılar.",
     body: "Kliniğimizde her hafta asistan eğitim toplantıları ve olgu sunumları yapılmaktadır. Toplantılarda sunulan eğitim sunumları ve eğitimlerden kareler bu sayfada yer alır.",
+    titleEn: "Weekly training meetings",
+    summaryEn: "Residents' training programme, training presentations and memories from our sessions.",
+    bodyEn: "Every week our clinic holds residents' training meetings and case presentations. The presentations given at these meetings and photos from the sessions are collected on this page.",
   },
 ];
 
@@ -55,7 +65,17 @@ export const literature: LiteratureItem[] = [
 
 // Eğitim araçları. Simülasyonlar Streamlit uygulamasından taşındı (public/simulasyon/*.html);
 // diyastolik fonksiyon modülü yeni sitede sıfırdan yazıldı.
-export type EducationTool = { slug: string; title: string; kind: string; desc: string; file?: string };
+export type EducationTool = {
+  slug: string;
+  title: string;
+  kind: string;
+  desc: string;
+  file?: string;
+  titleEn?: string;
+  kindEn?: string;
+  descEn?: string;
+  fileEn?: string; // İngilizce kopyası varsa
+};
 
 export const educationTools: EducationTool[] = [
   {
@@ -63,6 +83,9 @@ export const educationTools: EducationTool[] = [
     title: "Diyastolik Fonksiyon",
     kind: "Görsel hesaplayıcı",
     desc: "Elinizdeki eko ölçümleriyle dolum basıncı ve evre; eksik parametrede ne yapılacağı, AF ve tuzaklar.",
+    titleEn: "Diastolic Function",
+    kindEn: "Visual calculator",
+    descEn: "Filling pressure and grade from your echo measurements; what to do when a parameter is missing, AF and pitfalls.",
   },
   {
     slug: "kateterizasyon",
@@ -70,6 +93,9 @@ export const educationTools: EducationTool[] = [
     kind: "Simülasyon",
     desc: "Sağ ve sol kalp kateterizasyonu: kateter pozisyonuna göre basınç dalgaları ve EKG.",
     file: "/simulasyon/kateterizasyon.html",
+    titleEn: "Catheterisation Simulation",
+    kindEn: "Simulation",
+    descEn: "Right and left heart catheterisation: pressure waveforms and ECG by catheter position.",
   },
   {
     slug: "transseptal-ponksiyon",
@@ -77,6 +103,9 @@ export const educationTools: EducationTool[] = [
     kind: "Simülasyon",
     desc: "Floroskopi ve TEE eş zamanlı: kılıfı çekme, iğneyi çevirme, çadırlanma ve ponksiyon.",
     file: "/simulasyon/transseptal.html",
+    titleEn: "Transseptal Puncture Simulation",
+    kindEn: "Simulation",
+    descEn: "Simultaneous fluoroscopy and TEE: sheath pull-back, needle rotation, tenting and puncture.",
   },
   {
     slug: "hemodinami",
@@ -84,6 +113,9 @@ export const educationTools: EducationTool[] = [
     kind: "Hesaplayıcı",
     desc: "Fick / termodilüsyon debi, dirençler, şant ve kapak alanı; değerler kalp çizimi üzerinde.",
     file: "/simulasyon/hemodinami.html",
+    titleEn: "Catheter Haemodynamics Calculator",
+    kindEn: "Calculator",
+    descEn: "Fick / thermodilution cardiac output, resistances, shunt and valve area, shown on a heart diagram.",
   },
 ];
 
@@ -95,6 +127,9 @@ export const imagingModules: EducationTool[] = [
     kind: "Teorik modül",
     desc: "ASE 2025'e göre standart eko raporu (algoritmalar, terimler, aciliyet, örnek raporlar) ve ASE 2026 artefakt tanıma/azaltma rehberi.",
     file: "/moduller/eko-raporlama-artefakt.html",
+    titleEn: "Echo Reporting and Artefact Training",
+    kindEn: "Theory module",
+    descEn: "Standard echo report per ASE 2025 (algorithms, terminology, urgency, sample reports) and the ASE 2026 guide to recognising and reducing artefacts.",
   },
 ];
 
@@ -107,6 +142,9 @@ export type Study = {
   summary: string;
   ethicsApprovalNo: string | null; // Opsiyonel; girilirse sayfada gösterilir ve her kayda yazılır
   status: "hazırlık" | "aktif" | "pasif" | "tamamlandı";
+  titleEn?: string;
+  areaEn?: string;
+  summaryEn?: string;
 };
 
 // Streamlit'teki "NEÜ Klinik Çalışmalar" listesi
@@ -118,6 +156,9 @@ export const studies: Study[] = [
     summary: "Düzenli IVIG alan, EF'si korunmuş hastalarda LV GLS ve LA rezervuar strain ile subklinik kardiyak disfonksiyon; immün disregülasyon ve enfeksiyon endikasyonu gruplarının karşılaştırması.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "IVIG – Subclinical Cardiac Involvement",
+    areaEn: "Echocardiography",
+    summaryEn: "Subclinical cardiac dysfunction assessed by LV GLS and LA reservoir strain in patients with preserved EF on regular IVIG; comparison of immune dysregulation and infection indication groups.",
   },
   {
     slug: "h-type-ht",
@@ -126,6 +167,9 @@ export const studies: Study[] = [
     summary: "H tipi hipertansiyon hastalarında klinik ve laboratuvar özelliklerin değerlendirilmesi.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "H-Type Hypertension Study",
+    areaEn: "Hypertension",
+    summaryEn: "Evaluation of clinical and laboratory characteristics in patients with H-type hypertension.",
   },
   {
     slug: "av-blok-pacing",
@@ -134,6 +178,9 @@ export const studies: Study[] = [
     summary: "Tam AV blokta fizyolojik pacing yöntemlerinin kontrol grubuyla karşılaştırılması.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "Complete AV block – conduction system pacing (LBBAP / HBP)",
+    areaEn: "Electrophysiology",
+    summaryEn: "Comparison of physiological pacing methods with a control group in complete AV block.",
   },
   {
     slug: "afmr-tee-gls",
@@ -142,6 +189,9 @@ export const studies: Study[] = [
     summary: "Atriyal fonksiyonel mitral yetmezlikte TEE ve TTE ile LV-GLS karşılaştırması.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "AFMR – LV-GLS by TEE",
+    areaEn: "Echocardiography",
+    summaryEn: "Comparison of LV-GLS by TEE and TTE in atrial functional mitral regurgitation.",
   },
   {
     slug: "kv-ablasyon-tee-gls",
@@ -150,6 +200,9 @@ export const studies: Study[] = [
     summary: "Elektrik kardiyoversiyon ve ablasyon öncesi-sonrası GLS ve ritim sonuçları.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "Cardioversion-Ablation / TEE-GLS",
+    areaEn: "Electrophysiology",
+    summaryEn: "GLS and rhythm outcomes before and after electrical cardioversion and ablation.",
   },
   {
     slug: "pbmv-rv-pa",
@@ -158,11 +211,21 @@ export const studies: Study[] = [
     summary: "Perkütan balon mitral valvüloplasti öncesi ve sonrası RV-PA eşleşmesi.",
     ethicsApprovalNo: null,
     status: "aktif",
+    titleEn: "PBMV – RV-PA Coupling",
+    areaEn: "Structural heart",
+    summaryEn: "RV-PA coupling before and after percutaneous balloon mitral valvuloplasty.",
   },
 ];
 
 export const academicTracking = [
-  { title: "Özellikli Vakalar", desc: "Kliniğe ait ilginç olguların anonim kaydı." },
-  { title: "Case Report Takip", desc: "Olgu sunumlarının yazım ve gönderim durumu." },
-  { title: "Editöre Mektup Takip", desc: "Editöre mektupların hazırlık ve yayın durumu." },
+  { title: "Özellikli Vakalar", desc: "Kliniğe ait ilginç olguların anonim kaydı.", titleEn: "Notable Cases", descEn: "Anonymised record of interesting cases from the clinic." },
+  { title: "Case Report Takip", desc: "Olgu sunumlarının yazım ve gönderim durumu.", titleEn: "Case Report Tracking", descEn: "Writing and submission status of case reports." },
+  { title: "Editöre Mektup Takip", desc: "Editöre mektupların hazırlık ve yayın durumu.", titleEn: "Letter to the Editor Tracking", descEn: "Preparation and publication status of letters to the editor." },
 ];
+
+export const statusEn: Record<Study["status"], string> = {
+  hazırlık: "in preparation",
+  aktif: "active",
+  pasif: "inactive",
+  tamamlandı: "completed",
+};

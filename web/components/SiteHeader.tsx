@@ -1,29 +1,33 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { LogoLink } from "./LogoLink";
+import { LangSwitcher } from "./LangSwitcher";
+import { getLang } from "@/lib/lang";
 
 const nav = [
-  { href: "/literatur", label: "Literatür" },
-  { href: "/egitim", label: "Eğitim" },
-  { href: "/eko-odasi", label: "Ekokardiyografi Odası" },
-  { href: "/asistan", label: "Asistan Odası" },
-  { href: "/calismalar", label: "Klinik Çalışmalar" },
-  { href: "/haberler", label: "Haberler" },
+  { href: "/literatur", tr: "Literatür", en: "Literature" },
+  { href: "/egitim", tr: "Eğitim", en: "Education" },
+  { href: "/eko-odasi", tr: "Ekokardiyografi Odası", en: "Echocardiography Room" },
+  { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
+  { href: "/calismalar", tr: "Klinik Çalışmalar", en: "Clinical Studies" },
+  { href: "/haberler", tr: "Haberler", en: "News" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const lang = await getLang();
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-        <LogoLink />
+        <LogoLink lang={lang} />
         <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} className="inline-block transition duration-200 hover:scale-110 hover:text-brand">
-              {n.label}
+              {n[lang]}
             </Link>
           ))}
           <Link href="/giris" className="rounded bg-brand px-3 py-1 text-white hover:bg-brand-dark">
-            Giriş
+            {lang === "en" ? "Sign in" : "Giriş"}
           </Link>
+          <LangSwitcher />
         </nav>
       </div>
     </header>

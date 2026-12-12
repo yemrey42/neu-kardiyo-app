@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useLang } from "@/lib/useLang";
 
-type Item = { href: string; title: string; text: string; accent: string; wash: string; visual: React.ReactNode };
+type Item = { href: string; title: string; text: string; titleEn: string; textEn: string; accent: string; wash: string; visual: React.ReactNode };
 
 const Bars = () => (
   <svg viewBox="0 0 200 140" className="h-full w-full">
@@ -51,21 +52,26 @@ const Checklist = () => (
 );
 
 const items: Item[] = [
-  { href: "/literatur", title: "Güncel literatür", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-100/70",
+  { href: "/literatur", title: "Güncel literatür", titleEn: "Current literature",
+    textEn: "New papers from leading cardiology journals are listed automatically from PubMed every day. Publications involving our clinic have their own section.", accent: "text-sky-600 bg-sky-50", wash: "bg-sky-100/70",
     text: "Önde gelen kardiyoloji dergilerindeki yeni yayınlar PubMed'den her gün otomatik olarak listelenir. NEÜ Tıp Fakültesinin yayınları ayrı bir bölümde.",
     visual: <Pages /> },
-  { href: "/egitim", title: "Eğitim", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-100/70",
+  { href: "/egitim", title: "Eğitim", titleEn: "Education",
+    textEn: "Catheterisation and transseptal puncture simulations, a haemodynamics calculator and a visual diastolic function module.", accent: "text-emerald-600 bg-emerald-50", wash: "bg-emerald-100/70",
     text: "Kateterizasyon ve transseptal ponksiyon simülasyonları, hemodinami hesaplayıcısı ve görsel diyastolik fonksiyon modülü.",
     visual: <Monitor /> },
-  { href: "/asistan/soru-bankasi", title: "Soru bankası", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-100/70",
+  { href: "/asistan/soru-bankasi", title: "Soru bankası", titleEn: "Question bank",
+    textEn: "Questions sorted by category, instant feedback and referenced explanations.", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-100/70",
     text: "Kategorilere ayrılmış sorular, anında geri bildirim ve kaynaklı açıklamalar.",
     visual: <Checklist /> },
-  { href: "/calismalar", title: "Klinik çalışmalar", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
+  { href: "/calismalar", title: "Klinik çalışmalar", titleEn: "Clinical studies",
+    textEn: "Information on our ongoing studies and anonymised data entry for the authorised team.", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
     text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için anonim veri girişi.",
     visual: <Bars /> },
 ];
 
 export function ModuleStory() {
+  const en = useLang() === "en";
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -81,8 +87,8 @@ export function ModuleStory() {
         {items.map((it) => (
           <Link key={it.href} href={it.href} className={`rounded-2xl border border-slate-200 p-6 ${it.wash}`}>
             <div className={`h-40 rounded-xl p-4 ${it.accent}`}>{it.visual}</div>
-            <h3 className="mt-4 text-xl font-semibold">{it.title}</h3>
-            <p className="mt-2 text-slate-600">{it.text}</p>
+            <h3 className="mt-4 text-xl font-semibold">{en ? it.titleEn : it.title}</h3>
+            <p className="mt-2 text-slate-600">{en ? it.textEn : it.text}</p>
           </Link>
         ))}
       </section>
@@ -114,10 +120,10 @@ export function ModuleStory() {
             <AnimatePresence mode="wait">
               <motion.div key={active} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }}
                 transition={{ duration: 0.35 }}>
-                <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{items[active].title}</h2>
-                <p className="mt-4 max-w-md text-lg text-slate-600">{items[active].text}</p>
+                <h2 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">{en ? items[active].titleEn : items[active].title}</h2>
+                <p className="mt-4 max-w-md text-lg text-slate-600">{en ? items[active].textEn : items[active].text}</p>
                 <Link href={items[active].href} className="mt-6 inline-block font-semibold text-brand hover:underline">
-                  Keşfet →
+                  {en ? "Explore →" : "Keşfet →"}
                 </Link>
               </motion.div>
             </AnimatePresence>

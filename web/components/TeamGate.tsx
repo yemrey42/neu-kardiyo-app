@@ -1,23 +1,31 @@
-import { LoginForm } from "@/app/giris/LoginForm";
-
-const STUDIES = {
-  title: "Klinik Çalışmalar",
-  text: "Kliniğimizde yürütülen çalışmaların listesi, ayrıntıları ve veri girişi yalnızca yetkili araştırma ekibine açıktır. Devam etmek için ekip e-postanız ve şifrenizle giriş yapın.",
-  note: "Hesabınız yoksa çalışma sorumlusundan erişim isteyin. Sitede yalnızca anonimleştirilmiş veri tutulur.",
-};
+import { LoginForm } from "@/app/[lang]/giris/LoginForm";
+import { getLang } from "@/lib/lang";
+import { tx } from "@/lib/i18n";
 
 // Girişsiz ziyaretçiye korunan içerik gösterilmez; yalnızca başlık ve giriş formu.
-export function TeamGate({
+export async function TeamGate({
   next,
-  title = STUDIES.title,
-  text = STUDIES.text,
-  note = STUDIES.note,
+  title,
+  text,
+  note,
 }: {
   next: string;
   title?: string;
   text?: string;
   note?: string;
 }) {
+  const lang = await getLang();
+  title ??= tx(lang, "Klinik Çalışmalar", "Clinical Studies");
+  text ??= tx(
+    lang,
+    "Kliniğimizde yürütülen çalışmaların listesi, ayrıntıları ve veri girişi yalnızca yetkili araştırma ekibine açıktır. Devam etmek için ekip e-postanız ve şifrenizle giriş yapın.",
+    "The list of studies conducted in our clinic, their details and data entry are open only to the authorised research team. Sign in with your team email and password to continue.",
+  );
+  note ??= tx(
+    lang,
+    "Hesabınız yoksa çalışma sorumlusundan erişim isteyin. Sitede yalnızca anonimleştirilmiş veri tutulur.",
+    "If you do not have an account, ask the study lead for access. Only anonymised data are stored on the site.",
+  );
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
       <div className="max-w-xl">
@@ -31,13 +39,18 @@ export function TeamGate({
 }
 
 /** Asistan Odası ve Ekokardiyografi Odası'ndaki girişli sayfalar için. */
-export function AssistantGate({ next, title }: { next: string; title: string }) {
+export async function AssistantGate({ next, title }: { next: string; title: string }) {
+  const lang = await getLang();
   return (
     <TeamGate
       next={next}
       title={title}
-      text="Bu bölüm kliniğimizin asistan ve hekimlerine açıktır. Devam etmek için e-postanız ve şifrenizle giriş yapın."
-      note="Hesabınız yoksa klinik sorumlusundan erişim isteyin."
+      text={tx(
+        lang,
+        "Bu bölüm kliniğimizin asistan ve hekimlerine açıktır. Devam etmek için e-postanız ve şifrenizle giriş yapın.",
+        "This section is open to our clinic's residents and physicians. Sign in with your email and password to continue.",
+      )}
+      note={tx(lang, "Hesabınız yoksa klinik sorumlusundan erişim isteyin.", "If you do not have an account, ask the clinic lead for access.")}
     />
   );
 }
