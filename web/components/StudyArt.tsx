@@ -288,13 +288,13 @@ const ART: Record<string, (p: { t: Tone }) => React.ReactElement> = {
   kongre: Congress,
 };
 
-export function StudyArt({ slug, muted = false }: { slug: string; muted?: boolean }) {
+export function StudyArt({ slug, muted = false, height = "h-36" }: { slug: string; muted?: boolean; height?: string }) {
   const Art = ART[slug];
   if (!Art) return null;
   const t = TONES[slug];
   return (
     <div className={muted ? "grayscale" : ""} style={{ background: `linear-gradient(135deg, ${t.from}, ${t.to})` }}>
-      <svg viewBox="0 -6 400 152" role="img" aria-hidden="true" className="mx-auto block h-36 w-full" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox="0 -6 400 152" role="img" aria-hidden="true" className={`mx-auto block w-full ${height}`} preserveAspectRatio="xMidYMid meet">
         <Art t={t} />
       </svg>
     </div>
