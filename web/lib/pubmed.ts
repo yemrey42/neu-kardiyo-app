@@ -112,6 +112,16 @@ function entrezTime(s: Summary) {
   return Number.isFinite(t) ? t : 0;
 }
 
+const MONTHS: Record<string, number> = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+/** Sitede gösterilen yayın tarihi ("2026 Dec 5", "2026 Nov", "2026 Nov-Dec", "2026") zaman olarak; yoksa Entrez tarihi. */
+function pubTime(s: Summary) {
+  const m = (s.epubdate || s.pubdate || "").match(/^(\d{4})(?:\s+([A-Za-z]{3}))?(?:[A-Za-z-]*\s+(\d{1,2}))?/);
+  if (!m) return entrezTime(s);
+  const month = m[2] ? MONTHS[m[2].toLowerCase()] ?? 0 : 0;
+  return Date.UTC(Number(m[1]), month, m[3] ? Number(m[3]) : 1);
+}
+
 export function toArticle(s: Summary): Article {
   const authors = s.authors ?? [];
   const doi = s.articleids?.find((a) => a.idtype === "doi")?.value;
@@ -147,7 +157,8 @@ export async function searchPubMed(term: string, opts: { days?: number; max?: nu
   return ids
     .map((uid) => result[uid] as Summary)
     .filter((s) => s && s.title && !(s.pubtype ?? []).some((t) => SKIP_TYPES.has(t)))
-    .sort((a, b) => entrezTime(b) - entrezTime(a))
+    // En yeni yayın tarihi en üstte (aynı tarihte PubMed'e son eklenen önce)
+    .sort((a, b) => pubTime(b) - pubTime(a) || entrezTime(b) - entrezTime(a))
     .slice(0, max)
     .map(toArticle);
 }
@@ -202,7 +213,8 @@ export async function clinicPublications(max = 20): Promise<Article[]> {
   return verified
     .map((uid) => result[uid] as Summary)
     .filter((s) => s && s.title && !(s.pubtype ?? []).some((t) => SKIP_TYPES.has(t)))
-    .sort((a, b) => entrezTime(b) - entrezTime(a))
+    // En yeni yayın tarihi en üstte (aynı tarihte PubMed'e son eklenen önce)
+    .sort((a, b) => pubTime(b) - pubTime(a) || entrezTime(b) - entrezTime(a))
     .slice(0, max)
     .map(toArticle);
 }
