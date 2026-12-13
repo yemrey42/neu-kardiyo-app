@@ -1,6 +1,7 @@
 import Link from "@/components/LocalLink";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
+import { StudyArt } from "@/components/StudyArt";
 import { imagingModules } from "@/lib/content";
 import { currentUserEmail } from "@/lib/supabaseServer";
 import { getLang } from "@/lib/lang";
@@ -19,15 +20,20 @@ export default async function ImagingPage() {
     <>
       <PageTitle tone="emerald" title={tx(lang, "Ekokardiyografi Odası", "Echocardiography Room")} desc={tx(lang, "Ekokardiyografi eğitim modülleri ve araçları.", "Echocardiography training modules and tools.")} />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {/* Asistan Odası'ndaki bölümün aynısı; iki yerden de ulaşılsın diye burada da var. */}
+        {/* Asistan Odası'ndaki kartın aynısı (çizimli, pembe); iki yerden de ulaşılsın diye burada da var. */}
         <Link
           href="/asistan/vakalar"
-          className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+          className="group overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-white to-rose-100/80 transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-md"
         >
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{tx(lang, "Vaka soruları", "Case questions")}</p>
-          <h2 className="mt-1 text-xl font-semibold text-slate-900">{tx(lang, "Kliniğimizden Vakalar", "Cases from Our Clinic")}</h2>
-          <p className="mt-1 text-slate-600">{tx(lang, "Kliniğimizde çekilen eko görüntüleri ve videolarıyla vaka soruları.", "Case questions built on echo images and videos recorded in our clinic.")}</p>
-          <span className="mt-4 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
+          <div className="overflow-hidden">
+            <div className="transition duration-300 group-hover:scale-105">
+              <StudyArt slug="vakalar" />
+            </div>
+          </div>
+          <div className="p-6 pt-4">
+            <h2 className="text-xl font-semibold text-slate-900">{tx(lang, "Kliniğimizden Vakalar", "Cases from Our Clinic")}</h2>
+            <span className="mt-3 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
+          </div>
         </Link>
         <Link
           href="/eko-odasi/hesaplama"
