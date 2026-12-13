@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-13",
+      "title": "Antisentetaz sendromunda kardiyak tutulum: T1/T2 haritalamalı kardiyak MR",
+      "summary": "Antisentetaz sendromlu 54 yaşındaki erkek hastada troponin ve natriüretik peptid yüksekliği ile %45,5'e düşmüş ejeksiyon fraksiyonu saptandı; endomiyokardiyal biyopsi miyosit kaybı, inflamasyon ve hafif fibrozla miyokard tutulumunu doğruladı. Kardiyak MR'da geç gadolinyum tutulumu yoktu, ancak native T1, T2 ve ekstraselüler volüm değerleri anormal bularak yaygın miyokard hasarını düşündürdü. İmmünsüpresyonla semptomlar ve biyobelirteçler geriledi, EF %59,6'ya yükseldi; yazarlar biyopsi ile MR parametrik haritalamanın erken tanı ve izlemde birlikte kullanılabileceğini vurguluyor.",
+      "modality": "Kardiyak MR",
+      "source": "JACC: Case Reports · 10 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111255",
+      "titleEn": "Cardiac involvement in antisynthetase syndrome: T1/T2-mapped cardiac MRI",
+      "summaryEn": "A 54-year-old man with antisynthetase syndrome had raised troponin and natriuretic peptide levels and a reduced ejection fraction of 45.5%; endomyocardial biopsy confirmed myocardial involvement with myocyte loss, inflammation and mild fibrosis. Cardiac MRI showed no late gadolinium enhancement, but abnormal native T1, T2 and extracellular volume values suggested diffuse myocardial injury. With immunosuppression, symptoms and biomarkers improved and EF rose to 59.6%; the authors highlight combining biopsy with MRI parametric mapping for early diagnosis and monitoring.",
+      "modalityEn": "Cardiac MRI",
+      "sourceEn": "JACC: Case Reports · 10 December 2026"
+    },
+    {
       "date": "2026-12-12",
       "title": "PFO kapatma sonrası erken aort erozyonu ve aorto-sol atriyal fistül",
       "summary": "44 yaşındaki erkek hastada 35 mm Amplatzer PFO oklüder ile perkütan PFO kapatmadan 5 gün sonra plöritik göğüs ağrısı ve inflamatuvar bulgular gelişti. Transözofageal ekokardiyografi aort erozyonu ve aorto-sol atriyal fistülü gösterdi, hasta acil cerrahi onarıma alındı; yazarlar PFO kapatma sonrası yeni göğüs ağrısı veya perikardiyal efüzyonun erozyon açısından değerlendirilmesi gerektiğini vurguluyor.",
