@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Diyastolik Fonksiyon" };
 export default function DiastolicPage() {
   return (
     <>
-      <Link href="/egitim" className="text-sm text-brand">← Eğitim</Link>
+      <Link href="/eko-odasi" className="text-sm text-brand">← Ekokardiyografi Odası</Link>
       <div className="mt-4">
         <PageTitle tone="emerald"
           title="Diyastolik Fonksiyon"

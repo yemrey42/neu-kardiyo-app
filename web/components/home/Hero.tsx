@@ -65,8 +65,8 @@ export function Hero() {
           <Link href="/literatur" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-red-50">
             {tx(lang, "Güncel literatür", "Current literature")}
           </Link>
-          <Link href="/egitim" className="rounded-full border border-white/50 bg-black/20 px-5 py-2.5 text-sm font-semibold backdrop-blur-sm hover:bg-white/10">
-            {tx(lang, "Eğitim", "Education")}
+          <Link href="/kateter-odasi" className="rounded-full border border-white/50 bg-black/20 px-5 py-2.5 text-sm font-semibold backdrop-blur-sm hover:bg-white/10">
+            {tx(lang, "Kateter Odası", "Cath Lab")}
           </Link>
         </div>
       </motion.div>

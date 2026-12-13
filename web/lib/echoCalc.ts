@@ -450,7 +450,7 @@ export const CALCS: Calc[] = [
     fields: [],
     formula: ["E/e', e', TR hızı, LAVI, LARS, PV S/D, IVRT"],
     refs: ["Nagueh SF ve ark. J Am Soc Echocardiogr 2025;38:537-569."],
-    href: "/egitim/diyastolik-fonksiyon",
+    href: "/eko-odasi/diyastolik-fonksiyon",
   },
 
   // ===== Sağ kalp ve pulmoner hemodinami =====
