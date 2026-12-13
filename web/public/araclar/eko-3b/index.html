@@ -499,6 +499,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:355px){.fastShort{font-size:.79rem}}
 @media(min-width:801px){#transit{bottom:4.5%}}
+.quick{display:none!important}.soon{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 11px;border-radius:999px;background:rgba(114,232,224,.16);color:#9ef6ed;font-size:.8rem;font-weight:600;letter-spacing:0}#compute[disabled]{cursor:default;opacity:.55;pointer-events:none}
 </style>
 </head>
 <body>
@@ -582,8 +583,8 @@ body:has(dialog[open]){overflow:hidden}
 </section>
 <aside>
  <div id="home">
-  <h1>Hesaplamalar</h1>
-  <p class="lead">Kalp üzerinden veya listeden bir bölge seçin.</p>
+  <h1>Hesaplamalar <span class="soon">Çok yakında</span></h1>
+  <p class="lead">Hesaplama ekranları hazırlanıyor. Şimdilik kalp üzerinden veya listeden bir bölge seçip 3B modeli inceleyebilirsiniz.</p>
   <div id="choices"></div>
   <label class="quick"><input id="fast" aria-label="Doğrudan hesaplamaya geç" type="checkbox" role="switch"><span class="toggle"></span><span class="fastLong">Doğrudan hesaplamaya geç</span><span class="fastShort" aria-hidden="true">Hızlı hesap</span></label>
  </div>
@@ -592,7 +593,7 @@ body:has(dialog[open]){overflow:hidden}
   <h1 id="name"></h1>
   <p class="lead" id="position"></p>
   <div class="teaching"><h2 id="phaseName"></h2><p id="phaseDetail"></p></div>
-  <button id="compute" class="primary"><i data-i="calc"></i>Hesaplamalara geç</button>
+  <button id="compute" class="primary" disabled aria-disabled="true"><i data-i="calc"></i>Hesaplamalar · Çok yakında</button>
   <p id="formulas"></p>
   <button class="tool" id="repeat"><i data-i="rotate"></i>Yaklaşmayı tekrar izle</button>
  </div>
@@ -621,8 +622,8 @@ body:has(dialog[open]){overflow:hidden}
   <p>Modeli sürükleyerek veya yön tuşlarıyla döndürün. İki parmakla ya da + ve − düğmeleriyle yakınlaştırın. Başlangıç görünümü için sıfırlama düğmesine dokunun.</p>
   <h3>Döngüyü durdurun</h3>
   <p>Oynatma hızını değiştirin veya boşluk tuşuyla duraklatın. Döngü çizgisini kaydırarak yaprakçıkların hareketini adım adım inceleyin. Zamanlama ve EKG çizgisi temsilidir.</p>
-  <h3>Ölçümlere geçin</h3>
-  <p><b>Hesaplamalara geç</b> ilgili modülü açar. Modeli atlamak için hesaplama listesindeki hızlı geçiş seçeneğini açın. Sekme açıkken geri döndüğünüzde girişleriniz korunur.</p>
+  <h3>Hesaplamalar</h3>
+  <p>Aort, şant ve mitral hesaplama ekranları çok yakında eklenecek.</p>
   <h3>Modelin sınırları</h3>
   <p>Bu temsili modellerde ölçüm yapılamaz. Modeller hasta verisi içermez ve girilen değerlere göre şekil değiştirmez. Eğitim örnekleri tek başına tanı veya tedavi kararı için kullanılmaz.</p>
   <p class="references"><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11495199/">Aort anatomisi</a><a target="_blank" rel="noopener" href="https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731721005940.pdf">ASD · ASE</a><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3727372/">Mitral EKO</a></p>
@@ -858,7 +859,7 @@ async function loadMesh(id) {
  try{return await task}finally{busy.delete(id)}
 }
 function errLoad(){
- $('loading').hidden=false;$('loading').textContent='3B model yüklenemedi. Hesaplamaları listeden açabilirsiniz.';renderFailed=true;
+ $('loading').hidden=false;$('loading').textContent='3B model yüklenemedi. Sayfayı yenileyip tekrar deneyin.';renderFailed=true;
  $('fast').checked=true;studio.classList.add('quiet')
 }
 async function waitFor(ids){
@@ -1138,6 +1139,7 @@ function animate(ms){
 
 
 function navigate(id,target,historyAction=true,redo=false){
+ if(target==='calc'){if(!id||renderFailed)return;target='local'}
  if(!redo&&mode===target&&id===sel)return;
  if(historyAction){
   const slug=target==='home'?'kalp':regions[id].slug+(target==='calc'?'/hesap':'');

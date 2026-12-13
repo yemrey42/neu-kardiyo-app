@@ -48,7 +48,7 @@ export default async function ImagingPage() {
           <div className="p-6 pt-4">
             <p className="text-xs font-medium uppercase tracking-wide text-sky-700">{tx(lang, "3B etkileşimli araç", "Interactive 3D tool")}</p>
             <h2 className="mt-1 text-xl font-semibold text-slate-900">{tx(lang, "3B Kalp: Kapak ve Şant Hesaplamaları", "3D Heart: Valve and Shunt Calculations")}</h2>
-            <p className="mt-1 text-slate-600">{tx(lang, "Kalbi üç boyutlu döndürün; aort kapağı, mitral kapak ve kalp içi şant hesaplamalarına buradan geçin.", "Rotate the heart in 3D and jump to aortic valve, mitral valve and intracardiac shunt calculations.")}</p>
+            <p className="mt-1 text-slate-600">{tx(lang, "Kalbi, aort ve mitral kapağı ve kalp içi şantları üç boyutlu inceleyin. Hesaplama ekranları çok yakında.", "Explore the heart, aortic and mitral valves and intracardiac shunts in 3D. Calculation screens coming soon.")}</p>
             <span className="mt-4 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
           </div>
         </Link>
