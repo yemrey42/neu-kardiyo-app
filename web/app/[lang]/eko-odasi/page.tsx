@@ -35,6 +35,23 @@ export default async function ImagingPage() {
             <span className="mt-3 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
           </div>
         </Link>
+        {/* 3B araç: koyu lacivert/gök mavisi kart, diğer araçlardan ayrışsın. */}
+        <Link
+          href="/eko-odasi/3b-kalp"
+          className="group overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-white to-sky-100/80 transition hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md"
+        >
+          <div className="relative h-44 overflow-hidden bg-[#09111f]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/araclar/eko-3b/kart.webp" alt="" className="h-full w-full object-cover opacity-90 transition duration-300 group-hover:scale-105" />
+            <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-0.5 text-xs font-semibold text-sky-800">3B</span>
+          </div>
+          <div className="p-6 pt-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-sky-700">{tx(lang, "3B etkileşimli araç", "Interactive 3D tool")}</p>
+            <h2 className="mt-1 text-xl font-semibold text-slate-900">{tx(lang, "3B Kalp: Kapak ve Şant Hesaplamaları", "3D Heart: Valve and Shunt Calculations")}</h2>
+            <p className="mt-1 text-slate-600">{tx(lang, "Kalbi üç boyutlu döndürün; aort kapağı, mitral kapak ve kalp içi şant hesaplamalarına buradan geçin.", "Rotate the heart in 3D and jump to aortic valve, mitral valve and intracardiac shunt calculations.")}</p>
+            <span className="mt-4 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
+          </div>
+        </Link>
         <Link
           href="/eko-odasi/hesaplama"
           className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
