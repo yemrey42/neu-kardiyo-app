@@ -48,6 +48,17 @@
           "titleEn": "DOACs as effective as VKAs for LV thrombus, with less bleeding",
           "summaryEn": "35 studies (7 RCTs, 28 observational), 6,437 patients (DOAC 2,421, VKA 4,016): across all studies DOACs gave similar thrombus resolution (OR 1.17; 95% CI 0.99–1.39), with less major bleeding (OR 0.62; 0.48–0.79) and ischaemic stroke (OR 0.77; 0.65–0.92); all-cause death did not differ (OR 0.86). In RCTs alone no outcome differed significantly and trial sequential analysis was inconclusive; the evidence is mainly observational.",
           "sourceEn": "Elbenawi H et al. · Eur Heart J Open 2026"
+        },
+        {
+          "category": "Çalışma",
+          "title": "Biküspit AS'de aort kapak kalsiyum skoru eşikleri cinsiyete göre yeniden tanımlandı",
+          "summary": "Uluslararası 6 merkezden 1.014 biküspit aort kapaklı hastada ciddi AS için BT kalsiyum skoru eşiği erkekte ~3.057 AU (kılavuzdaki ~2.000 AU'nun çok üzerinde), kadında ~1.326 AU (triküspit eşiğine yakın) bulundu; orta AS için erkekte 1.226, kadında 447 AU. Eko parametreleri uyumsuz hastaların %33'ü bu eşiklere göre ciddi kategoride kaldı. Pratik mesaj: uyumsuz / düşük gradyanlı AS'de BT kalsiyum skoruna başvuruluyorsa, kapak biküspitse erkekte 2.000 AU eşiğini kullanmak ciddiyeti abartabilir.",
+          "source": "Ye Z ve ark. · JACC Cardiovasc Imaging 2026",
+          "url": "https://doi.org/10.1016/j.jcmg.2026.09.022",
+          "categoryEn": "Study",
+          "titleEn": "Aortic valve calcium score thresholds in bicuspid AS redefined by sex",
+          "summaryEn": "In 1,014 patients with a bicuspid aortic valve from 6 international centres, the CT calcium score threshold for severe AS was ~3,057 AU in men (well above the guideline value of ~2,000 AU) and ~1,326 AU in women (close to the trileaflet threshold); for moderate AS it was 1,226 AU in men and 447 AU in women. Applying these thresholds, 33% of patients with discordant echo parameters fell into the severe category. Practical message: when CT calcium scoring is used in discordant / low-gradient AS and the valve is bicuspid, applying the 2,000 AU threshold in men may overstate severity.",
+          "sourceEn": "Ye Z et al. · JACC Cardiovasc Imaging 2026"
         }
       ],
       "titleEn": "December 2026",
