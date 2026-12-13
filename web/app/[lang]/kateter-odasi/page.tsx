@@ -6,7 +6,7 @@ import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: tx(await getLang(), "Eğitim", "Education") };
+  return { title: tx(await getLang(), "Kateter Odası", "Cath Lab") };
 }
 
 export default async function EducationPage() {
@@ -14,14 +14,14 @@ export default async function EducationPage() {
   return (
     <>
       <PageTitle tone="emerald"
-        title={tx(lang, "Eğitim Modülü", "Education")}
-        desc={tx(lang, "Etkileşimli simülasyonlar ve görsel hesaplayıcılar. Bilgisayarda en iyi deneyim için geniş ekran önerilir.", "Interactive simulations and visual calculators. A wide screen is recommended for the best experience.")}
+        title={tx(lang, "Kateter Odası", "Cath Lab")}
+        desc={tx(lang, "Kateterizasyon simülasyonları ve hemodinami hesaplayıcısı. Bilgisayarda en iyi deneyim için geniş ekran önerilir.", "Catheterisation simulations and a haemodynamics calculator. A wide screen is recommended for the best experience.")}
       />
       <div className="grid gap-5 sm:grid-cols-2">
         {educationTools.map((t) => (
           <Link
             key={t.slug}
-            href={`/egitim/${t.slug}`}
+            href={`/kateter-odasi/${t.slug}`}
             className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
           >
             <p className="text-xs font-medium uppercase tracking-wide text-brand">{pick(lang, t.kind, t.kindEn)}</p>

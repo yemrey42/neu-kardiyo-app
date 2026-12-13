@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/LocalLink";
 import { notFound } from "next/navigation";
 import { imagingModules } from "@/lib/content";
-import { SimFrame } from "@/app/[lang]/egitim/[slug]/SimFrame";
+import { SimFrame } from "@/app/[lang]/kateter-odasi/[slug]/SimFrame";
 import { currentUserEmail } from "@/lib/supabaseServer";
 import { AssistantGate } from "@/components/TeamGate";
 import { getLang } from "@/lib/lang";

@@ -29,6 +29,15 @@ export default async function ImagingPage() {
           <span className="mt-4 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
         </Link>
         <Link
+          href="/eko-odasi/diyastolik-fonksiyon"
+          className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+        >
+          <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{tx(lang, "Görsel hesaplayıcı", "Visual calculator")}</p>
+          <h2 className="mt-1 text-xl font-semibold text-slate-900">{tx(lang, "Diyastolik Fonksiyon", "Diastolic Function")}</h2>
+          <p className="mt-1 text-slate-600">{tx(lang, "Elinizdeki eko ölçümleriyle dolum basıncı ve evre; eksik parametrede ne yapılacağı, AF ve tuzaklar.", "Filling pressure and grade from your echo measurements; what to do when a parameter is missing, AF and pitfalls.")}</p>
+          <span className="mt-4 inline-block text-sm font-medium text-brand">{tx(lang, "Aç →", "Open →")}</span>
+        </Link>
+        <Link
           href="/eko-odasi/rapor-asistani"
           className="group rounded-2xl border border-emerald-200 bg-gradient-to-br from-white to-emerald-100/80 p-6 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
         >

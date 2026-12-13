@@ -63,8 +63,8 @@ export const literature: LiteratureItem[] = [
   },
 ];
 
-// Eğitim araçları. Simülasyonlar Streamlit uygulamasından taşındı (public/simulasyon/*.html);
-// diyastolik fonksiyon modülü yeni sitede sıfırdan yazıldı.
+// Kateter Odası araçları. Simülasyonlar Streamlit uygulamasından taşındı (public/simulasyon/*.html).
+// Diyastolik fonksiyon modülü Eko Odası'nda (app/[lang]/eko-odasi/diyastolik-fonksiyon).
 export type EducationTool = {
   slug: string;
   title: string;
@@ -78,15 +78,6 @@ export type EducationTool = {
 };
 
 export const educationTools: EducationTool[] = [
-  {
-    slug: "diyastolik-fonksiyon",
-    title: "Diyastolik Fonksiyon",
-    kind: "Görsel hesaplayıcı",
-    desc: "Elinizdeki eko ölçümleriyle dolum basıncı ve evre; eksik parametrede ne yapılacağı, AF ve tuzaklar.",
-    titleEn: "Diastolic Function",
-    kindEn: "Visual calculator",
-    descEn: "Filling pressure and grade from your echo measurements; what to do when a parameter is missing, AF and pitfalls.",
-  },
   {
     slug: "kateterizasyon",
     title: "Kateterizasyon Simülasyonu",

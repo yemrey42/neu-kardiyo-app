@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const lang = await getLang();
   const tool = frameTools.find((t) => t.slug === slug);
-  return { title: tool ? pick(lang, tool.title, tool.titleEn) : tx(lang, "Eğitim", "Education") };
+  return { title: tool ? pick(lang, tool.title, tool.titleEn) : tx(lang, "Kateter Odası", "Cath Lab") };
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +28,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Link href="/egitim" className="text-sm text-brand">{tx(lang, "← Eğitim", "← Education")}</Link>
+        <Link href="/kateter-odasi" className="text-sm text-brand">{tx(lang, "← Kateter Odası", "← Cath Lab")}</Link>
         <a href={file} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
