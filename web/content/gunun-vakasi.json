@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-14",
+      "title": "Mitral kapağa embolize olan sol atriyal apendiks oklüderinin kapak koruyucu acil cerrahi ile çıkarılması",
+      "summary": "Paroksismal AF'si olan ve antikoagülan altında tekrarlayan hemartrozu gelişen 66 yaşındaki erkek hastada Amplatzer Amulet ile sol atriyal apendiks kapatmadan 5 saat sonra dispne, hipotansiyon ve tam AV blok gelişti. Floroskopide cihaz konumu anormaldi; TEE, oklüderin mitral kapağa göç ettiğini, koaptasyonu bozduğunu ve akut ciddi mitral yetersizliğine yol açtığını gösterdi. Acil cerrahide cihaz, mitral kapak replasmanı ya da tamiri gerekmeden çıkarıldı, apendiks 45 mm AtriClip ile kapatıldı; hasta kalıcı pacemaker sonrası korunmuş sol ventrikül fonksiyonu ve rezidü mitral yetersizliği olmadan taburcu edildi.",
+      "modality": "TEE",
+      "source": "European Heart Journal – Case Reports · 7 Aralık 2026",
+      "url": "https://doi.org/10.1093/ehjcr/ytag913",
+      "titleEn": "Emergency valve-preserving surgical retrieval of an embolised left atrial appendage occluder entrapped in the mitral valve",
+      "summaryEn": "A 66-year-old man with paroxysmal atrial fibrillation and recurrent haemarthrosis on oral anticoagulation developed dyspnoea, hypotension and complete atrioventricular block five hours after left atrial appendage occlusion with an Amplatzer Amulet device. Fluoroscopy showed abnormal device position, and transoesophageal echocardiography demonstrated migration into the mitral valve with impaired leaflet coaptation and acute severe mitral regurgitation. At emergency surgery the occluder was removed without mitral valve replacement or repair and the appendage was excluded with a 45-mm AtriClip; after a permanent pacemaker he was discharged with preserved left ventricular function and no residual mitral regurgitation.",
+      "modalityEn": "TEE",
+      "sourceEn": "European Heart Journal – Case Reports · 7 December 2026"
+    },
+    {
       "date": "2026-12-13",
       "title": "Sol dal bölgesi pacing denemesi sonrası enfekte interventriküler septal hematom",
       "summary": "Sol dal bölgesi pacing (LBBAP) girişimi sonrası interventriküler septumda gelişen ve enfekte olan bir hematomun multimodal görüntülemeyle değerlendirildiği olgu. Vaka, LBBAP'nin nadir ama ciddi bir komplikasyonu olan septal hematom ve bunun endokardit tablosuna dönüşmesini görüntüleme bulgularıyla gösteriyor.",
