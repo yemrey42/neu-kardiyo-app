@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "3B Kalp: Kapak ve Şant Hesaplamaları", "3D Heart: Valve and Shunt Calculations") };
 }
 
-// Tek parça 3B araç (aort, mitral, şant); kendi içinde tam ekran düzende çalıştığı için
+// Tek parça 3B araç (dört kapak + şant; aort, mitral, şant hesaplamaları); kendi içinde tam ekran düzende çalıştığı için
 // içeriğe göre büyüyen SimFrame yerine ekran yüksekliğinde sabit bir çerçevede gösterilir.
 export default async function Heart3DPage() {
   const lang = await getLang();

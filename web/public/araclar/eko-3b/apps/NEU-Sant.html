@@ -305,7 +305,61 @@ body:has(dialog[open]){overflow:hidden}
  #large #legend{padding:0}
  #large .rotation{padding:0 6px 6px}
 }
-</style></head><body>
+</style><!--eko-style--><style>/* Shared calculator controls and clinical ultrasound plates. */
+.echoIntro,.echoNav {display:flex;align-items:center;justify-content:space-between;gap:18px}
+.echoIntro {margin:22px 0 18px}
+.echoIntro p {margin:4px 0 0;color:#556578;font:400 15px/1.5 Inter,system-ui,sans-serif}
+.echoModes,.modes {display:inline-flex;align-items:stretch;gap:3px;border:1px solid #d6dfe5;border-radius:11px;padding:4px;background:#edf2f5;flex:none}
+.echoModes button,.modes button {display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:0;border-radius:8px;min-height:36px;padding:7px 13px;box-shadow:none;font:650 14px/1.2 Inter,system-ui,sans-serif;color:#425468;cursor:pointer;white-space:nowrap}
+.echoModes button[aria-pressed=true],.modes button[aria-pressed=true] {background:white;color:#991e32;box-shadow:0 1px 4px #26354b28}
+.echoNav,#valveBar {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #d4dde3;margin:0 0 16px;padding:0;background:transparent;flex-wrap:wrap}
+.echoTabs,#valveBar .valves {display:flex;align-items:stretch;gap:3px;border:0;padding:0;background:none;box-shadow:none;border-radius:0;width:auto}
+.echoTabs button,#valveBar .valves button {display:inline-flex;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;color:#546577;padding:10px 13px;min-height:42px;font:650 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.echoTabs button[aria-pressed=true],#valveBar .valves button[aria-pressed=true] {color:#99223a;background:transparent;box-shadow:none;border-color:#99223a}
+#normal,.refLink {font-size:13px;color:#862638;background:transparent;border:0;border-radius:8px;cursor:pointer;padding:7px 8px}
+.echoGuideLink {background:none;color:#8a273a;border:0;border-radius:6px;cursor:pointer;padding:4px}
+button.echoFieldLink {border:1px solid #d1dce2;color:#5d6b79;background:#fff;font:700 11px/1 system-ui,sans-serif;box-shadow:none;border-radius:50%;min-width:19px;width:19px;height:19px;min-height:19px;padding:0;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.echoFieldTop {display:flex;align-items:baseline;gap:6px}
+.echoFieldTop label {flex:1}
+.echoModes button:focus-visible,.echoTabs button:focus-visible,.echoFieldLink:focus-visible,#clinicalGuide button:focus-visible {outline:3px solid #247aab;outline-offset:2px}
+body[data-mode=quick] :is(#vLab,#modelHost,#arCase,input[type=range],#errorTable,#trial,#lesson),body[data-mode=quick] .tools>label,body[data-mode=quick] .tools #reset {display:none!important}
+.echoResultHead {display:none}
+body[data-mode=quick] .echoResultHead {display:block;padding:16px 18px 6px;color:#fff;font:650 16px Inter,system-ui,sans-serif}
+body[data-mode=quick] .tools .actions {margin-left:0}
+#arActions {display:none}
+body[data-mode=quick][data-ar] #arActions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#clinicalGuide {box-sizing:border-box;width:min(calc(100% - 24px),680px);height:fit-content;min-height:0;max-width:680px;max-height:min(92dvh,820px);padding:0;margin:auto;background:#fff;color:#192b39;border:1px solid #dce2e6;border-radius:16px;box-shadow:0 22px 64px #0b1d3540;overflow:auto;overscroll-behavior:contain;text-align:left;font:400 14px/1.45 Inter,system-ui,sans-serif}
+#clinicalGuide::backdrop {background:#101e2ac2}
+#clinicalGuide .egHead {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px 14px;border-bottom:1px solid #dde4e8}
+#clinicalGuide .egHead p {font:600 12px/1.4 Inter,system-ui,sans-serif;color:#7c3443;margin:0 0 2px}
+#clinicalGuide h2 {margin:0;font:700 22px/1.25 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#182a39}
+#clinicalGuide .egClose {padding:0;min-width:34px;min-height:34px;border:1px solid #d6dfe5;border-radius:8px;background:white;cursor:pointer;color:#445766;font:400 26px/1 system-ui,sans-serif}
+#clinicalGuide .egTabs {display:flex;flex-wrap:wrap;gap:5px;padding:14px 20px 0}
+#clinicalGuide .egTabs button {padding:6px 10px;min-height:31px;background:#f3f6f8;border:1px solid #d9e2e7;border-radius:7px;color:#485766;box-shadow:none;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#clinicalGuide .egTabs [aria-selected=true] {border-color:#962c42;color:white;background:#882439}
+#clinicalGuide #egPane {padding:12px 20px 14px}
+#clinicalGuide #egWindow {margin:0 0 6px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#354e5b}
+#clinicalGuide .egImages {display:flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;background:#090d11;overflow:hidden}
+#clinicalGuide .egImages img {display:block;width:100%;max-height:clamp(165px,34vh,296px);object-fit:contain}
+#clinicalGuide .egPair img {width:calc(50% - 3px);max-height:215px}
+#clinicalGuide dl {margin:13px 0 8px}
+#clinicalGuide dl div {display:grid;grid-template-columns:76px 1fr;gap:8px;margin:7px 0}
+#clinicalGuide dt {font-weight:700;color:#233844} #clinicalGuide dd {margin:0;color:#354957}
+#clinicalGuide .egCredit {padding-top:6px;border-top:1px solid #e2e8ec}
+#clinicalGuide .egCredit p {margin:2px 0;font:400 11px/1.45 Inter,system-ui,sans-serif;color:#596976}
+#clinicalGuide .egCredit a {color:#53636f;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:720px) {
+ .echoIntro {gap:10px;align-items:flex-start;flex-direction:column}.echoIntro p {font-size:13px}.echoNav,#valveBar {gap:2px 8px}.echoNav .echoTabs,#valveBar .valves {flex-wrap:wrap}.echoTabs button,#valveBar .valves button {padding:9px 8px;font-size:13px}.echoNav #normal,#valveBar #refButton {margin:0 0 4px}.echoModes button,.modes button {min-height:32px}
+ #clinicalGuide .egHead {padding:12px 14px}#clinicalGuide .egTabs {padding:12px 12px 0}#clinicalGuide #egPane {padding:10px 12px 12px}#clinicalGuide dl div {grid-template-columns:63px 1fr;gap:4px}#clinicalGuide .egTabs button {font-size:12px}
+}
+
+.echoMeasureCell {position:relative}.echoMeasureCell>button {position:absolute;top:-1px;right:0}
+body[data-mode=quick] .simulationDetail {display:none}
+#arActions {margin-top:12px}
+#arInputs .echoFieldTop {justify-content:space-between;align-items:center;margin-bottom:4px}
+
+.egTiming {width:100%;position:relative}.egTiming svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style><!--/eko-style--></head><body>
 <header class="brand-bar">
   <div class="wrap top">
     <div class="brand">
@@ -318,9 +372,9 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <span class="section">Ekokardiyografi Odası</span>
     <button id="reference" class="book"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6 Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></svg>Ölçüm rehberi</button></div></header>
-<div class="wrap"><div class="intro row"><h1>Şant ve Qp/Qs</h1><nav aria-label="İnceleme"></nav></div>
+<div class="wrap"><div class="intro echoIntro"><div><h1>Şant ve Qp/Qs</h1><p>Pulmoner ve sistemik akım, şant yönü ve basınç</p></div><div class="echoModes" role="group" aria-label="Çalışma modu"><button id="sim" aria-pressed="true">3B inceleme</button><button id="quick" aria-pressed="false">Hızlı hesap</button></div></div><div class="echoNav"><nav class="echoTabs" aria-label="İnceleme"></nav></div>
 <div class="tools"><label><select id="cases" aria-label="Örnek olgu"></select></label><div class="actions"><button id="clear">Boş form</button><button id="reset">Sıfırla</button><button id="copy">Sonucu kopyala</button></div></div>
-<main><div id="forms"><article id="formcard"><div class="row"><h2>Doppler ölçümleri</h2><button class="quiet" id="help">Nasıl ölçülür?</button></div>
+<main><div id="forms"><article id="formcard"><div class="row"><h2>Doppler ölçümleri</h2><button class="quiet" id="help">Ölçüm rehberi</button></div>
 <div id="fields"></div><div class="pair"><label>Şant yönü · Doppler<select id="dir"><option value="auto">Bilinmiyor</option><option value="lr">Soldan sağa</option><option value="rl">Sağdan sola</option><option value="bi">Çift yönlü</option></select></label><label>Ek şant veya belirgin AY/PY<select id="other"><option value="unknown">Bilinmiyor</option><option value="no">Yok</option><option value="yes">Var</option></select></label></div>
 <p id="invalid" role="alert"></p><div class="measure" id="sv"></div><div class="lesson"><b id="map"></b><p id="lesson"></p><div id="trial"></div></div></article>
 <details id="pressure"><summary id="pressureName">Basınç hesabı</summary><p class="thin" id="conditions"></p><button class="quiet" id="pressureGuide">CW ölçümünü gör</button><div id="pressureFields" class="pair"></div><p id="pressOut"></p></details>
@@ -330,9 +384,9 @@ body:has(dialog[open]){overflow:hidden}
 <div id="orbit"><div id="tray"><img id="heartView" alt="Kalbin üç boyutlu anatomik kesiti" draggable="false"><svg id="tracking" viewBox="0 0 660 420" aria-hidden="true"><g id="annotations"></g><g id="marker"></g></svg></div></div>
 <div id="legend" class="legend"></div>
 <div class="rotation"><button id="front" title="Ön görünüme dön">Ön görünüm</button><input aria-label="Kalbi döndür" id="angle" type="range" min="-33" max="33" step="3" value="0"><output for="angle" id="degrees">0°</output></div>
-</section></div><div class="stats" aria-live="polite" id="stats"></div></article>
+</section></div><h2 class="echoResultHead">Hesap sonucu</h2><div class="stats" aria-live="polite" id="stats"></div></article>
 <article id="note" aria-live="polite"></article>
-<details><summary>Çap hatası sonucu nasıl değiştirir?</summary><p>Çapın karesi kullanıldığı için 1 mm fark bile oranı değiştirir. Diğer değerler sabitken RVOT çapını karşılaştırın.</p><div id="errorTable"></div></details></div></main>
+<details class="simulationDetail"><summary>Çap hatası sonucu nasıl değiştirir?</summary><p>Çapın karesi kullanıldığı için 1 mm fark bile oranı değiştirir. Diğer değerler sabitken RVOT çapını karşılaştırın.</p><div id="errorTable"></div></details></div></main>
 <details id="sourcesBox"><summary>Sınırlılıklar ve kaynaklar</summary><p>İzole defekt, kararlı dolaşım ve anlamlı semilüner kapak yetersizliği bulunmadığı varsayılır. Düzensiz ritimde benzer döngüleri ortalayın. Eliptik çıkış yolu, yetersiz Doppler hizası veya farklı ölçüm düzlemleri sonucu bozabilir.</p><p>Oran, iki yönlü akımın her bir bileşenini göstermez. Sağ kalp ve sol kalp hacimleri, pulmoner basınç, pulmoner vasküler direnç ve klinik bulgularla birlikte değerlendirin. Uyumsuzlukta kardiyak MR veya uygun olguda kateterizasyonla doğrulayın.</p>
 <p><a target="_blank" rel="noopener" href="https://academic.oup.com/ehjcimaging/article/22/6/e58/6041760">EACVI · Erişkinde basit şantlar</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5840804/" target="_blank" rel="noopener">EKO ile şant değerlendirmesi</a> · <a href="https://saric.us/Echonomy/Qp-Qs.htm" target="_blank" rel="noopener">Qp/Qs ve PDA</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4228850/" target="_blank" rel="noopener">Doppler ile basınç tahmini</a></p></details>
 <footer class="thin">NEÜ Kardiyoloji · Erişkinler için eğitim simülasyonu. 3B kesit ve EKO çizimleri temsilidir. Açıklık boyutları ölçüm verisi değildir. Tek başına tanı veya kapatma kararı için kullanılmaz.</footer></div>
@@ -443,7 +497,7 @@ function render(){
  report=[kinds[mode],$('cases').value==='-1'?'Serbest ölçüm':'Eğitim örneği',...Object.keys(def).map(id=>def[id][0]+' '+fmt(x[id],1)+' '+def[id][1]),'Doppler yönü '+$('dir').selectedOptions[0].textContent,'Qp/Qs '+fmt(q)+' · Qp '+fmt(o.qp)+' L/dk · Qs '+fmt(o.qs)+' L/dk',title,...notes].join('\n');
 }
 function custom(){$('cases').value=-1;render()}
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{if(i!==mode)load(i,0,$('hold').checked)});
+
 for(let id of Object.keys(def)){
  $(id).oninput=custom;$(id).onfocus=()=>$(id).select();
  $('s'+id).oninput=()=>{$(id).value=$('s'+id).value.replace('.',',');custom()}
@@ -833,4 +887,60 @@ $('close').onclick=()=>$('guide').close();
 const params=new URLSearchParams(location.search);
 if(params.get('embed')==='1'){document.body.classList.add('embedded');if(window.frameElement)new ResizeObserver(()=>window.frameElement.style.height=(document.body.offsetHeight+6)+'px').observe(document.body)}
 load(Math.max(0,kinds.indexOf((params.get('defekt')||'').toUpperCase())));
+
+/*eko-mode*/
+/* Mitral and shunt forms keep separate examples and empty-entry workspaces. */
+function installEchoModes({section, loadSection, restoreModel, render}) {
+  const byId = id => document.getElementById(id);
+  const fields = '#fields input:not([type=range]),#device select,#extras select,#cases,#other,#dir,#pressureFields input';
+  const saved = {sim:new Map(),quick:new Map()};
+  let view = 'sim';
+  function snapshot() {
+    return new Map(Array.from(document.querySelectorAll(fields), el => [el.id,el.type === 'checkbox' ? el.checked : el.value]));
+  }
+  function remember() {saved[view].set(section(),snapshot())}
+  function initialize(next, keep = false) {
+    const data = saved[view].get(next);
+    const n = view === 'quick' ? -1 : 0;
+    loadSection(next,n,keep);
+    if (data && !keep) {
+      if (restoreModel && data.has('model')) restoreModel(data.get('model'),data.get('size'));
+      for (const [id,value] of data) {
+        const el = byId(id);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = value;
+        else el.value = value;
+      }
+      render();
+    } else if (!data && !keep && byId('hold')) byId('hold').checked = false;
+  }
+  function mark() {
+    document.body.dataset.mode = view;
+    for (const key of ['sim','quick']) byId(key).setAttribute('aria-pressed',String(view === key));
+    byId('clear').textContent = view === 'quick' ? 'Temizle' : 'Boş form';
+  }
+  function set(to) {
+    if (!['sim','quick'].includes(to) || view === to) return;
+    remember();
+    const current = section();
+    view = to;
+    mark();
+    initialize(current);
+    document.dispatchEvent(new CustomEvent('echo-work-mode',{detail:view}));
+  }
+  byId('sim').onclick = () => set('sim');
+  byId('quick').onclick = () => set('quick');
+  document.querySelectorAll('.echoTabs button').forEach((button,index) => {
+    button.onclick = () => {
+      if (section() === index) return;
+      remember();
+      initialize(index,Boolean(byId('hold')?.checked));
+    };
+  });
+  mark();
+  window.echoWork = {set,get:() => view};
+}
+
+installEchoModes({section:()=>mode,loadSection:load,render});
+/*end-eko-mode*/
 </script></body></html>
