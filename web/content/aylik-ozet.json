@@ -59,6 +59,17 @@
           "titleEn": "Aortic valve calcium score thresholds in bicuspid AS redefined by sex",
           "summaryEn": "In 1,014 patients with a bicuspid aortic valve from 6 international centres, the CT calcium score threshold for severe AS was ~3,057 AU in men (well above the guideline value of ~2,000 AU) and ~1,326 AU in women (close to the trileaflet threshold); for moderate AS it was 1,226 AU in men and 447 AU in women. Applying these thresholds, 33% of patients with discordant echo parameters fell into the severe category. Practical message: when CT calcium scoring is used in discordant / low-gradient AS and the valve is bicuspid, applying the 2,000 AU threshold in men may overstate severity.",
           "sourceEn": "Ye Z et al. · JACC Cardiovasc Imaging 2026"
+        },
+        {
+          "category": "Kılavuz",
+          "title": "2026 AHA/ACC HKMP kılavuzu: 2024 önerileri aynen geçerli, miyozin inhibitörleri artık bir ilaç sınıfı",
+          "summary": "2026 kılavuzu 2024 HKMP kılavuzunun yerini alıyor, ancak Ağustos 2026'ya kadar yayımlanan kanıt taramasında öneri değiştiren yeni veri bulunmadı; öneriler, tablolar ve şekiller 2024 ile aynı. Tek güncelleme 6 numaralı ana mesajda: mavakamtenin ardından bu sınıftan başka ajanlar da onaylandığı için kardiyak miyozin inhibitörleri artık bir ilaç sınıfı olarak anılıyor; birinci basamak tedaviye (beta bloker / non-DHP KKB) rağmen semptomatik kalan obstrüktif HKMP'de seçenek. Değişmeyen ana mesajlar: AF'de CHA₂DS₂-VASc'tan bağımsız olarak antikoagülasyon (tercihen DOAK); ani ölüm riskinde erişkin ve çocuk risk hesaplayıcıları ile ortak karar; ilaca dirençli obstrüksiyonda deneyimli merkezde septal redüksiyon; hafif-orta-yoğun rekreasyonel egzersiz ventriküler aritmi riskini artırmıyor; gebelikte mavakamten kontrendike.",
+          "source": "Ommen SR ve ark. · J Am Coll Cardiol 2026 (AHA/ACC/AMSSM/HRS/PACES/SCMR)",
+          "url": "https://doi.org/10.1016/j.jacc.2026.10.060",
+          "categoryEn": "Guideline",
+          "titleEn": "2026 AHA/ACC HCM guideline: 2024 recommendations reaffirmed, myosin inhibitors now a drug class",
+          "summaryEn": "The 2026 guideline replaces the 2024 HCM guideline, but the evidence review through August 2026 found no new data that changed any recommendation; recommendations, tables and figures are identical to 2024. The only update is Take-Home Message #6: as further agents have been approved after mavacamten, cardiac myosin inhibitors are now referred to as a class, an option in obstructive HCM that remains symptomatic despite first-line therapy (beta-blocker / non-dihydropyridine CCB). Unchanged key messages: anticoagulation (preferably a DOAC) in AF regardless of CHA₂DS₂-VASc; shared decision-making on sudden death risk using adult and paediatric risk calculators; septal reduction at experienced centres for drug-refractory obstruction; light, moderate and vigorous recreational exercise has not been linked to more ventricular arrhythmias; mavacamten is contraindicated in pregnancy.",
+          "sourceEn": "Ommen SR et al. · J Am Coll Cardiol 2026 (AHA/ACC/AMSSM/HRS/PACES/SCMR)"
         }
       ],
       "titleEn": "December 2026",
