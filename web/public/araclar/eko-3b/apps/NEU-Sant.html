@@ -328,29 +328,9 @@ body[data-mode=quick] .echoResultHead {display:block;padding:16px 18px 6px;color
 body[data-mode=quick] .tools .actions {margin-left:0}
 #arActions {display:none}
 body[data-mode=quick][data-ar] #arActions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#clinicalGuide {box-sizing:border-box;width:min(calc(100% - 24px),680px);height:fit-content;min-height:0;max-width:680px;max-height:min(92dvh,820px);padding:0;margin:auto;background:#fff;color:#192b39;border:1px solid #dce2e6;border-radius:16px;box-shadow:0 22px 64px #0b1d3540;overflow:auto;overscroll-behavior:contain;text-align:left;font:400 14px/1.45 Inter,system-ui,sans-serif}
-#clinicalGuide::backdrop {background:#101e2ac2}
-#clinicalGuide .egHead {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px 14px;border-bottom:1px solid #dde4e8}
-#clinicalGuide .egHead p {font:600 12px/1.4 Inter,system-ui,sans-serif;color:#7c3443;margin:0 0 2px}
-#clinicalGuide h2 {margin:0;font:700 22px/1.25 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#182a39}
-#clinicalGuide .egClose {padding:0;min-width:34px;min-height:34px;border:1px solid #d6dfe5;border-radius:8px;background:white;cursor:pointer;color:#445766;font:400 26px/1 system-ui,sans-serif}
-#clinicalGuide .egTabs {display:flex;flex-wrap:wrap;gap:5px;padding:14px 20px 0}
-#clinicalGuide .egTabs button {padding:6px 10px;min-height:31px;background:#f3f6f8;border:1px solid #d9e2e7;border-radius:7px;color:#485766;box-shadow:none;font:600 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
-#clinicalGuide .egTabs [aria-selected=true] {border-color:#962c42;color:white;background:#882439}
-#clinicalGuide #egPane {padding:12px 20px 14px}
-#clinicalGuide #egWindow {margin:0 0 6px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#354e5b}
-#clinicalGuide .egImages {display:flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;background:#090d11;overflow:hidden}
-#clinicalGuide .egImages img {display:block;width:100%;max-height:clamp(165px,34vh,296px);object-fit:contain}
-#clinicalGuide .egPair img {width:calc(50% - 3px);max-height:215px}
-#clinicalGuide dl {margin:13px 0 8px}
-#clinicalGuide dl div {display:grid;grid-template-columns:76px 1fr;gap:8px;margin:7px 0}
-#clinicalGuide dt {font-weight:700;color:#233844} #clinicalGuide dd {margin:0;color:#354957}
-#clinicalGuide .egCredit {padding-top:6px;border-top:1px solid #e2e8ec}
-#clinicalGuide .egCredit p {margin:2px 0;font:400 11px/1.45 Inter,system-ui,sans-serif;color:#596976}
-#clinicalGuide .egCredit a {color:#53636f;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:720px) {
  .echoIntro {gap:10px;align-items:flex-start;flex-direction:column}.echoIntro p {font-size:13px}.echoNav,#valveBar {gap:2px 8px}.echoNav .echoTabs,#valveBar .valves {flex-wrap:wrap}.echoTabs button,#valveBar .valves button {padding:9px 8px;font-size:13px}.echoNav #normal,#valveBar #refButton {margin:0 0 4px}.echoModes button,.modes button {min-height:32px}
- #clinicalGuide .egHead {padding:12px 14px}#clinicalGuide .egTabs {padding:12px 12px 0}#clinicalGuide #egPane {padding:10px 12px 12px}#clinicalGuide dl div {grid-template-columns:63px 1fr;gap:4px}#clinicalGuide .egTabs button {font-size:12px}
+
 }
 
 .echoMeasureCell {position:relative}.echoMeasureCell>button {position:absolute;top:-1px;right:0}
@@ -358,8 +338,90 @@ body[data-mode=quick] .simulationDetail {display:none}
 #arActions {margin-top:12px}
 #arInputs .echoFieldTop {justify-content:space-between;align-items:center;margin-bottom:4px}
 
-.egTiming {width:100%;position:relative}.egTiming svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-</style><!--/eko-style--><style id="olcum-rehberi-kapali">/* Ölçüm rehberleri şimdilik kapalı (emre, 2026-12-15). Açmak için bu style etiketini silin. */
+/* Matching entry points in the embedded and stand-alone calculators. */
+body button:is(#measureHelp,#help,#arGuide,#reference,#guide) {
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;flex:none;
+ padding:7px 11px;min-height:34px;white-space:nowrap;border-radius:9px;
+ font:680 .835rem/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;
+ color:#00534f;background:#cbf8ee;border:1px solid #7edcca;box-shadow:0 1px 2px #0a3d3c0c;
+}
+body button:is(#measureHelp,#help,#arGuide,#reference,#guide):hover {background:#a4f2df;border-color:#54c9b5;color:#003e3a}
+body button:is(#measureHelp,#help,#arGuide,#reference,#guide):focus-visible {outline:3px solid #087b78;outline-offset:2px}
+#forms button.echoFieldLink,.control .measure-head .help {color:#006d66;border-color:#86ccc3;background:#e9fbf7}
+.control:has(#inputsTitle) {container:inputCard / inline-size}
+.control .row-title:has(#inputsTitle) {gap:8px;flex-wrap:wrap}
+.control .row-title #reset {margin-left:0}
+@container inputCard (max-width:380px) {
+ .row-title:has(#inputsTitle) > .ico,.row-title #reset span {display:none}
+ .row-title #reset {min-width:27px;justify-content:center}
+}
+@container inputCard (max-width:279px) {
+ .row-title #measureHelp {order:3;width:100%}
+ .row-title:has(#inputsTitle) #reset {margin-left:auto}
+}
+@media(max-width:410px) {
+ body button:is(#measureHelp,#help,#arGuide) {padding:6px 8px;font-size:.79rem}
+ #formcard>.row:first-child {flex-wrap:wrap;gap:6px}
+}
+
+/* Each tip stays with the image when both columns stack. */
+:is(#clinicalGuide,#plates) figure {display:flex;flex-direction:column;align-items:stretch}
+:is(#clinicalGuide,#plates) figcaption {display:flex;flex-direction:column;flex:1;min-width:0;text-align:left}
+:is(#clinicalGuide,#plates) figcaption > p {margin-bottom:10px}
+:is(#clinicalGuide,#plates) .aseSpot {
+ text-align:left;box-sizing:border-box;min-width:0;margin-top:auto;border-radius:10px;
+ background:#fff7e5;color:#493716;padding:10px 13px 11px;
+ font:480 .945rem/1.44 Inter,system-ui,sans-serif;letter-spacing:normal;
+}
+.aseSpot .aseHeading,.aseSpot .aseLinks,.aseSpot .aseHeading>span,.aseSpot .aseLinks a {
+ display:flex;gap:5px;align-items:center;
+}
+.aseSpot .aseHeading {justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-bottom:4px;line-height:1.2}
+.aseSpot .aseHeading>span {color:#814805;font-size:.865rem;font-weight:760}
+.aseSpot .aseHeading>span svg {color:#b76504;flex:none}
+.aseSpot .aseLinks {gap:1px 9px;flex-wrap:wrap}
+:is(#clinicalGuide,#plates) .aseLinks a {
+ justify-content:center;gap:2px;background:none;white-space:nowrap;min-height:22px;font-size:.77rem;
+ padding:0;color:#195869;text-decoration:underline;text-decoration-color:#27727f66;text-underline-offset:3px;font-weight:650
+}
+:is(#clinicalGuide,#plates) .aseLinks a:hover {text-decoration-color:currentColor;color:#093c47}
+:is(#clinicalGuide,#plates) .aseLinks a:focus-visible {outline:2px solid #14778b;outline-offset:2px}
+@media(min-width:721px) and (max-height:850px) {
+ body #clinicalGuide .egHeader,body #guide .guideHeader {padding:10px 18px 8px}
+ body #clinicalGuide .egBar,body #guide .guideTabs {margin-top:7px}
+ body #clinicalGuide #egPane,body #guide #guideBody {padding:12px 18px}
+ body :is(#clinicalGuide,#plates) canvas {max-height:clamp(224px,37dvh,330px);object-fit:contain;background:#08090d}
+ body :is(#clinicalGuide,#plates) figcaption h3 {margin:7px 0 2px}
+ body :is(#clinicalGuide,#plates) figcaption p {font-size:.95rem;line-height:1.4;margin-bottom:8px}
+ body :is(#clinicalGuide,#plates) .aseSpot {padding:7px 12px 9px;font-size:.91rem;line-height:1.4}
+ body #clinicalGuide .egTip,body #guide #practical {margin-top:11px;padding:8px 12px}
+}
+@media(max-width:720px) {
+ :is(#clinicalGuide,#plates) .aseSpot {padding:9px 11px 10px}
+ .aseSpot .aseLinks a {min-height:25px}
+}
+
+:is(#clinicalGuide,#plates) .aseSpot strong {color:#613607;font:inherit;font-weight:760;white-space:nowrap}
+#plates figcaption p {margin-bottom:10px}
+@supports (grid-template-rows:subgrid) {
+ @media(min-width:721px) {
+  body #clinicalGuide .egImages,body #plates {row-gap:0}
+  #clinicalGuide .egImages figure,#plates figure {display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  #clinicalGuide .egImages figcaption,#plates figcaption {display:grid;grid-template-rows:subgrid;grid-row:span 2}
+  :is(#clinicalGuide,#plates) .aseSpot {margin-top:0}
+ }
+}
+@media(min-width:721px) and (max-width:760px){#plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the entire ECG strip visible, with the same horizontal scale as the Doppler trace. */
+body :is(#clinicalGuide,#plates) canvas[data-ecg] {aspect-ratio:520/434;object-fit:contain;display:block}
+@media(min-width:721px) and (max-height:915px){
+ body :is(#clinicalGuide,#plates) canvas[data-ecg] {max-height:clamp(290px,45dvh,395px);background:#08090d}
+}
+@media(min-width:721px) and (min-height:916px){
+ body :is(#clinicalGuide,#plates) canvas[data-ecg] {max-height:clamp(330px,44dvh,415px);background:#08090d}
+}
+</style><!--/eko-style--><style id="olcum-rehberi-kapali">/* Ölçüm rehberleri şimdilik kapalı (emre, 2026-12-15/16). Açmak için bu style etiketini silin. */
 #reference,#help,#pressureGuide,.echoFieldLink,.echoGuideLink{display:none!important}</style>
 </head><body>
 <header class="brand-bar">
@@ -397,7 +459,7 @@ body[data-mode=quick] .simulationDetail {display:none}
 <div class="guideHeader"><div class="row"><h2>Ölçüm rehberi</h2><button id="close" aria-label="Rehberi kapat">Kapat</button></div>
 <div class="guideTabs"><div id="topics" role="group" aria-label="Ölçüm yeri"></div><button id="marks" aria-pressed="true">İşaretleri gizle</button></div></div>
 <div id="guideBody"><div id="plates"></div><div id="practical"></div>
-<p class="guideFoot">Eğitim için çizilmiş temsili EKO kesitleri ve Doppler örnekleri. Hasta kaydı içermez. <a href="https://www.asecho.org/wp-content/uploads/2025/04/2019_Comprehensive-TTE.pdf" target="_blank" rel="noopener">ASE · TTE</a> · <a href="https://academic.oup.com/ehjcimaging/article/22/6/e58/6041760" target="_blank" rel="noopener">EACVI · Şantlar</a></p></div></dialog>
+<p class="guideFoot">EKO ve EKG şematiktir. Kareyi kapak hareketi ve akımla doğrulayın. <a href="https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf" target="_blank" rel="noopener">ASE · TTE</a> · <a href="https://academic.oup.com/ehjcimaging/article/22/6/e58/6041760" target="_blank" rel="noopener">EACVI · Şantlar</a></p></div></dialog>
 <script>
 'use strict';
 function evaluate(x,k){
@@ -610,27 +672,29 @@ for(const d of [$('large'),$('guide')])d.onclick=e=>{
 
 // Synthetic TTE teaching plates. Coordinates shared by contours, labels and gates.
 const topics=[
- {label:'RVOT',note:'Çap ve PW örneğini aynı anatomik düzeyde eşleştirin. PSAX’ta aort kökünün önündeki geniş proksimal RVOT ölçümünü burada kullanmayın. İzole PDA’da bu akım Qs’yi temsil eder.',panels:[
- ['rd','RVOT çapı','Parasternal kısa aks · Büyük damar düzeyi','Pulmoner kapağın (PK) hemen öncesinde, ventrikül tarafında iki iç kenarı işaretleyin. Sarı çizgi, yerel akım eksenine diktir. Çapı mm olarak girin.'],
- ['rv','RVOT VTI','Parasternal kısa aks · PW Doppler','4–5 mm’lik örnekleme aralığını PK’nin 5–10 mm proksimalinde akımın ortasına yerleştirin. Işın ile akımı paralel tutun. Sistolik zarfın yoğun sınırını izleyin.']]},
- {label:'LVOT',note:'LVOT çapı ile VTI farklı pencerelerden alınır. İki kesitte aort kapağına olan uzaklığı eşleştirin. Çapı mm, VTI’yi pozitif büyüklük olarak cm cinsinden girin.',panels:[
- ['ld','LVOT çapı','Parasternal uzun aks · Orta sistol','Yakınlaştırılmış kesitte aort kapağının (AK) yaklaşık 3–10 mm proksimalinde, septumun iç kenarından ön mitral yaprakçığın iç kenarına, akıma dik ölçün.'],
- ['lv','LVOT VTI','Apikal beş boşluk · PW Doppler','Örnekleme aralığını LVOT’un ortasında, AK’nin yaklaşık 5 mm proksimalinde başlatın. Kapak düzeyindeki hızlanmadan kaçının. Gerekirse apikal uzun aksı deneyin.']]},
+ {label:'RVOT',note:'PSAX’ta aort kökünün önündeki geniş proksimal RVOT ölçümünü burada kullanmayın. İzole PDA’da bu akım Qs’yi temsil eder.',panels:[
+ ['rd','RVOT çapı','Parasternal kısa aks · Erken ejeksiyon','R dalgasından yaklaşık 2–3 kare sonra, pulmoner kapağın (PK) ventrikül tarafında akıma dik, içten içe ölçün.'],
+ ['rv','RVOT VTI','Parasternal kısa aks · PW Doppler','4–5 mm’lik PW aralığını PK’nin 5–10 mm proksimalinde akımın ortasına yerleştirin. Işını akıma paralel tutup sistolik zarfı çizin.']]},
+ {label:'LVOT',note:'LVOT çapını orta sistolde, PW VTI’yı sistolik zarfın tamamında ölçün. Çapı mm, VTI’yı cm olarak girin.',panels:[
+ ['ld','LVOT çapı','Parasternal uzun aks · Orta sistol','Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün.'],
+ ['lv','LVOT VTI','Apikal beş boşluk · PW Doppler','3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin.']]},
  {label:'ASD',note:'ASD jetinin hızı Qp/Qs formülüne girmez. Basınç için triküspit yetersizliği (TY) jetini kullanın. Sağ atriyum basıncı ayrıca değerlendirilir.',panels:[
- ['asd','Atriyal septum','Subkostal dört boşluk · Renkli Doppler','Septumu ışına olabildiğince dik görüntüleyin. Soldan sağa örnekte sol atriyumdan (LA) sağ atriyuma (RA) geçiş işaretlidir. Görüntü kaybını gerçek açıklıktan ayırmak için farklı düzlemlerde doğrulayın.'],
- ['ty','TY Vmax','Apikal dört boşluk · CW Doppler','CW çizgisini triküspit kapaktan RA’ya uzanan yetersizlik jetine paralel getirin. Birden fazla pencereden en yüksek, tam ve yoğun sistolik zarfı seçin. Tepe hızını m/sn olarak girin.']]},
+ ['asd','Atriyal septum','Subkostal dört boşluk · Renkli Doppler','Septumu ışına dik görüntüleyin. Örnekte sol atriyumdan (LA) sağ atriyuma (RA) geçen akım işaretlidir.'],
+ ['ty','TY Vmax','Apikal dört boşluk · CW Doppler','CW ışınını RA’ya uzanan jete paralel tutun. En yüksek hızı veren tam, yoğun sistolik zarfı seçin.']]},
  {label:'VSD',note:'Şant gradiyenti için CW ile ölçülen pik sistolik hızı kullanın. RVOT ve LVOT atım hacimleri için hâlâ PW ile VTI gerekir. Çizimde müsküler VSD örneği gösterilmiştir.',panels:[
  ['vsd','Ventriküler septum','Parasternal uzun aks · Renkli Doppler','Septumu tabandan apekse tarayın. Örnekte sol ventrikülden (LV) sağ ventriküle (RV) yönelen jet gösterilir. Defekti kısa aks, apikal veya subkostal kesitle doğrulayın.'],
- ['vspec','VSD pik hızı','CW Doppler · Sistol','Jetin akış doğrultusuna en paralel pencereyi seçin. Sistolik zarfın tepe hızını ölçün. Basınç hesabında eş zamanlı sistolik kan basıncı kullanın.']]},
+ ['vspec','VSD pik hızı','CW Doppler · Sistol','Sistolik zarfın tepe hızını ölçün. Basınç hesabında eş zamanlı sistolik kan basıncını kullanın.']]},
  {label:'PDA',note:'Duktus jetini pulmoner VTI yerine kullanmayın. RVOT örneği, duktusun pulmoner artere katıldığı yerden önce ve pulmoner kapağın ventrikül tarafında olmalıdır.',panels:[
  ['pda','Duktus bağlantısı','Suprasternal uzun aks · Renkli Doppler','Distal arkus ile sol pulmoner arter (LPA) arasındaki bağlantıyı arayın. Bu örnekte akım aorttan LPA’ya doğru. Yüksek sol parasternal kısa aks da kullanılabilir.'],
- ['pspec','PDA sistolik hızı','CW Doppler · Sistol ve diyastol','CW çizgisini renkli Doppler ile saptanan akıma paralel yerleştirin. Sürekli soldan sağa akım örneğinde sistolik tepeyi seçin. Diyastol sonu hızını sistolik basınç alanına girmeyin.']]}
+ ['pspec','PDA sistolik hızı','CW Doppler · Sistol ve diyastol','CW ışınını duktal akıma paralel tutun. Sistolik basınç için diyastol sonu hızıyla karıştırmadan sistolik tepeyi seçin.']]}
 ];
 let guideIndex=0,marked=true;
 const echoCache=new Map();
 function echoPlate(canvas,key){
- const c=canvas.getContext('2d',{willReadFrequently:true}),W=520,H=372,scale=2;
- canvas.width=W*scale;canvas.height=H*scale;c.scale(scale,scale);
+ withEchoECG(canvas,key,marked,drawShuntScan)
+}
+function drawShuntScan(c,key,marked){
+ const W=520,H=372,scale=2;
  const narrow=window.innerWidth<490;
  const gold='#ffdb68',mint='#68f3e7',white='#f4f8ff';
  let seed=8923;
@@ -783,7 +847,7 @@ function echoPlate(canvas,key){
    stroke('M20 '+y+'H502','#9da9ba32',1,[2,6]);stroke('M26 '+y+'h7','#c8d3e1',1.3)
   }
   stroke('M19 '+zero+'H502','#e4e9f9',1.8);
-  const width=201,sign=vsd?-1:1;
+  const width=boxed?201:250,sign=vsd?-1:1;
   for(let i=0;i<2;i++){
    const x0=57+i*width;let env='';
    const value=t=>pw?Math.pow(Math.sin(Math.PI*t),.78)*(1.14-.35*t):pda?.46+.54*Math.pow(Math.sin(Math.PI*t),1.32):Math.pow(Math.sin(Math.PI*t),.62);
@@ -849,7 +913,7 @@ function echoPlate(canvas,key){
  }
  if(key==='lv'||key==='ty'){
   txt('RV',key==='ty'?173:192,161);txt('LV',315,154);txt('LA',354,281);
-  if(key==='lv'){beam(278,193,true);pin('PW aralığı',490,119,290,190);pin('AK',490,215,300,234,white);txt('Ao',282,268);spec('pw',true)}
+  if(key==='lv'){beam(278,202,true);pin('PW aralığı',490,119,290,200);pin('AK',490,215,300,234,white);txt('Ao',282,268);spec('pw',true)}
   else{beam(164,225,false);pin('TY jeti',21,177,154,242,gold,true);txt('RA',187,286);txt('CW',99,334,mint)}
  }
  if(key==='asd'){
@@ -861,13 +925,164 @@ function echoPlate(canvas,key){
   beam(318,178,false);pin('PDA',498,87,318,183,gold);txt('CW',370,336,mint)
  }
 }
+/*spot-data*/
+// Each teaching point travels with its diagram, even when a shortcut changes tabs.
+const addEchoTip = (() => {
+  const {sources, tips} = {"sources":{"vr":["ASE 2017","Doğal kapak yetersizliklerinin değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf"],"tte":["ASE 2019","Erişkinde kapsamlı transtorasik ekokardiyografi","https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf"],"as":["EACVI/ASE 2017","Aort darlığının ekokardiyografik değerlendirmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017ValveStenosisGuideline.pdf"],"asd":["ASE/SCAI 2015","ASD ve PFO’nun ekokardiyografik değerlendirmesi","https://www.asecho.org/wp-content/uploads/2025/04/2015_ASD-PFO.pdf"],"rh":["ASE 2025","Erişkinde sağ kalp ve pulmoner hipertansiyon","https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"],"sh":["ASE 2022","Yapısal kalp girişimlerinde transözofageal ekokardiyografi","https://www.asecho.org/wp-content/uploads/2022/01/PIIS0894731721005940.pdf"],"ped":["ASE 2024","Çocuklarda kapsamlı transtorasik ekokardiyografi","https://www.asecho.org/wp-content/uploads/2025/04/2024-Peds-TTE_PIIS0894731723006223.pdf"]},"tips":{"rd":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","vr",54,"tte",43],"rv":["Kısa bir kapanış kliki uygun örneklemeye eşlik edebilir. VTI’yi çizerken bu ince dik çizgiyi dışarıda bırakın.","tte",43],"ld":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","as",10],"lv":["Aort kapağından yaklaşık 5 mm uzakta, sol ventrikül tarafında başlayın. Spektrum genişse dar, laminer zarf görene kadar apekse doğru çekin.","tte",43,"as",9],"asd":["Düşük hızlı şantı kaçırmamak için renk skalasını 25–40 cm/sn aralığına indirin. Geçişi ikinci bir düzlemde de arayın.","asd",26],"ty":["Silik çizgileri dışarıda bırakın. Sinüs ritminde 3, atriyal fibrilasyonda 5–10 uygun atımın tepe hızlarını ortalayın.","rh",24],"vsd":["İlk jeti bulduktan sonra apekse kadar taramayı sürdürün. Müsküler septumda birden fazla açıklık bulunabilir.","sh",62],"vspec":["Renkli Doppler ile septumu geçen jeti izleyin. Işın jete eğik kalırsa hız ve hesaplanan gradiyent düşük çıkar.","sh",62],"pda":["Yüksek sol parasternal sagittal kesitte duktusu uzun eksende açın. Aort istmusu ile sol pulmoner arter arasını renkle tarayın.","ped",8],"pspec":["Duktal pencerede PW ile akımın yerini ve yönünü doğrulayın. Ardından CW ile sistolü ve diyastolü birlikte kaydedin.","ped",11]}};
+  return function addEchoTip(figure, id) {
+    const [message, ...refs] = tips[id];
+    const note = document.createElement('div');
+    note.className = 'aseSpot';
+    note.setAttribute('role', 'note');
+    note.innerHTML = '<div class="aseHeading"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8zM10 21h4M12 17v-6m-2-2 2 2 2-2"/></svg>Pratik ipucu</span><div class="aseLinks"></div></div>';
+    const links = note.querySelector('.aseLinks');
+    for (let i=0; i<refs.length; i+=2) {
+      const [label, name, url] = sources[refs[i]];
+      const link = document.createElement('a');
+      link.href = url + '#page=' + refs[i+1];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = label + ' · ' + name + ' · PDF s. ' + refs[i+1];
+      link.setAttribute('aria-label', link.title + ' (yeni sekme)');
+      link.textContent = label;
+      link.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12 12 4M5 4h7v7"/></svg>');
+      links.append(link);
+    }
+    // Highlight measurement distances and settings without interpreting any text as HTML.
+    const values = /(\d+(?:,\d+)?(?:–\d+)? (?:mm|cm\/sn|cm|atım|kare))/g;
+    message.split(values).forEach((part, index) => {
+      if (index % 2 === 0) { note.append(part); return; }
+      const value = document.createElement('strong');
+      value.textContent = part;
+      note.append(value);
+    });
+    const caption = figure.querySelector('figcaption');
+    const method = document.createElement('div');
+    method.append(...caption.childNodes);
+    caption.append(method, note);
+  };
+})();
+
+// Schematic sinus beat. Static views show a sample frame or a phase.
+// In a spectral panel the x values are shared with its own velocity/time trace.
+const withEchoECG = (() => {
+  const phases = {};
+  const assign = (ids, label, a, b=a) => {
+    for (const id of ids.split(' ')) phases[id]={label,a,b};
+  };
+  // QRS at 116, ejection ~130 to 211, next QRS at 337 (illustrative only).
+  assign('ld ald tavDiam deepDiam','Orta sistol',170);
+  assign('rd','Erken ejeksiyon',137);
+  assign('lv alv tavVti deepVti rv','Sistol · VTI',130,211);
+  assign('avBeam apBeam pvBeam ppBeam pvGate ppGate','Ejeksiyon',130,211);
+  assign('mrFlow mrZoom trZoom trNeck trPlane trArea mrBeam trBeam ty vsd','Sistol',121,211);
+  assign('arFlow arZoom','Erken diyastol',228);
+  assign('arBeam prBeam prJet prWall prNeck prRing paGate','Diyastol',211,337);
+  assign('mIn tIn mpIn tpIn','Diyastolik doluş',224,337);
+  assign('mLong mShort','En geniş açılım',251);
+  assign('lvED rvED','Diyastol sonu',116);
+  assign('lvES rvES','Sistol sonu',211);
+  assign('tapBeam','Sistol',116,211);
+  assign('hvGate','S dalgası',124,211);
+  const spectra={};
+  function trace(ids,label,a,b,beats) {
+    for(const id of ids.split(' ')) spectra[id]={label,a,b,beats};
+  }
+  trace('avD apD pvD ppD rvotD','Ejeksiyon',67,193,[[48,193],[335,480]]);
+  trace('mrD trD','Sistol',67,193,[[58,193],[345,480]]);
+  trace('atD etD','Ejeksiyon',62,441,[[13,441]]);
+  trace('mD tD mpD tpD','Diyastol',54,197,[[-63,43],[198,304],[459,565]]);
+  trace('mHalf tHalf','Erken doluş',56,175,[[-267,32],[480,779]]);
+  trace('prHalf','Erken diyastol',56,165,[[-230,56],[467,753]]);
+  trace('arD prD prIndex','Diyastol',101,424,[[-123,101],[402,626]]);
+  trace('hvD','Sistol',53,131,[[45,131],[277,363]]);
+  trace('branchD','Diyastol',134,245,[[42,131],[274,363]]);
+  trace('tapD','Sistol',52,138,[[52,138],[268,354],[484,570]]);
+  trace('vspec pspec','Sistol',57,181,[[43,181],[293,431]]);
+  const staticBeats=[[116,211],[337,432]];
+
+  // Horizontal coordinates of the actual measurement remain independent of the
+  // electrical reference. Mechanical valve motion and flow determine timing.
+  function amplitude(x,beats) {
+    let y=0;
+    for(const [r,end] of beats) {
+      const q=(x-r)/(end-r);
+      const g=(t,w)=>Math.exp(-.5*((q-t)/w)**2);
+      y+=4.9*g(-.365,.075)-3.6*g(-.057,.019)+21*g(0,.018)
+         -8*g(.058,.025)+1.1*g(.185,.073)+9.2*g(.736,.108);
+    }
+    return y;
+  }
+  function strip(ctx,time,marked) {
+    const {label,a,b,beats}=time, point=a===b, spec=!!beats;
+    const ink='#80f4c8', gold='#ffda68', left=spec?10:62, right=spec?510:364;
+    const baseY=spec?44:37;
+    ctx.save();ctx.translate(0,372);
+    ctx.fillStyle='#061318';ctx.fillRect(0,0,520,62);
+    ctx.fillStyle='#29414a';ctx.fillRect(0,0,520,1);
+    ctx.fillStyle='#143039';
+    for(let x=left;x<=right;x+=13)ctx.fillRect(x,5,0.6,52);
+    for(let y=baseY-26;y<59;y+=13)ctx.fillRect(left,y,right-left,0.75);
+    function text(t,x,y,col,size,alignment) {
+      ctx.textAlign=alignment;ctx.textBaseline='middle';ctx.font='700 '+size+'px Inter,Arial,sans-serif';
+      ctx.fillStyle=col;ctx.fillText(t,x,y)
+    }
+    text('EKG',spec?11:13,spec?12:32,ink,spec?14:16,'left');
+    const top=spec?21:6;
+    if(marked){
+      ctx.fillStyle='rgba(255,210,80,.13)';
+      ctx.fillRect(point?a-7:a,top,point?14:b-a,56-top);
+      ctx.strokeStyle=gold;ctx.lineWidth=point?2:1.4;
+      ctx.beginPath();ctx.moveTo(a,54);ctx.lineTo(a,top+2);
+      if(!point){ctx.lineTo(b,top+2);ctx.lineTo(b,54)}
+      ctx.stroke();
+      if(point) {
+        ctx.fillStyle=gold;ctx.beginPath();ctx.moveTo(a-5,5);ctx.lineTo(a+5,5);ctx.lineTo(a,12);ctx.fill()
+      }
+      if(spec)text(label,(a+b)/2,12,gold,14.6,'center');
+      else text(label,505,32,gold,16.6,'right');
+    }
+    ctx.strokeStyle=ink;ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.95;
+    ctx.beginPath();
+    for(let x=left;x<=right;x+=.5) {
+      const y=baseY-amplitude(x,beats||staticBeats);
+      if(x===left)ctx.moveTo(x,y); else ctx.lineTo(x,y)
+    }
+    ctx.stroke();
+    if(point&&marked){
+      ctx.beginPath();ctx.arc(a,baseY-amplitude(a,staticBeats),4,0,Math.PI*2);
+      ctx.fillStyle=gold;ctx.fill();ctx.strokeStyle='#070e15';ctx.lineWidth=1.3;ctx.stroke()
+    }
+    ctx.restore();
+  }
+  return function withEchoECG(canvas,key,marked,paint){
+    const time=spectra[key]||phases[key];
+    const c=canvas.getContext('2d',{willReadFrequently:true});
+    canvas.width=1040;canvas.height=time?868:744;c.scale(2,2);
+    canvas.toggleAttribute('data-ecg',!!time);
+    paint(c,key,marked);
+    if(!time)return;
+    const aria=canvas.dataset.baseLabel || canvas.getAttribute('aria-label') || '';
+    canvas.dataset.baseLabel=aria;
+    const timing=marked ? 'Temsili EKG · '+time.label+(time.a===time.b?' · Örnek kare':' · Ölçüm aralığı') : 'Temsili EKG';
+    canvas.setAttribute('aria-label',aria+'. '+timing);
+    canvas.title=timing;
+    strip(c,time,marked);
+  };
+})();
+
+/*end-spot-data*/
 function showGuide(index){
  guideIndex=index;
  const tab=topics[index];
  if(!$('topics').childElementCount)$('topics').innerHTML=topics.map((_,i)=>'<button data-panel="'+i+'" aria-pressed="'+(i===index)+'">'+topics[i].label+'</button>').join('');
  $('topics').querySelectorAll('button').forEach(btn=>{btn.setAttribute('aria-pressed',+btn.dataset.panel===index);btn.onclick=()=>showGuide(+btn.dataset.panel)});
  $('plates').innerHTML=tab.panels.map(([key,name,view,how])=>'<figure><canvas role="img" aria-label="'+view+'. '+how+'"></canvas><figcaption><h3>'+name+'</h3><p><b>'+view+'</b><br>'+how+'</p></figcaption></figure>').join('');
- $('plates').querySelectorAll('canvas').forEach((canvas,i)=>echoPlate(canvas,tab.panels[i][0]));
+ $('plates').querySelectorAll('canvas').forEach((canvas,i)=>{
+   const key=tab.panels[i][0];
+   echoPlate(canvas,key);
+   addEchoTip(canvas.closest('figure'),key);
+ });
  $('practical').textContent=tab.note;
  $('marks').setAttribute('aria-pressed',marked);$('marks').textContent=marked?'İşaretleri gizle':'İşaretleri göster';
  $('guide').scrollTop=0
