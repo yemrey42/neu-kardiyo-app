@@ -1,7 +1,7 @@
 import Link from "@/components/LocalLink";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
-import { news } from "@/lib/content";
+import { visibleNews } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
@@ -16,7 +16,7 @@ export default async function NewsPage() {
     <>
       <PageTitle tone="amber" title={tx(lang, "Klinik Haberleri", "Clinic News")} desc={tx(lang, "Kliniğimizden duyurular ve gelişmeler.", "Announcements and updates from our clinic.")} />
       <div className="space-y-4">
-        {news.map((n) => (
+        {visibleNews.map((n) => (
           <article key={n.slug} className="rounded-xl border border-amber-200 bg-gradient-to-br from-white to-amber-100/80 p-5">
             <p className="text-sm text-slate-500">{formatDate(n.date, lang)}</p>
             <h2 className="mt-1 text-lg font-semibold">

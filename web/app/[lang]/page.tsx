@@ -1,5 +1,5 @@
 import Link from "@/components/LocalLink";
-import { news } from "@/lib/content";
+import { visibleNews } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { Hero } from "@/components/home/Hero";
 import { ModuleStory } from "@/components/home/ModuleStory";
@@ -37,7 +37,7 @@ export default async function Home() {
           </div>
         </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
-          {news.slice(0, 4).map((n, i) => (
+          {visibleNews.slice(0, 4).map((n, i) => (
             <Reveal key={n.slug} delay={i * 0.1}>
               <Link href={`/haberler/${n.slug}`}
                 className="block rounded-2xl border border-amber-200 bg-gradient-to-br from-white to-amber-100/80 p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-md">
