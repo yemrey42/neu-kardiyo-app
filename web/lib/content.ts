@@ -10,9 +10,27 @@ export type NewsItem = {
   titleEn?: string;
   summaryEn?: string;
   bodyEn?: string;
+  hidden?: boolean; // true: listelerde görünmez, sayfası yerinde durur
+  links?: { href: string; label: string; labelEn?: string }[];
 };
 
 export const news: NewsItem[] = [
+  {
+    slug: "eko-odasi-3b-kalp-ve-hesaplama",
+    title: "Eko Odası'na 3B kapak görselleri ve hesaplama araçları eklendi",
+    date: "2026-12-16",
+    summary: "Aort, mitral, triküspit ve pulmoner kapak ile şantların 3B anatomisi ve yeni ekokardiyografi hesaplayıcıları Eko Odası'nda.",
+    body:
+      "Ekokardiyografi Odası'na iki yeni bölüm ekledik. \"3B Kalp\" bölümünde aort, mitral, triküspit ve pulmoner kapakların ve şantların anatomisini üç boyutlu modeller üzerinde döndürerek inceleyebilir; aort, mitral ve şant için hesaplamaları adım adım yapabilirsiniz. \"Eko Hesaplayıcıları\" bölümünde ise güncel ASE/EACVI kılavuzlarına dayanan, günlük pratikte sık kullandığımız ölçüm ve hesaplamaları bir arada bulabilirsiniz. Geri bildirimlerinizi bekliyoruz.",
+    titleEn: "3D valve visuals and calculation tools added to the Echo Lab",
+    summaryEn: "3D anatomy of the aortic, mitral, tricuspid and pulmonary valves and shunts, plus new echocardiography calculators, now in the Echo Lab.",
+    bodyEn:
+      "We have added two new sections to the Echocardiography Lab. In \"3D Heart\" you can rotate and explore 3D models of the aortic, mitral, tricuspid and pulmonary valves and of shunts, and work through aortic, mitral and shunt calculations step by step. \"Echo Calculators\" brings together the measurements and calculations we use most in daily practice, based on current ASE/EACVI guidelines. We look forward to your feedback.",
+    links: [
+      { href: "/eko-odasi/3b-kalp", label: "3B Kalp", labelEn: "3D Heart" },
+      { href: "/eko-odasi/hesaplama", label: "Eko Hesaplayıcıları", labelEn: "Echo Calculators" },
+    ],
+  },
   {
     slug: "web-sitemiz-yayinda",
     title: "Klinik web sitemiz hazırlanıyor",
@@ -29,6 +47,7 @@ export const news: NewsItem[] = [
     slug: "haftalik-egitim-programi",
     title: "Haftalık eğitim toplantıları",
     date: "2026-11-20",
+    hidden: true, // emre 2026-12-16: şimdilik listeden kaldırıldı
     summary: "Asistan eğitim programı, eğitim sunumları ve eğitimlerden anılar.",
     body: "Kliniğimizde her hafta asistan eğitim toplantıları ve olgu sunumları yapılmaktadır. Toplantılarda sunulan eğitim sunumları ve eğitimlerden kareler bu sayfada yer alır.",
     titleEn: "Weekly training meetings",
@@ -36,6 +55,8 @@ export const news: NewsItem[] = [
     bodyEn: "Every week our clinic holds residents' training meetings and case presentations. The presentations given at these meetings and photos from the sessions are collected on this page.",
   },
 ];
+
+export const visibleNews = news.filter((n) => !n.hidden);
 
 export type LiteratureItem = {
   title: string;

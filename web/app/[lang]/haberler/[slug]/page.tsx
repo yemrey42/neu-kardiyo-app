@@ -28,6 +28,16 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
       <h1 className="mt-4 text-3xl font-bold">{pick(lang, item.title, item.titleEn)}</h1>
       <p className="mt-1 text-sm text-slate-500">{formatDate(item.date, lang)}</p>
       <p className="mt-6 max-w-3xl leading-relaxed">{pick(lang, item.body, item.bodyEn)}</p>
+      {item.links && (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {item.links.map((l) => (
+            <Link key={l.href} href={l.href}
+              className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-90">
+              {pick(lang, l.label, l.labelEn)} →
+            </Link>
+          ))}
+        </div>
+      )}
       {item.slug === "haftalik-egitim-programi" && <TrainingArchive />}
     </article>
   );
