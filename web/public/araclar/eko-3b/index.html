@@ -223,7 +223,27 @@ svg.icon{display:block;width:20px;height:20px;flex-shrink:0;fill:none;stroke:cur
 .tool{border:1px solid var(--edge);background:#18293c7a;height:39px;padding:0 14px;gap:8px}
 .topbar .tool{margin-right:8px;height:40px;color:var(--link);background:#16263a}
 .tool .icon{width:18px;height:18px}
-#tour .icon{color:var(--aqua);width:19px;height:19px}
+/* High-contrast navigation in the atlas. Transform only, so nearby controls stay put. */
+#tour,#back {
+ color:#062c38;background:linear-gradient(110deg,#8bf3dd 0%,#65e5de 58%,#62dff2 100%);
+ border:1px solid #adfff1;font-weight:700;letter-spacing:-.012em;
+ box-shadow:inset 0 1px 0 #ffffff48,0 3px 15px #28e1cd32;
+ transform-origin:center;
+}
+#tour .icon,#back .icon{width:19px;height:19px;color:currentColor;stroke-width:2}
+:is(#tour,#back):enabled:hover{color:#042731;background:#a1fbec;border-color:#d7fff9}
+:is(#tour,#back):enabled:active{filter:brightness(.91)}
+:is(#tour,#back):focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference) {
+ :is(#tour,#back):enabled{animation:atlasButtonPulse 3.1s ease-in-out infinite}
+ #back:enabled{animation-delay:-1.55s}
+ :is(#tour,#back):is(:hover,:focus-visible,:active),
+ body:has(dialog[open]) :is(#tour,#back):enabled{animation-play-state:paused}
+}
+@keyframes atlasButtonPulse {
+ 0%,86%,100%{transform:scale(1)}
+ 43%{transform:scale(1.055)}
+}
 .tool:hover,.iconBtn:hover,#manip button:hover,.modalhead button:hover,#speed:hover,#chapters button:hover{background:#264156;border-color:#73b8c48c}
 .workspace{margin:auto;max-width:1690px;width:100%;height:calc(100svh - var(--top));min-height:685px;max-height:1050px;display:grid;grid-template-columns:minmax(0,1fr) clamp(372px,33.5%,535px);gap:clamp(25px,3.85vw,84px);padding:0 var(--pad)}
 #studio{display:flex;flex-direction:column;min-width:0;position:relative;padding:clamp(20px,3.7vh,45px) 0 clamp(22px,4.3vh,52px);z-index:1}
@@ -447,7 +467,7 @@ body:has(dialog[open]){overflow:hidden}
  #calcbar>button{min-width:0}
  #calcbar>button span{display:none}
  #toLocal:after{content:"3B model"}
- #calcbar #calcHelp{width:40px;padding:0}
+ #calcbar #calcHelp{padding-inline:10px}
 }
 @media(max-width:545px){
  .brand{font-size:1rem}
@@ -472,8 +492,8 @@ body:has(dialog[open]){overflow:hidden}
  :root{--pad:12px}
  .topbar{gap:5px}
  .brand{gap:4px}.brand>svg{width:28px}
- #tour span{display:none}#tour{border-color:transparent;background:transparent}
- #tour .icon{width:21px;height:21px}
+ #tour{padding:0 7px;gap:4px;font-size:.78rem}
+ #tour .icon{width:17px;height:17px}
  #calcbar{padding:0 7px;gap:4px}
  #calcbar #toLocal{padding:0 9px}#calcbar #toLocal:after{display:none}
  #home h1,#local h1{font-size:1.4rem}
@@ -484,6 +504,16 @@ body:has(dialog[open]){overflow:hidden}
  #local #back{font-size:.79rem}
 }
 @media(max-width:355px){#home h1{font-size:1.22rem}.choice .picture{width:56px}.choice small{font-size:.814rem}#guide{width:27px}.brand{font-size:.91rem}#chapters button{padding:8px 5px}.cycle span{display:none}#angles button{padding:0 8px}}
+@media(max-width:370px){
+ #tour{height:39px;padding:0 8px}
+ #tour span{white-space:normal;max-width:4.6em;line-height:1.1}
+}
+@media(max-width:330px){
+ .topbar{padding-inline:8px}
+ .topbar nav{gap:2px}
+ .topbar .iconBtn{width:28px}
+ #tour{padding-inline:5px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .fastShort{display:none}
@@ -517,7 +547,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 #chapters{flex-wrap:wrap}
 @media(max-width:904px){#calcbar>button{min-width:0;padding-inline:9px}#calcnav button{padding-inline:10px}}
-@media(max-width:610px){
+@media(max-width:760px){
  #calcbar{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:4px 8px 7px}
  #calcbar #toLocal,#calcbar #calcHelp{width:auto;height:32px;padding:0 7px;gap:6px;font-size:.79rem}
  #calcbar #toLocal{justify-self:start}#calcbar #calcHelp{justify-self:end}
@@ -526,7 +556,41 @@ body:has(dialog[open]){overflow:hidden}
  #calcbar #calcnav button{padding:0 2px;font-size:clamp(.68rem,3.3vw,.856rem);height:32px;flex:auto}
  #chapters{gap:3px;padding:5px}#chapters button{font-size:.8rem;padding:8px 6px}
 }
+@media(min-width:761px) and (max-width:845px){
+ #calcbar>button span{display:none}
+ #calcbar>button{width:40px;min-width:40px;padding-inline:0}
+ #calcbar #calcnav button{padding:0 clamp(7px,1.45vw,13px)}
+}
+@media(max-width:360px){#calcbar #calcnav button{font-size:.68rem;padding:0 1px}}
+
+/* Keep the guide discoverable even before a measurement is selected. */
+#calcbar #calcHelp {
+ width:auto;white-space:nowrap;flex:none;position:relative;
+ background:linear-gradient(110deg,#64efc4,#55dff8);color:#062c38;border:1px solid #a7ffec;
+ box-shadow:0 3px 14px #11d4c425;letter-spacing:-.01em;font-weight:750;
+}
+#calcbar #calcHelp span{display:inline}
+#calcbar #calcHelp svg{color:currentColor;stroke-width:2}
+#calcbar #calcHelp:enabled:hover {background:linear-gradient(110deg,#96ffda,#8beaff)}
+#calcbar #calcHelp:enabled:active {background:#42d9c2}
+#calcbar #calcHelp:focus-visible {outline:3px solid white;outline-offset:3px}
+@media(min-width:761px) and (max-width:845px){
+ #calcbar #toLocal:after {display:none}
+ #calcbar #calcHelp {padding:0 11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #calcbar #calcHelp:enabled::after {
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  animation:guidePulse 1.55s ease-out .35s 2;
+ }
+}
+@keyframes guidePulse {
+ 0%{box-shadow:0 0 0 0 #57edd79c}
+ 90%,100%{box-shadow:0 0 0 8px #57edd700}
+}
 </style>
+<style id="olcum-rehberi-kapali">/* Ölçüm rehberleri şimdilik kapalı (emre, 2026-12-16). Açmak için bu style etiketini silin. */
+#calcHelp{display:none!important}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -649,9 +713,9 @@ body:has(dialog[open]){overflow:hidden}
   <h3>Döngüyü durdurun</h3>
   <p>Oynatma hızını değiştirin veya boşluk tuşuyla duraklatın. Döngü çizgisini kaydırarak yaprakçıkların hareketini adım adım inceleyin. Zamanlama ve EKG çizgisi temsilidir.</p>
   <h3>Ölçümlere geçin</h3>
-  <p><b>Hesaplamalara geç</b> aort, mitral ve şant hesaplarını açar. Triküspit ve pulmoner kapakta 3B anatomiyi inceleyebilirsiniz. Modeli atlamak için hesaplama listesindeki hızlı geçiş seçeneğini açın. Sekme açıkken geri döndüğünüzde girişleriniz korunur.</p>
+  <p><b>Hesaplamalara geç</b> seçtiğiniz kapak veya şant modülünü açar. Dört kapakta da darlık, yetersizlik ve protez ölçümleri bulunur. Modeli atlamak için hesaplama listesindeki hızlı geçiş seçeneğini açın. Sekme açıkken geri döndüğünüzde girişleriniz korunur.</p>
   <h3>Modelin sınırları</h3>
-  <p>Bu temsili modellerde ölçüm yapılamaz. Aort ve mitral hesaplarında model, seçilen kapak tipine, faza ve ölçümlere göre temsili olarak değişir. Eğitim örnekleri tek başına tanı veya tedavi kararı için kullanılmaz.</p>
+  <p>Bu temsili modellerde ölçüm yapılamaz. Kapak modelleri seçilen fazı ve örnek akımları gösterir. Hızlı hesap boş bir formla başlar. Her modun girişleri ayrı tutulur. Eğitim örnekleri tek başına tanı veya tedavi kararı için kullanılmaz.</p>
   <p class="references"><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11495199/">Aort anatomisi</a><a target="_blank" rel="noopener" href="https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731721005940.pdf">ASD · ASE</a><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3727372/">Mitral EKO</a><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8052586/">Triküspit ve pulmoner EKO · BSE</a></p>
  </section>
 </dialog>
@@ -875,8 +939,8 @@ const regions={
  aorta:{name:'Aort kapağı',tag:'Aort',short:'Aort',slug:'aort',file:'AVA',summary:'AVA · EROA · EOA · DVI',color:'#ff9286',view:'Aort kökünden sol ventrikül çıkış yoluna bakış.',lesson:'Üç yaprakçığın sistolde birbirinden ayrılmasını, diyastolde merkezde birleşmesini izleyin.',concept:'Kapak hareketi',forms:'Darlık, yetersizlik, mekanik kapak ve biyoprotez',angle:'Üstten'},
  asd:{name:'ASD ve şantlar',tag:'ASD',short:'Şantlar',slug:'asd',file:'Sant',summary:'Qp/Qs · Şant debisi · RVSP',color:'#72e8e0',view:'Sağ atriyumdan interatriyal septuma bakış.',lesson:'Ortadaki açıklık fossa ovalis bölgesindedir. Modeli eğerek defekti çevreleyen septal dokuyu iki taraftan inceleyin.',concept:'Sekundum ASD',forms:'ASD, VSD ve PDA için akım ve basınç hesapları',angle:'Karşıdan'},
  mitral:{name:'Mitral kapak',tag:'Mitral',short:'Mitral',slug:'mitral',file:'Mitral',summary:'MVA · EROA · Protez kapak',color:'#ffc583',view:'Sol atriyumdan mitral kapağa cerrahi bakış. Aort tarafı yukarıdadır.',lesson:'Yaprakçıklar diyastolde açılır ve sistolde birleşir. Kordaları ve papiller kasları görmek için yandan bakışı seçin.',concept:'Mitral aparat',forms:'Mitral darlığı, yetersizliği ve protez kapaklar',angle:'Üstten'},
- tricuspid:{name:'Triküspit kapak',tag:'Triküspit',short:'Triküspit',slug:'trikuspit',file:null,summary:'3B anatomi · Yaprakçıklar ve kordalar',color:'#c8aeff',view:'Sağ atriyumdan triküspit kapağa bakış. Septum alttadır.',lesson:'Ön, arka ve septal yaprakçıklar diyastolde açılır, sistolde birleşir. Yandan bakışta korda ve papiller kasları izleyin.',concept:'Triküspit aparat',forms:'',angle:'Üstten'},
- pulmonary:{name:'Pulmoner kapak',tag:'Pulmoner',short:'Pulmoner',slug:'pulmoner',file:null,summary:'3B anatomi · Pulmoner kök ve küspisler',color:'#84c6ff',view:'Pulmoner arterden sağ ventrikül çıkış yoluna bakış.',lesson:'Üç küspis sistolde açılır ve diyastolde kapanır. Yandan bakışta kapak altındaki kaslı çıkış yolunu inceleyin.',concept:'Pulmoner kök',forms:'',angle:'Üstten'}
+ tricuspid:{name:'Triküspit kapak',tag:'Triküspit',short:'Triküspit',slug:'trikuspit',file:'Trikuspit',summary:'TVA · EROA · RVSP · Protez kapak',color:'#c8aeff',view:'Sağ atriyumdan triküspit kapağa bakış. Septum alttadır.',lesson:'Ön, arka ve septal yaprakçıklar diyastolde açılır, sistolde birleşir. Yandan bakışta korda ve papiller kasları izleyin.',concept:'Triküspit aparat',forms:'Darlık, yetersizlik, sağ kalp basınçları ve protez kapak',angle:'Üstten'},
+ pulmonary:{name:'Pulmoner kapak',tag:'Pulmoner',short:'Pulmoner',slug:'pulmoner',file:'Pulmoner',summary:'Pik ΔP · PY indeksi · PAB · Protez kapak',color:'#84c6ff',view:'Pulmoner arterden sağ ventrikül çıkış yoluna bakış.',lesson:'Üç küspis sistolde açılır ve diyastolde kapanır. Yandan bakışta kapak altındaki kaslı çıkış yolunu inceleyin.',concept:'Pulmoner kök',forms:'Darlık, yetersizlik, pulmoner basınçlar ve protez kapak',angle:'Üstten'}
 };
 const ids=Object.keys(regions),models=new Map(),busy=new Map(),frames={},renderers=[];
 const stage=$('space'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
