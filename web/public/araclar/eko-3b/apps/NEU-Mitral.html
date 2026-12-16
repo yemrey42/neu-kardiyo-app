@@ -1220,7 +1220,8 @@ const withEchoECG = (() => {
   assign('arBeam prBeam prJet prWall prNeck prRing paGate','Diyastol',211,337);
   assign('mIn tIn mpIn tpIn','Diyastolik doluş',224,337);
   assign('mLong mShort','En geniş açılım',251);
-  assign('lvED rvED','Diyastol sonu',116);
+  assign('lvED rvED tAnnulus','Diyastol sonu',116);
+  assign('tTenting','Sistol',124,211);
   assign('lvES rvES','Sistol sonu',211);
   assign('tapBeam','Sistol',116,211);
   assign('hvGate','S dalgası',124,211);
@@ -1778,6 +1779,49 @@ function drawValveScan(c,key,marked){
   }
   txt('RV',175,164);txt('LV',321,174);txt('LA',359,282);txt('Ao',281,flow?282:312)
  }
+ function tricuspidGeometry(){
+  const annulus=key==='tAnnulus';
+  // Both the tracing and the underlying leaflets meet at the same coaptation point.
+  const closed='M104 234Q173 188 260 164Q327 179 398 234';
+  base(key,()=>{
+   if(annulus){
+    myocardium('M53 233Q114 96 219 41Q269 8 326 68Q431 154 462 281L407 358L82 362Z');
+    cavity('M97 237Q111 164 166 119Q226 58 243 68Q257 73 257 117L265 231Q268 273 264 351Q143 381 89 319Q61 286 97 237Z',4);
+    cavity('M288 92Q300 65 327 100Q374 149 410 245L290 243Q278 158 288 92Z',4);
+    cavity('M292 254Q366 246 411 254Q455 309 387 348L287 361Z',3.8);
+    valve('M97 237Q145 215 169 187M265 231Q240 224 219 192',4.2);
+    valve('M290 245Q313 222 321 199M410 245Q385 222 374 191',3.5);
+    valve('M172 127L169 187M145 153L152 204M242 145L219 192M231 163L240 215',1.65);
+    valve('M97 237L90 249M265 231L266 245',5);
+   }else{
+    myocardium('M36 237Q84 63 246 11Q367 11 472 239L454 355L42 366Z');
+    cavity('M104 234Q125 95 251 25Q374 29 398 234L417 337L103 378Q72 303 104 234Z',5);
+    cavity('M412 121Q460 134 495 254L431 254Z',4);
+    valve('M188 95L221 176M204 86L246 168M299 95L276 169M329 103L321 185',2);
+    valve(closed,5);
+    valve('M104 234L100 247M398 234L400 245',6);
+   }
+  });
+  header('A4C · RV odaklı',annulus?'2B':'2B · Büyütme');
+  if(!marked)return;
+  if(annulus){
+   cal(97,237,265,231);
+   pin('Lateral',18,163,95,231,white,true);
+   pin('Septal',491,150,270,227,white);
+   txt('RV',206,152);txt('LV',341,169);txt('RA',179,301);txt('LA',342,295);
+   txt('Anülüs çapı',181,257,gold,17);
+  }else{
+   path(closed+'Z','#23d6bb4d',mint,2.2);
+   guide('M68 234H434',mint);
+   dot(104,234,mint);dot(398,234,mint);
+   cal(260,164,260,234);
+   stroke('M260 221H273V234',gold,1.75);
+   pin('Koaptasyon',18,111,255,161,white,true);
+   pin('Yükseklik',497,123,264,197,gold);
+   pin('Alan',42,284,199,217,mint,true);
+   txt('RV',261,88);txt('RA',260,301);
+  }
+ }
  function atrioventricular(){
   const right=key.startsWith('t'),tap=key==='tapBeam',reg=['trBeam','mrBeam','mrFlow'].includes(key);
   const pro=['tpIn','mpIn'].includes(key), flow=key==='mrFlow';
@@ -2099,6 +2143,7 @@ function drawValveScan(c,key,marked){
  if(['ld','lv'].includes(key))lvot();
  else if(['ald','alv','tavDiam','tavVti','deepDiam','deepVti'].includes(key))prostheticLVOT();
  else if(['avBeam','apBeam','arFlow','arBeam'].includes(key))aorticScan();
+ else if(key==='tAnnulus'||key==='tTenting')tricuspidGeometry();
  else if(['mIn','mpIn','tIn','tpIn','mrFlow','mrBeam','trBeam','tapBeam'].includes(key))atrioventricular();
  else if(['arZoom','mrZoom','trZoom','trNeck','trPlane'].includes(key))zoomScan();
  else if(key==='trArea')venaArea();
@@ -2137,8 +2182,31 @@ function drawValveScan(c,key,marked){
   const tabs = find('.egTabs'), marks = find('#egMarks'), pair = find('.egImages');
   const methods = find('.egVariants');
   let keys = [], marked = true, groupName = '';
-  // Both LVOT shortcuts open the diameter and the PW sample side by side.
-  const aliases = {pw:'lvot', appw:'apdiam'};
+  // Browse all four tricuspid sections without changing the underlying case or form.
+  const sections = new Map();
+  if (groups.ts) {
+    dialog.classList.add('egTricuspid');
+    dialog.setAttribute('aria-labelledby','clinicalTitle');
+    find('#clinicalTitle').textContent = 'Triküspit ölçüm rehberi';
+    find('#egContext').hidden = true;
+    const nav = document.createElement('div');
+    nav.className = 'egSections';
+    nav.setAttribute('role','group');
+    nav.setAttribute('aria-label','Triküspit ölçüm bölümleri');
+    for (const [id,label] of Object.entries({ts:'Darlık',tr:'Yetersizlik',rv:'Sağ kalp',tp:'Protez'})) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => {
+        if (button.getAttribute('aria-pressed') !== 'true') window.echoGuide.open(id);
+      };
+      sections.set(id,button);
+      nav.append(button);
+    }
+    find('.egClose').before(nav);
+  }
+  // On narrow screens, start on the relevant image of a stacked pair.
+  const aliases = {pw:'lvot', appw:'apdiam', trNeck:'pisa', trD:'trcw', tapD:'tapse', hvD:'hv', trArea:'vca'};
   function paint(){
     for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked);
     marks.setAttribute('aria-pressed',String(marked));
@@ -2212,8 +2280,11 @@ function drawValveScan(c,key,marked){
       if (!groups[group]) return;
       const [name, choices] = groups[group];
       keys = choices;
-      marked = true;
+      const switching = dialog.open && sections.has(group);
+      if (!switching) marked = true;
       groupName = name;
+      for (const [id,button] of sections) button.setAttribute('aria-pressed',String(id===group));
+      if (sections.has(group)) tabs.setAttribute('aria-label',name+' ölçümleri');
       tabs.replaceChildren(...keys.map(key => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -2229,7 +2300,7 @@ function drawValveScan(c,key,marked){
       const key = local[group]?.[first] || aliases[first] || first;
       select(keys.includes(key) ? key : keys[0]);
       if (!dialog.open) dialog.showModal();
-      tabs.querySelector('[aria-selected="true"]').focus({preventScroll:true});
+      if (!switching) tabs.querySelector('[aria-selected="true"]').focus({preventScroll:true});
       dialog.scrollTop = 0;
       if (aliases[first] && pair.lastElementChild.offsetTop > pair.firstElementChild.offsetTop) {
         dialog.scrollTop = pair.lastElementChild.getBoundingClientRect().top - pair.getBoundingClientRect().top;

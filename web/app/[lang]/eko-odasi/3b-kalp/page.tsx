@@ -3,7 +3,8 @@ import Link from "@/components/LocalLink";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
-const SRC = "/araclar/eko-3b/index.html";
+const SRC_TR = "/araclar/eko-3b/index.html";
+const SRC_EN = "/araclar/eko-3b/index.en.html";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "3B Kalp: Kapak ve Şant Hesaplamaları", "3D Heart: Valve and Shunt Calculations") };
@@ -13,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // içeriğe göre büyüyen SimFrame yerine ekran yüksekliğinde sabit bir çerçevede gösterilir.
 export default async function Heart3DPage() {
   const lang = await getLang();
+  const SRC = lang === "en" ? SRC_EN : SRC_TR;
   const title = tx(lang, "3B Kalp: Kapak ve Şant Hesaplamaları", "3D Heart: Valve and Shunt Calculations");
   return (
     <div className="space-y-3">
@@ -24,7 +26,6 @@ export default async function Heart3DPage() {
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
       </div>
-      {lang === "en" && <p className="text-sm text-slate-500">The tool itself is currently in Turkish.</p>}
       <iframe
         src={SRC}
         title={title}

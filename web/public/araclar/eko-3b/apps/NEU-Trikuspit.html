@@ -469,6 +469,70 @@ body:has(#clinicalGuide[open]) {overflow:hidden}
 @media(min-width:721px) and (max-height:915px){
  body #clinicalGuide:has(.egVariants:not([hidden])) .egImages canvas[data-ecg] {max-height:clamp(280px,42dvh,363px)}
 }
+/* One guide, available in the anatomy view and in both calculator modes. */
+#clinicalGuide.egTricuspid{color-scheme:light}
+#clinicalGuide.egTricuspid .egHead{gap:9px 14px}
+#clinicalGuide.egTricuspid .egHead>div:first-child{margin-right:auto}
+#clinicalGuide.egTricuspid .egSections{
+ display:flex;gap:3px;align-items:stretch;justify-content:space-between;
+ background:#e5f6f3;border-radius:10px;padding:4px;flex:none;
+}
+#clinicalGuide .egSections button{
+ flex:1 0 auto;min-height:32px;background:transparent;border:0;padding:6px 14px;
+ font-size:.9rem;color:#155956;border-radius:7px
+}
+#clinicalGuide .egSections button:hover{background:#c2eee6}
+#clinicalGuide .egSections button[aria-pressed=true]{background:#096762;color:white}
+#clinicalGuide.egTricuspid .egTabs button{padding-inline:10px}
+#clinicalGuide.egTricuspid button:focus-visible{outline:3px solid #247aab;outline-offset:1px}
+#clinicalGuide.egTricuspid .egClose{color:#34465a}
+body[data-valve=tricuspid] #measureHelp{
+ background:#acf3df;color:#084a48;border-color:#60cdb8;font-weight:720;
+ min-height:36px;font-size:.885rem;
+}
+body[data-valve=tricuspid] #measureHelp:hover{background:#86ead5}
+body[data-valve=tricuspid] #measureHelp::before{
+ content:"";width:17px;height:17px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23084a48' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20'/%3E%3C/svg%3E")
+}
+@media (max-width:935px){
+ #clinicalGuide.egTricuspid .egHeader{
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+  gap:8px;padding:11px 13px;
+ }
+ #clinicalGuide.egTricuspid :is(.egHead,.egBar){display:contents}
+ #clinicalGuide.egTricuspid .egHead>div:first-child{grid-row:1;grid-column:1;margin:0}
+ #clinicalGuide.egTricuspid #egMarks{grid-row:1;grid-column:2}
+ #clinicalGuide.egTricuspid .egClose{grid-row:1;grid-column:3}
+ #clinicalGuide.egTricuspid .egSections{grid-row:2;grid-column:1/-1}
+ #clinicalGuide.egTricuspid .egTabs{grid-row:3;grid-column:1/-1}
+ #clinicalGuide.egTricuspid .egTabs button{flex:1 1 auto;padding-inline:7px}
+}
+@media (max-width:600px){
+ #clinicalGuide.egTricuspid .egHeader{padding:9px 10px;gap:7px 5px}
+ #clinicalGuide.egTricuspid #clinicalTitle{font-size:1.06rem;line-height:1.15;text-wrap:balance}
+ #clinicalGuide.egTricuspid .egSections{gap:2px;padding:3px}
+ #clinicalGuide.egTricuspid .egSections button{padding:6px 4px;font-size:.85rem;min-height:34px}
+ #clinicalGuide.egTricuspid .egTabs button{font-size:.827rem;padding:5px 4px;white-space:normal}
+ #clinicalGuide.egTricuspid .egTabs:has(#egTab-tGeometry){
+  display:grid;grid-template-columns:1fr 1.15fr 1.15fr;align-items:stretch
+ }
+ #clinicalGuide.egTricuspid .egClose,#clinicalGuide.egTricuspid #egMarks{font-size:.8rem;padding:6px 7px}
+}
+@media (max-width:380px){
+ #clinicalGuide.egTricuspid .egClose{font-size:0;gap:0;min-width:36px}
+ #clinicalGuide.egTricuspid .egClose::after{content:"×";font:500 1.35rem/1 Inter,system-ui,sans-serif}
+ #clinicalGuide.egTricuspid .egSections button{font-size:.8rem}
+ #clinicalGuide.egTricuspid .egTabs button{font-size:.79rem}
+ #clinicalGuide.egTricuspid #clinicalTitle{font-size:1rem}
+}
+@media (max-width:340px){
+ #clinicalGuide.egTricuspid .egHeader{padding-inline:6px}
+ #clinicalGuide.egTricuspid .egSections button{padding-inline:2px}
+ #clinicalGuide.egTricuspid #egMarks{max-width:82px;white-space:normal}
+}
+@media (max-height:530px){
+ #clinicalGuide.egTricuspid .egHeader{position:static}
+}
 </style><!--/valve-style--><style>
 #fields>div{display:flex;flex-direction:column;min-width:0}
 #fields .echoFieldTop{min-height:21px;gap:4px}
@@ -1117,10 +1181,10 @@ window.valveLab=lab;
 })();</script><script>/*valve-guide*/
 (() => {
   'use strict';
-  const {groups, steps, panels, variants} = {"groups":{"ts":["Triküspit · Darlık",["inflow","tpht","lvot"]],"tr":["Triküspit · Yetersizlik",["pisa","trcw","rvsv","vca","hv"]],"rv":["Triküspit · Sağ kalp",["trcw","rap","tapse"]],"tp":["Triküspit · Protez Doppleri",["tpcw","tppht","lvot"]]},"steps":{"inflow":["VTI / gradiyent",["tIn","tD"],"Kalp hızını kaydedin. Solunuma bağlı değişimi göz önünde bulundurarak birden fazla atımın ortalamasını alın."],"tpht":["PHT",["tIn","tHalf"],"Triküspit darlığında PHT ile hesaplanan alanın güvenilirliği sınırlıdır. Ölçümle birlikte ritmi ve kalp hızını da kaydedin."],"lvot":["LVOT",["ld","lv"],"Çapı orta sistolde tek karede ölçün. PW VTI için sistolik zarfın tamamını izleyin."],"pisa":["PISA / VC",["trZoom","trNeck"],"PISA için baz çizgisini kaydırın. VC ölçümünde standart renk ölçeğine dönün ve birbirine dik iki düzlemdeki ölçümlerin ortalamasını alın."],"trcw":["TY Vmax / VTI",["trBeam","trD"],"Farklı pencereleri karşılaştırın. En yüksek hızın alındığı tam ve yoğun zarfı seçin. Eksik zarfı kullanmayın."],"rvsv":["RV toplam SV",["rvED","rvES"],"Toplam RV atım hacmi = RVEDV − RVESV. Hesap için tüm ventrikülü kapsayan 3B hacimleri kullanın."],"vca":["3B VCA",["trPlane","trArea"],"Alanı mm² olarak girin. 1 cm² = 100 mm²."],"hv":["Hepatik ven",["hvGate","hvD"],"Atriyal fibrilasyon ve yüksek sağ atriyum basıncı hepatik ven akımını değiştirebilir."],"rap":["RAP",["cavaExp","cavaInsp"],"Spontan soluyan hastada çapı ve kollapsı diğer sağ kalp bulgularıyla birlikte değerlendirin. Tahmini RAP’ı mmHg cinsinden girin."],"tapse":["TAPSE",["tapBeam","tapD"],"TAPSE açıya duyarlıdır. İmleci lateral anülüsün uzun eksen hareketine paralel tutun."],"tpcw":["Protez VTI",["tpIn","tpD"],"Triküspit protezde DVI = protez VTI / LVOT VTI. Kalp hızını ve ritmi kaydedin."],"tppht":["PHT",["tpIn","tHalf"],"PHT’yi kalp hızı, ortalama gradiyent ve protez hareketiyle birlikte yorumlayın."]},"panels":{"tIn":["Triküspit giriş akımı","RV odaklı apikal dört boşluk · Diyastol","CW çizgisini sağ atriyumdan sağ ventriküle yönelen akıma paralel tutun."],"tD":["Triküspit VTI ve ortalama ΔP","CW Doppler · Diyastol","E dalgasının başlangıcından itibaren tüm diyastolik zarfı çizin. VTI ve ortalama gradiyenti aynı izden alın."],"tHalf":["Basınç yarılanma zamanı","CW Doppler · E dalgası","E dalgasının inen kolu boyunca, hızın tepe değerin 1/√2’sine düşmesine kadar geçen süreyi ms olarak ölçün."],"ld":["LVOT çapı","Parasternal uzun eksen · Orta sistol","Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün."],"lv":["LVOT VTI","Apikal beş boşluk · PW Doppler","3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin."],"trZoom":["PISA yarıçapı ve aliasing hızı","Apikal dört boşluk · Sistol","Sağ ventrikül tarafında orifisten ilk aliasing sınırına kadar ölçün. Aliasing hızını aynı karedeki skaladan okuyup mutlak değerini girin."],"trNeck":["Vena contracta (VC)","Renkli Doppler · Sağ atriyum tarafı","Jetin orifisi geçtikten hemen sonraki en dar boynunu büyütün. Genişliği jet eksenine dik ölçün."],"trBeam":["TY jetinin yönü","Apikal dört boşluk · Sistol","Sağ atriyuma yönelen kaçak jetini bulun. CW çizgisini jete paralel tutun. Gerekirse RV giriş yolu kesitini deneyin."],"trD":["TY Vmax ve VTI","CW Doppler · Sistol","Pik hızı pozitif değer olarak girin. VTI gerekiyorsa sistolik jetin yoğun dış sınırını baştan sona çizin."],"rvED":["RV diyastol sonu hacmi","3B hacim kaydı · Diyastol sonu","RV apeksini, serbest duvarı ve çıkış yolunu içeren kaydı seçin. En geniş hacimde endokart sınırını kontrol edin."],"rvES":["RV sistol sonu hacmi","3B hacim kaydı · Sistol sonu","En küçük hacimde aynı sınırları tüm düzlemlerde gözden geçirin. 3B analizden sistol sonu hacmini alın."],"trPlane":["Kesit düzlemi","3B renkli Doppler · Sistol","İki dik uzun ekseni jetin merkezinden geçirin. Üçüncü düzlemi jetin en dar boynuna dik yerleştirin."],"trArea":["Vena contracta alanı","3B çok düzlemli görüntüleme · En face","Jete dik düzlemde en dar renkli kesitin sınırını çizin. Komşu kesitleri tarayarak düzeyi doğrulayın."],"hvGate":["Hepatik ven örneklemesi","Subkostal uzun eksen · PW Doppler","Hepatik venin vena kava inferiora (VKI) açıldığı yeri bulun. Örnek hacmini ven içine, akıma paralel yerleştirin."],"hvD":["Sistolik ters akım","PW Doppler · EKG eşliğinde","EKG ile sistolü belirleyin. Örnekte sistolik S dalgası, diyastolik D dalgasının ters yönündedir."],"cavaExp":["VKI çapı","Subkostal uzun eksen · Ekspirasyon sonu","Ekspirasyon sonunda VKI’nin iki duvarını aynı kesitte görün. İç çapı damarın uzun eksenine dik ölçün."],"cavaInsp":["İnspiratuvar kollaps","Subkostal uzun eksen · Hızlı inspirasyon","Kısa ve hızlı bir inspirasyon sırasında aynı düzeydeki en küçük çapı ölçün. Ekspirasyon sonu çapıyla karşılaştırın."],"tapBeam":["Lateral triküspit anülüs","RV odaklı apikal dört boşluk · M-mod","İmleci serbest duvar tarafında, triküspit yaprakçığın anülüse tutunduğu noktadan geçirin."],"tapD":["Sistolik yer değiştirme","M-mod · Boyuna hareket","Diyastol sonu konumu ile en yüksek sistolik konum arasındaki dikey uzaklığı aynı kenardan mm olarak ölçün."],"tpIn":["Triküspit protez akımı","RV odaklı apikal dört boşluk · Diyastol","Protez içindeki ileri akımı renkli Doppler ile bulun. CW ışınını bu akıma paralel yerleştirin."],"tpD":["Protez VTI ve ortalama ΔP","CW Doppler · Diyastol","Pik E hızını okuyun. Yoğun diyastolik zarfı baştan sona izleyerek VTI ve ortalama gradiyenti alın."]},"variants":{}};
+  const {groups, steps, panels, variants} = {"groups":{"ts":["Triküspit · Darlık",["inflow","tpht","lvot"]],"tr":["Triküspit · Yetersizlik",["pisa","trcw","vca","hv","rvsv","tGeometry"]],"rv":["Triküspit · Sağ kalp",["trcw","rap","tapse","tOutflow"]],"tp":["Triküspit · Protez Doppleri",["tpcw","tppht","lvot"]]},"steps":{"inflow":["VTI / gradiyent",["tIn","tD"],"Kalp hızını kaydedin. Solunuma bağlı değişimi göz önünde bulundurarak birden fazla atımın ortalamasını alın."],"tpht":["PHT",["tIn","tHalf"],"Triküspit darlığında PHT ile hesaplanan alanın güvenilirliği sınırlıdır. Ölçümle birlikte ritmi ve kalp hızını da kaydedin."],"lvot":["LVOT",["ld","lv"],"Çapı orta sistolde tek karede ölçün. PW VTI için sistolik zarfın tamamını izleyin."],"pisa":["PISA / VC",["trZoom","trNeck"],"PISA için baz çizgisini kaydırın. VC ölçümünde standart renk ölçeğine dönün ve birbirine dik iki düzlemdeki ölçümlerin ortalamasını alın."],"trcw":["TY Vmax / VTI",["trBeam","trD"],"Farklı pencereleri karşılaştırın. En yüksek hızın alındığı tam ve yoğun zarfı seçin. Eksik zarfı kullanmayın."],"vca":["3B VCA",["trPlane","trArea"],"Alanı mm² olarak girin. 1 cm² = 100 mm²."],"hv":["Hepatik ven",["hvGate","hvD"],"Atriyal fibrilasyon ve yüksek sağ atriyum basıncı hepatik ven akımını değiştirebilir."],"rvsv":["RV toplam SV",["rvED","rvES"],"Toplam RV atım hacmi = RVEDV − RVESV. Hesap için tüm ventrikülü kapsayan 3B hacimleri kullanın."],"tGeometry":["Anülüs / tenting",["tAnnulus","tTenting"],"Çapı diyastol sonunda, tenting ölçümlerini ise yaprakçıklar kapalıyken yapın. Takipte aynı kesiti ve aynı kalp fazını kullanın."],"rap":["RAP",["cavaExp","cavaInsp"],"Spontan soluyan hastada çapı ve kollapsı diğer sağ kalp bulgularıyla birlikte değerlendirin. Tahmini RAP’ı mmHg cinsinden girin."],"tapse":["TAPSE",["tapBeam","tapD"],"TAPSE açıya duyarlıdır. İmleci lateral anülüsün uzun eksen hareketine paralel tutun."],"tOutflow":["RVOT / PK",["pvGate","pvBeam"],"Önce PW ile hızlanmanın düzeyini belirleyin. RVOT veya pulmoner kapakta darlık varsa RVSP’yi doğrudan sistolik pulmoner arter basıncı olarak kullanmayın."],"tpcw":["Protez VTI",["tpIn","tpD"],"Triküspit protezde DVI = protez VTI / LVOT VTI. Kalp hızını ve ritmi kaydedin."],"tppht":["PHT",["tpIn","tHalf"],"PHT’yi kalp hızı, ortalama gradiyent ve protez hareketiyle birlikte yorumlayın."]},"panels":{"tIn":["Triküspit giriş akımı","RV odaklı apikal dört boşluk · Diyastol","CW çizgisini sağ atriyumdan sağ ventriküle yönelen akıma paralel tutun."],"tD":["Triküspit VTI ve ortalama ΔP","CW Doppler · Diyastol","E dalgasının başlangıcından itibaren tüm diyastolik zarfı çizin. VTI ve ortalama gradiyenti aynı izden alın."],"tHalf":["Basınç yarılanma zamanı","CW Doppler · E dalgası","E dalgasının inen kolu boyunca, hızın tepe değerin 1/√2’sine düşmesine kadar geçen süreyi ms olarak ölçün."],"ld":["LVOT çapı","Parasternal uzun eksen · Orta sistol","Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün."],"lv":["LVOT VTI","Apikal beş boşluk · PW Doppler","3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin."],"trZoom":["PISA yarıçapı ve aliasing hızı","Apikal dört boşluk · Sistol","Sağ ventrikül tarafında orifisten ilk aliasing sınırına kadar ölçün. Aliasing hızını aynı karedeki skaladan okuyup mutlak değerini girin."],"trNeck":["Vena contracta (VC)","Renkli Doppler · Sağ atriyum tarafı","Jetin orifisi geçtikten hemen sonraki en dar boynunu büyütün. Genişliği jet eksenine dik ölçün."],"trBeam":["TY jetinin yönü","Apikal dört boşluk · Sistol","Sağ atriyuma yönelen kaçak jetini bulun. CW çizgisini jete paralel tutun. Gerekirse RV giriş yolu kesitini deneyin."],"trD":["TY Vmax ve VTI","CW Doppler · Sistol","Pik hızı pozitif değer olarak girin. VTI gerekiyorsa sistolik jetin yoğun dış sınırını baştan sona çizin."],"trPlane":["Kesit düzlemi","3B renkli Doppler · Sistol","İki dik uzun ekseni jetin merkezinden geçirin. Üçüncü düzlemi jetin en dar boynuna dik yerleştirin."],"trArea":["Vena contracta alanı","3B çok düzlemli görüntüleme · En face","Jete dik düzlemde en dar renkli kesitin sınırını çizin. Komşu kesitleri tarayarak düzeyi doğrulayın."],"hvGate":["Hepatik ven örneklemesi","Subkostal uzun eksen · PW Doppler","Hepatik venin vena kava inferiora (VKI) açıldığı yeri bulun. Örnek hacmini ven içine, akıma paralel yerleştirin."],"hvD":["Sistolik ters akım","PW Doppler · EKG eşliğinde","EKG ile sistolü belirleyin. Örnekte sistolik S dalgası, diyastolik D dalgasının ters yönündedir."],"rvED":["RV diyastol sonu hacmi","3B hacim kaydı · Diyastol sonu","RV apeksini, serbest duvarı ve çıkış yolunu içeren kaydı seçin. En geniş hacimde endokart sınırını kontrol edin."],"rvES":["RV sistol sonu hacmi","3B hacim kaydı · Sistol sonu","En küçük hacimde aynı sınırları tüm düzlemlerde gözden geçirin. 3B analizden sistol sonu hacmini alın."],"tAnnulus":["Triküspit anülüs çapı","RV odaklı apikal dört boşluk · Diyastol sonu","Yaprakçıkların sağ ventrikül serbest duvarına ve septuma tutunduğu noktaları bulun. Aralarındaki uzaklığı mm olarak ölçün."],"tTenting":["Tenting yüksekliği ve alanı","RV odaklı apikal dört boşluk · Sistol","İki tutunma noktasını birleştirin. Koaptasyon noktasından bu doğruya dik mesafeyi ölçün. Kapalı yaprakçıklarla doğru arasında kalan alanı çizin."],"cavaExp":["VKI çapı","Subkostal uzun eksen · Ekspirasyon sonu","Ekspirasyon sonunda VKI’nin iki duvarını aynı kesitte görün. İç çapı damarın uzun eksenine dik ölçün."],"cavaInsp":["İnspiratuvar kollaps","Subkostal uzun eksen · Hızlı inspirasyon","Kısa ve hızlı bir inspirasyon sırasında aynı düzeydeki en küçük çapı ölçün. Ekspirasyon sonu çapıyla karşılaştırın."],"tapBeam":["Lateral triküspit anülüs","RV odaklı apikal dört boşluk · M-mod","İmleci serbest duvar tarafında, triküspit yaprakçığın anülüse tutunduğu noktadan geçirin."],"tapD":["Sistolik yer değiştirme","M-mod · Boyuna hareket","Diyastol sonu konumu ile en yüksek sistolik konum arasındaki dikey uzaklığı aynı kenardan mm olarak ölçün."],"pvGate":["RVOT örnek hacmi","Parasternal kısa eksen · PW Doppler","Örnek hacmini pulmoner kapağın ventrikül tarafına, akımın hızlanmaya başladığı bölgenin öncesine yerleştirin."],"pvBeam":["Pulmoner kapak akımı","Parasternal kısa eksen · Sistol","CW çizgisini RVOT’tan pulmoner artere uzanan sistolik ileri akıma paralel yerleştirin."],"tpIn":["Triküspit protez akımı","RV odaklı apikal dört boşluk · Diyastol","Protez içindeki ileri akımı renkli Doppler ile bulun. CW ışınını bu akıma paralel yerleştirin."],"tpD":["Protez VTI ve ortalama ΔP","CW Doppler · Diyastol","Pik E hızını okuyun. Yoğun diyastolik zarfı baştan sona izleyerek VTI ve ortalama gradiyenti alın."]},"variants":{}};
   // Each teaching point travels with its diagram, even when a shortcut changes tabs.
 const addEchoTip = (() => {
-  const {sources, tips} = {"sources":{"ms":["ASE 2023","Romatizmal kalp hastalığının değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731722005211.pdf"],"pv":["ASE 2024","Protez kapak işlevinin kardiyovasküler görüntülemeyle değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731723005333.pdf"],"as":["EACVI/ASE 2017","Aort darlığının ekokardiyografik değerlendirmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017ValveStenosisGuideline.pdf"],"tte":["ASE 2019","Erişkinde kapsamlı transtorasik ekokardiyografi","https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf"],"vr":["ASE 2017","Doğal kapak yetersizliklerinin değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf"],"rh":["ASE 2025","Erişkinde sağ kalp ve pulmoner hipertansiyon","https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"]},"tips":{"tIn":["Standart dört boşlukta akım eğik görünüyorsa probu sternuma doğru kaydırıp sağ ventrikül apeksi üzerinden hizalayın.","ms",13],"tD":["Gradiyent solunumla değişir. Farklı solunum fazlarını içeren en az 5 uygun atımın ortalamasını alın.","ms",14],"tHalf":["E ve A dalgalarının ayrıldığı atımları seçin. PHT kalp hızından ve dolum koşullarından etkilendiği için gradiyenti de kontrol edin.","ms",14,"pv",36],"ld":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","as",10],"lv":["Aort kapağından yaklaşık 5 mm uzakta, sol ventrikül tarafında başlayın. Spektrum genişse dar, laminer zarf görene kadar apekse doğru çekin.","tte",43,"as",9],"trZoom":["ASE, TY için PISA yarıçapını 28 cm/sn ayarında örnekler. Hesaba ölçüm karesindeki gerçek aliasing hızını girin.","vr",48],"trNeck":["Renk skalasını 50–70 cm/sn düzeyine getirin. Apikal dört boşluk ve RV giriş yolu kesitlerinde jet boynunu karşılaştırın.","vr",48],"trBeam":["Subkostal pencereyi de tarayın. Jet solunumla yön değiştiriyorsa aynı pencerede birkaç solunum döngüsü kaydedin.","rh",24],"trD":["Vmax’ı yoğun kenardan okuyun. Atriyal fibrilasyonda 5–10 uygun atımın ortalamasını alın. Uzun duraklamanın hemen sonrasını atlayın.","rh",24],"rvED":["Papiller kasları, trabekülleri ve moderatör bandı kavite içinde bırakın. Çizgiyi kompakt miyokard sınırına yerleştirin.","rh",4],"rvES":["Otomatik sınırı kare kare kontrol edin. Serbest duvarı izleyen çizginin sistolde trabeküllerin üzerine atlamadığından emin olun.","rh",14],"trPlane":["Renkli 3B kayıt alanını kapak ve jeti kapsayacak kadar daraltın. İki uzun eksende de kesit çizgisini jet boynundan geçirin.","vr",46],"trArea":["Renk kazancını çevre dokudaki rastgele renkler kaybolana kadar azaltın. Fazla kazanç jet boynunu geniş gösterir.","vr",6],"hvGate":["3–5 mm’lik PW örneğini hepatik ven içinde, VKI ile birleşimden 1–2 cm uzağa yerleştirin.","tte",44],"hvD":["Bir solunum döngüsünü kaydedin. S dalgasının sonundaki kısa ters akımı, sistol boyunca süren ters akımdan ayırın.","tte",44],"cavaExp":["Subkostal uzun eksende sağ atriyuma açıldığı yerden 0,5–3 cm uzakta, hepatik ven ile sağ atriyum arasından ölçün.","rh",20],"cavaInsp":["Sakin solunumda da kontrol edin. Diyafram hareketiyle damarın kesit dışına çıkması yalancı kollaps oluşturabilir.","rh",20],"tapBeam":["RV odaklı dört boşlukta lateral anülüsü büyütün. M-mod çizgisi anülüsün apekse doğru hareketini izlesin.","rh",12],"tapD":["Tarama hızını artırarak sistolik tepeyi ayırın. İki işareti de aynı parlak anülüs çizgisinin aynı kenarına koyun.","rh",12],"tpIn":["Solunumla sinyal çok değişiyorsa ekspirasyonun ortasında kısa bir nefes tutuşu sırasında kayıt alın.","pv",36],"tpD":["Serbest solunumda, sinüs ritminde de atriyal fibrilasyonda da en az 5 uygun atımın ortalamasını alın.","pv",36]}};
+  const {sources, tips} = {"sources":{"ms":["ASE 2023","Romatizmal kalp hastalığının değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731722005211.pdf"],"pv":["ASE 2024","Protez kapak işlevinin kardiyovasküler görüntülemeyle değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731723005333.pdf"],"as":["EACVI/ASE 2017","Aort darlığının ekokardiyografik değerlendirmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017ValveStenosisGuideline.pdf"],"tte":["ASE 2019","Erişkinde kapsamlı transtorasik ekokardiyografi","https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf"],"vr":["ASE 2017","Doğal kapak yetersizliklerinin değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf"],"rh":["ASE 2025","Erişkinde sağ kalp ve pulmoner hipertansiyon","https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"]},"tips":{"tIn":["Standart dört boşlukta akım eğik görünüyorsa probu sternuma doğru kaydırıp sağ ventrikül apeksi üzerinden hizalayın.","ms",13],"tD":["Gradiyent solunumla değişir. Farklı solunum fazlarını içeren en az 5 uygun atımın ortalamasını alın.","ms",14],"tHalf":["E ve A dalgalarının ayrıldığı atımları seçin. PHT kalp hızından ve dolum koşullarından etkilendiği için gradiyenti de kontrol edin.","ms",14,"pv",36],"ld":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","as",10],"lv":["Aort kapağından yaklaşık 5 mm uzakta, sol ventrikül tarafında başlayın. Spektrum genişse dar, laminer zarf görene kadar apekse doğru çekin.","tte",43,"as",9],"trZoom":["ASE, TY için PISA yarıçapını 28 cm/sn ayarında örnekler. Hesaba ölçüm karesindeki gerçek aliasing hızını girin.","vr",48],"trNeck":["Renk skalasını 50–70 cm/sn düzeyine getirin. Apikal dört boşluk ve RV giriş yolu kesitlerinde jet boynunu karşılaştırın.","vr",48],"trBeam":["Subkostal pencereyi de tarayın. Jet solunumla yön değiştiriyorsa aynı pencerede birkaç solunum döngüsü kaydedin.","rh",24],"trD":["Vmax’ı yoğun kenardan okuyun. Atriyal fibrilasyonda 5–10 uygun atımın ortalamasını alın. Uzun duraklamanın hemen sonrasını atlayın.","rh",24],"trPlane":["Renkli 3B kayıt alanını kapak ve jeti kapsayacak kadar daraltın. İki uzun eksende de kesit çizgisini jet boynundan geçirin.","vr",46],"trArea":["Renk kazancını çevre dokudaki rastgele renkler kaybolana kadar azaltın. Fazla kazanç jet boynunu geniş gösterir.","vr",6],"hvGate":["3–5 mm’lik PW örneğini hepatik ven içinde, VKI ile birleşimden 1–2 cm uzağa yerleştirin.","tte",44],"hvD":["Bir solunum döngüsünü kaydedin. S dalgasının sonundaki kısa ters akımı, sistol boyunca süren ters akımdan ayırın.","tte",44],"rvED":["Papiller kasları, trabekülleri ve moderatör bandı kavite içinde bırakın. Çizgiyi kompakt miyokard sınırına yerleştirin.","rh",4],"rvES":["Otomatik sınırı kare kare kontrol edin. Serbest duvarı izleyen çizginin sistolde trabeküllerin üzerine atlamadığından emin olun.","rh",14],"tAnnulus":["İki tutunma noktasını aynı karede netleştirin. Kaliperleri yaprakçık uçlarına koyarsanız kapak açıklığını ölçersiniz.","rh",36],"tTenting":["Sarı çizgi yüksekliği, turkuaz bölge alanı gösterir. Alanı çizerken her iki yaprakçığın sağ atriyuma bakan yüzünü izleyin.","rh",36],"cavaExp":["Subkostal uzun eksende sağ atriyuma açıldığı yerden 0,5–3 cm uzakta, hepatik ven ile sağ atriyum arasından ölçün.","rh",20],"cavaInsp":["Sakin solunumda da kontrol edin. Diyafram hareketiyle damarın kesit dışına çıkması yalancı kollaps oluşturabilir.","rh",20],"tapBeam":["RV odaklı dört boşlukta lateral anülüsü büyütün. M-mod çizgisi anülüsün apekse doğru hareketini izlesin.","rh",12],"tapD":["Tarama hızını artırarak sistolik tepeyi ayırın. İki işareti de aynı parlak anülüs çizgisinin aynı kenarına koyun.","rh",12],"pvGate":["4–5 mm’lik PW aralığıyla kapaktan 5–10 mm önce, RVOT merkezinde başlayın. Hızlanma varsa örneği ventriküle doğru çekin.","tte",43],"pvBeam":["Parasternal kısa eksende jet eğik kalıyorsa subkostal kısa eksende RVOT ve pulmoner kapağı birlikte görüntülemeyi deneyin.","tte",62],"tpIn":["Solunumla sinyal çok değişiyorsa ekspirasyonun ortasında kısa bir nefes tutuşu sırasında kayıt alın.","pv",36],"tpD":["Serbest solunumda, sinüs ritminde de atriyal fibrilasyonda da en az 5 uygun atımın ortalamasını alın.","pv",36]}};
   return function addEchoTip(figure, id) {
     const [message, ...refs] = tips[id];
     const note = document.createElement('div');
@@ -1172,7 +1236,8 @@ const withEchoECG = (() => {
   assign('arBeam prBeam prJet prWall prNeck prRing paGate','Diyastol',211,337);
   assign('mIn tIn mpIn tpIn','Diyastolik doluş',224,337);
   assign('mLong mShort','En geniş açılım',251);
-  assign('lvED rvED','Diyastol sonu',116);
+  assign('lvED rvED tAnnulus','Diyastol sonu',116);
+  assign('tTenting','Sistol',124,211);
   assign('lvES rvES','Sistol sonu',211);
   assign('tapBeam','Sistol',116,211);
   assign('hvGate','S dalgası',124,211);
@@ -1730,6 +1795,49 @@ function drawValveScan(c,key,marked){
   }
   txt('RV',175,164);txt('LV',321,174);txt('LA',359,282);txt('Ao',281,flow?282:312)
  }
+ function tricuspidGeometry(){
+  const annulus=key==='tAnnulus';
+  // Both the tracing and the underlying leaflets meet at the same coaptation point.
+  const closed='M104 234Q173 188 260 164Q327 179 398 234';
+  base(key,()=>{
+   if(annulus){
+    myocardium('M53 233Q114 96 219 41Q269 8 326 68Q431 154 462 281L407 358L82 362Z');
+    cavity('M97 237Q111 164 166 119Q226 58 243 68Q257 73 257 117L265 231Q268 273 264 351Q143 381 89 319Q61 286 97 237Z',4);
+    cavity('M288 92Q300 65 327 100Q374 149 410 245L290 243Q278 158 288 92Z',4);
+    cavity('M292 254Q366 246 411 254Q455 309 387 348L287 361Z',3.8);
+    valve('M97 237Q145 215 169 187M265 231Q240 224 219 192',4.2);
+    valve('M290 245Q313 222 321 199M410 245Q385 222 374 191',3.5);
+    valve('M172 127L169 187M145 153L152 204M242 145L219 192M231 163L240 215',1.65);
+    valve('M97 237L90 249M265 231L266 245',5);
+   }else{
+    myocardium('M36 237Q84 63 246 11Q367 11 472 239L454 355L42 366Z');
+    cavity('M104 234Q125 95 251 25Q374 29 398 234L417 337L103 378Q72 303 104 234Z',5);
+    cavity('M412 121Q460 134 495 254L431 254Z',4);
+    valve('M188 95L221 176M204 86L246 168M299 95L276 169M329 103L321 185',2);
+    valve(closed,5);
+    valve('M104 234L100 247M398 234L400 245',6);
+   }
+  });
+  header('A4C · RV odaklı',annulus?'2B':'2B · Büyütme');
+  if(!marked)return;
+  if(annulus){
+   cal(97,237,265,231);
+   pin('Lateral',18,163,95,231,white,true);
+   pin('Septal',491,150,270,227,white);
+   txt('RV',206,152);txt('LV',341,169);txt('RA',179,301);txt('LA',342,295);
+   txt('Anülüs çapı',181,257,gold,17);
+  }else{
+   path(closed+'Z','#23d6bb4d',mint,2.2);
+   guide('M68 234H434',mint);
+   dot(104,234,mint);dot(398,234,mint);
+   cal(260,164,260,234);
+   stroke('M260 221H273V234',gold,1.75);
+   pin('Koaptasyon',18,111,255,161,white,true);
+   pin('Yükseklik',497,123,264,197,gold);
+   pin('Alan',42,284,199,217,mint,true);
+   txt('RV',261,88);txt('RA',260,301);
+  }
+ }
  function atrioventricular(){
   const right=key.startsWith('t'),tap=key==='tapBeam',reg=['trBeam','mrBeam','mrFlow'].includes(key);
   const pro=['tpIn','mpIn'].includes(key), flow=key==='mrFlow';
@@ -2051,6 +2159,7 @@ function drawValveScan(c,key,marked){
  if(['ld','lv'].includes(key))lvot();
  else if(['ald','alv','tavDiam','tavVti','deepDiam','deepVti'].includes(key))prostheticLVOT();
  else if(['avBeam','apBeam','arFlow','arBeam'].includes(key))aorticScan();
+ else if(key==='tAnnulus'||key==='tTenting')tricuspidGeometry();
  else if(['mIn','mpIn','tIn','tpIn','mrFlow','mrBeam','trBeam','tapBeam'].includes(key))atrioventricular();
  else if(['arZoom','mrZoom','trZoom','trNeck','trPlane'].includes(key))zoomScan();
  else if(key==='trArea')venaArea();
@@ -2089,8 +2198,31 @@ function drawValveScan(c,key,marked){
   const tabs = find('.egTabs'), marks = find('#egMarks'), pair = find('.egImages');
   const methods = find('.egVariants');
   let keys = [], marked = true, groupName = '';
-  // Both LVOT shortcuts open the diameter and the PW sample side by side.
-  const aliases = {pw:'lvot', appw:'apdiam'};
+  // Browse all four tricuspid sections without changing the underlying case or form.
+  const sections = new Map();
+  if (groups.ts) {
+    dialog.classList.add('egTricuspid');
+    dialog.setAttribute('aria-labelledby','clinicalTitle');
+    find('#clinicalTitle').textContent = 'Triküspit ölçüm rehberi';
+    find('#egContext').hidden = true;
+    const nav = document.createElement('div');
+    nav.className = 'egSections';
+    nav.setAttribute('role','group');
+    nav.setAttribute('aria-label','Triküspit ölçüm bölümleri');
+    for (const [id,label] of Object.entries({ts:'Darlık',tr:'Yetersizlik',rv:'Sağ kalp',tp:'Protez'})) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = () => {
+        if (button.getAttribute('aria-pressed') !== 'true') window.echoGuide.open(id);
+      };
+      sections.set(id,button);
+      nav.append(button);
+    }
+    find('.egClose').before(nav);
+  }
+  // On narrow screens, start on the relevant image of a stacked pair.
+  const aliases = {pw:'lvot', appw:'apdiam', trNeck:'pisa', trD:'trcw', tapD:'tapse', hvD:'hv', trArea:'vca'};
   function paint(){
     for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked);
     marks.setAttribute('aria-pressed',String(marked));
@@ -2164,8 +2296,11 @@ function drawValveScan(c,key,marked){
       if (!groups[group]) return;
       const [name, choices] = groups[group];
       keys = choices;
-      marked = true;
+      const switching = dialog.open && sections.has(group);
+      if (!switching) marked = true;
       groupName = name;
+      for (const [id,button] of sections) button.setAttribute('aria-pressed',String(id===group));
+      if (sections.has(group)) tabs.setAttribute('aria-label',name+' ölçümleri');
       tabs.replaceChildren(...keys.map(key => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -2181,7 +2316,7 @@ function drawValveScan(c,key,marked){
       const key = local[group]?.[first] || aliases[first] || first;
       select(keys.includes(key) ? key : keys[0]);
       if (!dialog.open) dialog.showModal();
-      tabs.querySelector('[aria-selected="true"]').focus({preventScroll:true});
+      if (!switching) tabs.querySelector('[aria-selected="true"]').focus({preventScroll:true});
       dialog.scrollTop = 0;
       if (aliases[first] && pair.lastElementChild.offsetTop > pair.firstElementChild.offsetTop) {
         dialog.scrollTop = pair.lastElementChild.getBoundingClientRect().top - pair.getBoundingClientRect().top;
@@ -2260,14 +2395,14 @@ const defs={
  vt:D('Triküspit VTI','cm',1,220,.1,'inflow'),e:D('Pik E hızı',unitV,.1,6,.01,'inflow'),
  match:S('Süreklilik koşulları',{'':'Koşulları kontrol edin',ok:'Belirgin kaçak ve şant yok',block:'Belirgin kaçak veya şant var'}),
  radius:D('PISA yarıçapı','mm',.1,30,.1,'pisa'), va:D('Aliasing hızı','cm/sn',5,100,1,'pisa'),
- tr:D('TY Vmax',unitV,.1,8,.01,'trcw'),vti:D('TY VTI','cm',1,260,.1,'trcw'),
- sv:D('RV toplam SV','mL',1,500,1,'rvsv'), vc:D('Biplan VC','mm',.1,55,.1,'pisa'),
- vca:D('3B VCA','mm²',.1,650,.5,'vca'),
+ tr:D('TY Vmax',unitV,.1,8,.01,'trD'),vti:D('TY VTI','cm',1,260,.1,'trD'),
+ sv:D('RV toplam SV','mL',1,500,1,'rvsv'), vc:D('Biplan VC','mm',.1,55,.1,'trNeck'),
+ vca:D('3B VCA','mm²',.1,650,.5,'trArea'),
  jet:S('TY jetinin yapısı',{'':'Jet tipini seçin',one:'Tek, santral',ecc:'Tek, eksantrik',multi:'Birden çok jet',poor:'Yetersiz kayıt'},'pisa'),
- hv:S('Hepatik ven',{'':un,yes:'Sistolik ters akım',no:'Ters akım yok'},'hv'),
+ hv:S('Hepatik ven',{'':un,yes:'Sistolik ters akım',no:'Ters akım yok'},'hvD'),
  rap:D('Sağ atriyum P','mmHg',0,45,1,'rap'),
- tap:D('TAPSE','mm',1,55,.1,'tapse'),
- block:S('RVOT / pulmoner darlık',{'':'Durum bilinmiyor',no:'Yok',yes:'Var'}),
+ tap:D('TAPSE','mm',1,55,.1,'tapD'),
+ block:S('RVOT / pulmoner darlık',{'':'Durum bilinmiyor',no:'Yok',yes:'Var'},'tOutflow'),
  quality:S('TY Doppler kaydı',{'':'Kayıt kalitesini seçin',good:'Tam zarf',severe:'İleri TY / erken pik',poor:'Eksik zarf'},'trcw'),
  pv:D('Pulmoner Vmax',unitV,.1,8,.01,'pvcw'),
  prox:D('RVOT pik hızı',unitV,.01,6,.01,'rvpw'),
