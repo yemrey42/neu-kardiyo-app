@@ -3,6 +3,21 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { qualities: [75, 90] },
+  // Vercel'in ücretsiz planında "Function Storage" 10 GB ile sınırlı ve her dağıtımın fonksiyon paketleri bu kotaya sayılıyor.
+  // Fonksiyonların hiç okumadığı dosyalar pakete girmesin: public/ altında yalnızca klasör listesi okunan
+  // galeri, egitim-arsivi ve kongre-kareleri kalır (bkz. PhotoStrip, lib/trainingMedia); sharp'ın Vercel'de
+  // kullanılmayan musl ve wasm sürümleri de çıkarılır (Vercel linux-x64 glibc çalıştırır).
+  outputFileTracingExcludes: {
+    "/**": [
+      "./public/araclar/**/*",
+      "./public/ekip/**/*",
+      "./public/moduller/**/*",
+      "./public/simulasyon/**/*",
+      "./node_modules/@img/sharp-libvips-linuxmusl-*/**/*",
+      "./node_modules/@img/sharp-linuxmusl-*/**/*",
+      "./node_modules/@img/sharp-wasm32/**/*",
+    ],
+  },
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {
     return [
