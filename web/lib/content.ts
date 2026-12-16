@@ -118,6 +118,7 @@ export const educationTools: EducationTool[] = [
     titleEn: "Transseptal Puncture Simulation",
     kindEn: "Simulation",
     descEn: "Simultaneous fluoroscopy and TEE: sheath pull-back, needle rotation, tenting and puncture.",
+    fileEn: "/simulasyon/transseptal-en.html",
   },
   {
     slug: "hemodinami",
