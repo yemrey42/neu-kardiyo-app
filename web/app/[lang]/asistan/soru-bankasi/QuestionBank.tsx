@@ -428,7 +428,7 @@ export function QuestionBank({ questions, atlas = true, ranked = false }: { ques
 
 type AtlasEntry = { id: string; stem: string; options: [string, string][]; key: string; why: string; source: [string, string] };
 
-function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnswer: (id: string, correct: boolean) => void }) {
+export function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnswer: (id: string, correct: boolean) => void }) {
   const t = useT();
   const lang = useLang();
   const ref = useRef<HTMLIFrameElement>(null);
@@ -836,7 +836,7 @@ function Player({
   );
 }
 
-function Media({ media }: { media: NonNullable<BankQuestion["media"]> }) {
+export function Media({ media }: { media: NonNullable<BankQuestion["media"]> }) {
   const t = useT();
   const [zoom, setZoom] = useState(false);
   const [failed, setFailed] = useState(false);
