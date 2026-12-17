@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-17",
+      "title": "Seri koroner BT anjiyografi ile kalsifik nodül gelişiminin izlenmesi",
+      "summary": "Rutin klinik takipte seri koroner BT anjiyografi (KBTA) yapılan 3 hastada, koroner lümene doğru çıkıntı yapan yeni gelişen veya büyüyen kalsifik lezyonlar saptandı ve bunlar ciddi darlık ya da total oklüzyona yol açtı. Tanı, koroner girişim sırasında optik koherens tomografi ile kalsifik nodül olarak doğrulandı. Lezyonların BT atenüasyonu hastalar arasında farklılık gösterse de seri KBTA, invaziv tanıdan önce lümene ilerleyici çıkıntıyı tutarlı biçimde gösterdi; yazarlar bunun kalsifik nodülün zamansal gelişimine dair nadir in vivo görüntüleme kanıtı olduğunu vurguluyor.",
+      "modality": "Kardiyak BT",
+      "source": "JACC: Case Reports · 16 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111955",
+      "titleEn": "Serial coronary CT angiography capturing the development of coronary calcified nodules",
+      "summaryEn": "In 3 patients undergoing serial coronary CT angiography (CCTA) during routine clinical follow-up, newly developed or enlarging calcified lesions protruding into the coronary lumen were seen, causing severe stenosis or total occlusion. The diagnosis of calcified nodule was confirmed by optical coherence tomography at the time of coronary intervention. Although CT attenuation of the lesions varied between patients, serial CCTA consistently showed progressive luminal protrusion before invasive diagnosis; the authors highlight this as rare in vivo imaging evidence of the temporal evolution of calcified nodules.",
+      "modalityEn": "Cardiac CT",
+      "sourceEn": "JACC: Case Reports · 16 December 2026"
+    },
+    {
       "date": "2026-12-16",
       "title": "Takayasu arteritinde sol ana koroner tutulumunun multimodalite görüntüleme ile tanı ve yönetimi",
       "summary": "Konvansiyonel risk faktörü olmayan 24 yaşındaki kadın hasta ilerleyici CCS sınıf IV angina ile başvurdu. Multimodalite görüntüleme (FDG-PET dahil) Takayasu arteriti ile uyumlu aktif büyük damar inflamasyonu ve kritik ostiyal sol ana koroner tutulumunu gösterdi. Önce prednizolon ve metotreksat ile inflamasyon baskılandı, ardından IVUS rehberliğinde sol ana koronere ilaç salınımlı stent uygulandı; takipte klinik düzelme ve inflamatuvar belirteçlerde belirgin azalma görüldü.",
