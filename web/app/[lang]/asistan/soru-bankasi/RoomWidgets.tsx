@@ -303,9 +303,16 @@ type FilterProps = {
   progress: Progress;
   apply: (f: Filters) => void;
 };
+function searchKey(value: string) {
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ı", "i").trim();
+}
+
 export function FilterPanel({ mode, initial, questions, categories, progress, apply }: FilterProps) {
   const t = useT(),
-    [f, set] = useState(initial);
+    [f, set] = useState(initial),
+    [query, setQuery] = useState("");
+  const term = searchKey(query);
+  const visible = Array.from(categories).filter(([topic]) => searchKey(topic).includes(term));
   const pool = selectPool(questions, mode, f, progress);
   const exam = mode === "exam",
     n = exam ? Math.min(pool.length, f.count) : pool.length;
@@ -317,13 +324,45 @@ export function FilterPanel({ mode, initial, questions, categories, progress, ap
   return (
     <>
       <div className="filters">
-        <h3>{t("Konu", "Topic")}</h3>
-        <div className="chips">
-          <button className="chip" aria-pressed={f.topics.length === 0} onClick={() => set({ ...f, topics: [] })}>
-            {t("Tümü", "All")}
-            <span>{questions.length}</span>
-          </button>
-          {Array.from(categories, ([s, k]) => (
+        <h3 className="topic-title">
+          {t("Konu", "Topic")}
+          {f.topics.length > 0 && (
+            <span>
+              {t(
+                f.topics.length + " konu seçili",
+                f.topics.length + (f.topics.length === 1 ? " topic" : " topics") + " selected",
+              )}
+            </span>
+          )}
+        </h3>
+        {categories.size > 8 && (
+          <input
+            className="topic-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.currentTarget.value)}
+            aria-label={t("Konu ara", "Search topics")}
+            placeholder={t("Konu ara…", "Search topics…")}
+            autoComplete="off"
+          />
+        )}
+        <div className="chips topic-list" key={term}>
+          {!term && (
+            <button
+              className="chip"
+              aria-pressed={f.topics.length === 0}
+              onClick={() => set({ ...f, topics: [] })}
+            >
+              {t("Tümü", "All")}
+              <span>{questions.length}</span>
+            </button>
+          )}
+          {term && !visible.length && (
+            <p role="status" className="muted">
+              {t("Eşleşen konu yok.", "No matching topics.")}
+            </p>
+          )}
+          {visible.map(([s, k]) => (
             <button key={s} className="chip" aria-pressed={f.topics.includes(s)} onClick={() => toggle(s)}>
               {s}
               <span>{k}</span>
@@ -364,7 +403,13 @@ export function FilterPanel({ mode, initial, questions, categories, progress, ap
           : t("Bu seçimle soru yok. Filtreleri değiştir.", "No questions match. Change the filters.")}
       </p>
       <div className="dialogactions">
-        <button className="secondary" onClick={() => set(defaults)}>
+        <button
+          className="secondary"
+          onClick={() => {
+            set(defaults);
+            setQuery("");
+          }}
+        >
           {t("Sıfırla", "Reset")}
         </button>
         <button className="primary" onClick={() => apply(f)} disabled={!n}>
@@ -397,7 +442,7 @@ export function TopicStats({
           "Your latest answer to each question counts. Bars show all questions by topic.",
         )}
       </p>
-      <div className="topicstats">
+      <div className="topicstats topic-scroll">
         {Array.from(categories, ([s, n]) => {
           const answered = questions.filter((q) => q.category === s && progress.q[q.id]),
             good = answered.filter((q) => progress.q[q.id].last === 1).length;

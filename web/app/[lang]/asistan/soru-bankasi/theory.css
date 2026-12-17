@@ -3138,3 +3138,71 @@ body:has(> main > .neu-room) > footer a:hover,
 .neu-room .identity input {
   font-size: 1rem;
 }
+
+.neu-room .topic-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.neu-room .topic-title span {
+  color: #c8bbf6;
+  font:
+    500 0.85rem RitimInter,
+    sans-serif;
+  letter-spacing: 0;
+}
+.neu-room input.topic-search {
+  padding: 10px 13px;
+  background: #080e2288;
+  border: 1px solid #bbcaff38;
+  border-radius: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+.neu-room input.topic-search:focus {
+  outline: 2px solid #b39aff;
+  outline-offset: 1px;
+}
+.neu-room .topic-list,
+.neu-room dialog .topic-scroll {
+  max-height: clamp(125px, 30dvh, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  margin-inline: -6px;
+  scrollbar-color: #7067a5 #131a32;
+  scrollbar-width: thin;
+  align-content: flex-start;
+}
+.neu-room dialog .topic-scroll {
+  max-height: 42dvh;
+}
+.neu-room .topic-list .chip {
+  text-align: left;
+  min-height: 40px;
+}
+.neu-room .topic-list .chip span {
+  margin-left: auto;
+}
+.neu-room .map button:nth-child(n + 1000) {
+  font-size: 0.76rem;
+}
+@media (max-height: 780px) {
+  .neu-room .topic-list {
+    max-height: clamp(122px, 22dvh, 172px);
+  }
+  .neu-room dialog .filters h3,
+  .neu-room .filters .wrong-switch,
+  .neu-room dialog:has(.filters) .dialogactions,
+  .neu-room dialog:has(.filters) .note {
+    margin-top: 12px;
+  }
+  .neu-room dialog:has(.filters) .modalhead {
+    margin-bottom: 10px;
+  }
+  .neu-room dialog:has(.filters) .note {
+    padding: 9px 12px;
+  }
+}

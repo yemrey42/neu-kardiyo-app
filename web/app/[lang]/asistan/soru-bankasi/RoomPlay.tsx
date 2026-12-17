@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useRef, useEffectEvent } from "react";
+import { memo, useMemo, useEffect, useState, useRef, useEffectEvent } from "react";
 import { ShareButton } from "@/components/ShareButton";
 import type { Leader } from "@/components/StreakLeaders";
 import { useLang, useT } from "@/lib/useLang";
@@ -41,6 +41,32 @@ type Props = {
   expire: () => void;
   tick: () => void;
 };
+// Keep the full question grid stable while only the countdown changes.
+const ExamMap = memo(function ExamMap({ r, move }: Pick<Props, "r" | "move">) {
+  const t = useT();
+  return (
+    <div className="panel map">
+      <h2>{t("Soru haritası", "Question map")}</h2>
+      <div>
+        {r.qs.map((q, j) => {
+          const flagged = r.flags.has(j);
+          const state = j === r.index ? "current" : r.answers[j] ? "chosen" : "";
+          return (
+            <button
+              key={q.id}
+              onClick={() => move(j)}
+              aria-current={r.index === j ? "step" : undefined}
+              aria-label={t("Soru ", "Question ") + (j + 1) + (flagged ? t(" işaretli", " flagged") : "")}
+              className={state + (flagged ? " starred" : "")}
+            >
+              {j + 1}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+});
 export function RoomPlay({ r, best, answer, move, flag, next, end, expire, tick }: Props) {
   const t = useT(),
     names = useNames(),
@@ -51,8 +77,8 @@ export function RoomPlay({ r, best, answer, move, flag, next, end, expire, tick 
     streak = mode === "streak",
     show = !exam && !!a,
     ok = a === q.correct;
-  const { correct } = results(r),
-    answered = answers.filter(Boolean).length,
+  const { correct } = useMemo(() => results(r), [r]),
+    answered = useMemo(() => answers.filter(Boolean).length, [answers]),
     n = qs.length;
   const [now, setNow] = useState(Date.now);
   const remaining = deadline ? Math.max(0, deadline - now) : 0;
@@ -295,26 +321,7 @@ export function RoomPlay({ r, best, answer, move, flag, next, end, expire, tick 
               <b>{streak ? best : exam ? flags.size : answered + " / " + n}</b>
             </div>
           </div>
-          {exam && (
-            <div className="panel map">
-              <h2>{t("Soru haritası", "Question map")}</h2>
-              <div>
-                {qs.map((qq, j) => (
-                  <button
-                    key={qq.id}
-                    onClick={() => move(j)}
-                    aria-current={i === j ? "step" : undefined}
-                    aria-label={
-                      t("Soru ", "Question ") + (j + 1) + (flags.has(j) ? t(" işaretli", " flagged") : "")
-                    }
-                    className={state(j) + (flags.has(j) ? " starred" : "")}
-                  >
-                    {j + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+          {exam && <ExamMap r={r} move={move} />}
           <div className="keys">
             <div>
               <Icon name="key" />
