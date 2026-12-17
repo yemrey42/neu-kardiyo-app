@@ -2,6 +2,18 @@
   "cases": [
     {
       "date": "2026-12-17",
+      "title": "Sistemik inflamasyon ve tam kalp bloğu ile başvuran primer kardiyak epiteloid anjiyosarkom",
+      "summary": "37 yaşındaki erkek hasta 18 aydır gezici artralji, epigastrik ağrı, yüksek CRP ve NSAİİ ile steroide dirençli, kötüleşen mikrositer anemi ile izlenirken tam kalp bloğu gelişti. Görüntülemede interatriyal septum, atriyoventriküler oluk ve distal sirkumfleks arteri tutan büyük bir sol atriyal kitle saptandı; debulking cerrahisi ve epikardiyal pacemaker sonrası histoloji yüksek dereceli epiteloid anjiyosarkom olarak geldi. Ameliyat sonrası EF düştüğü için antrasiklinsiz gemsitabin-taksan kemoterapisi ve radyoterapi verildi; ekokardiyografi ve FDG-PET/BT'de kardiyak fonksiyon stabilken tam radyolojik yanıt görüldü.",
+      "modality": "Multimodalite",
+      "source": "JACC: Case Reports · 14 Aralık 2026",
+      "url": "https://doi.org/10.1016/j.jaccas.2026.111367",
+      "titleEn": "Primary cardiac epithelioid angiosarcoma presenting with systemic inflammation and complete heart block",
+      "summaryEn": "A 37-year-old man with 18 months of migratory arthralgia, epigastric pain, raised C-reactive protein and worsening microcytic anaemia refractory to NSAIDs and steroids developed complete heart block. Imaging showed a large left atrial mass involving the interatrial septum, atrioventricular groove and distal left circumflex artery; after debulking surgery with epicardial pacemaker implantation, histology showed high-grade epithelioid angiosarcoma. Because postoperative LVEF declined, he received anthracycline-free gemcitabine-taxane chemotherapy followed by radiotherapy; echocardiography and FDG-PET/CT showed complete radiological response with stable cardiac function.",
+      "modalityEn": "Multimodality",
+      "sourceEn": "JACC: Case Reports · 14 December 2026"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Seri koroner BT anjiyografi ile kalsifik nodül gelişiminin izlenmesi",
       "summary": "Rutin klinik takipte seri koroner BT anjiyografi (KBTA) yapılan 3 hastada, koroner lümene doğru çıkıntı yapan yeni gelişen veya büyüyen kalsifik lezyonlar saptandı ve bunlar ciddi darlık ya da total oklüzyona yol açtı. Tanı, koroner girişim sırasında optik koherens tomografi ile kalsifik nodül olarak doğrulandı. Lezyonların BT atenüasyonu hastalar arasında farklılık gösterse de seri KBTA, invaziv tanıdan önce lümene ilerleyici çıkıntıyı tutarlı biçimde gösterdi; yazarlar bunun kalsifik nodülün zamansal gelişimine dair nadir in vivo görüntüleme kanıtı olduğunu vurguluyor.",
       "modality": "Kardiyak BT",
