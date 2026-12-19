@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="NEÜ Kardiyoloji Ekokardiyografi Odası. Aort darlığında LVOT çapı, LVOT VTI ve aort VTI ile efektif aort kapak alanını hesaplayın.">
+<meta name="description" content="NEÜ Kardiyoloji Eko Odası. Aort darlığında LVOT çapı, LVOT VTI ve aort VTI ile efektif aort kapak alanını hesaplayın.">
 <title>Aort kapağı · AVA ve protez değerlendirmesi · NEÜ Kardiyoloji</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c32035' d='M16 29C-12 11 7-4 16 7c9-11 28 4 0 22Z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M2 15h8l3-5 5 11 3-6h9'/%3E%3C/svg%3E">
 <style>
@@ -552,7 +552,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 <!--
-NEÜ Kardiyoloji, Ekokardiyografi Odası
+NEÜ Kardiyoloji, Eko Odası
 Kurulum için bu dosyayı sitenin statik dosya dizinine yükleyin.
 Bağlantı örneği
 <a href="/NEU-AVA.html">Aort kapağı · AVA ve protez değerlendirmesi</a>
@@ -902,7 +902,7 @@ body:has(#clinicalGuide[open]) {overflow:hidden}
       </svg>
       <span>NEÜ Kardiyoloji</span>
     </div>
-    <span class="section">Ekokardiyografi Odası</span>
+    <span class="section">Eko Odası</span>
     <div class="grow"></div>
     <button id="guide" class="light-btn" aria-label="Ölçüm rehberi"><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ic-book"/></svg><span>Ölçüm rehberi</span></button>
     <button id="fullscreen" class="plain square" title="Tam ekran" aria-label="Tam ekran"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ic-expand"/></svg></button>
@@ -1715,6 +1715,8 @@ window.valveLab=lab;
 })();</script><script>(() => {
   'use strict';
   const {groups, steps, panels, variants} = {"groups":{"as":["Aort · Darlık",["lvot","av","prosthesis"]],"ar":["Aort · Yetersizlik",["arpisa","arcw","sv"]],"ap":["Aort · Cerrahi protez",["apdiam","apcw","at"]]},"steps":{"lvot":["LVOT",["ld","lv"],"Çapı orta sistolde tek karede ölçün. PW VTI için sistolik zarfın tamamını izleyin."],"av":["Aort VTI",["avBeam","avD"],"En yüksek hızı veren tam zarfı seçin. Sinüs ritminde en az 3, düzensiz ritimde en az 5 uygun atımın ortalamasını alın."],"prosthesis":["Protez kapak",["ald","alv"],"Cerrahi protezin etiket boyutunu LVOT çapı olarak kullanmayın. Akım yolunu doğrudan ölçün."],"arpisa":["PISA",["arFlow","arZoom"],"Yarıçapı mm, aliasing hızını cm/sn olarak girin. Yarım küre biçimi bozuluyorsa PISA sonucu yanıltıcı olabilir."],"arcw":["AY Vmax / VTI",["arBeam","arD"],"PISA karesiyle aynı fazdaki hızı kullanın. Eksik zarftan kaçak hacmi hesaplamayın."],"sv":["İleri SV",["ld","lv"],"İleri atım hacmi = π × (LVOT çapı / 2)² × LVOT VTI. Çap ve VTI aynı anatomik düzeyi temsil etmelidir."],"apdiam":["LVOT",["ald","alv"],"Cerrahi protezin etiket boyutunu LVOT çapı olarak kullanmayın. Akım yolunu doğrudan ölçün."],"apcw":["Protez VTI",["apBeam","apD"],"Aort protezinde DVI = LVOT VTI / protez VTI. İki ölçüm için benzer kalp döngülerini seçin."],"at":["AT / ET",["atD","etD"],"İki süreyi aynı sistolik zarfta milisaniye olarak ölçün. AT ve ET’nin başlangıç noktası ortaktır."],"tavi":["TAVI · Standart",["tavDiam","tavVti"],"Stent girişinde ve yaprakçıklar düzeyinde iki ayrı hızlanma bölgesi olabilir. PW ile önce bu bölgeleri bulun."],"deep":["TAVI · Alternatif",["deepDiam","deepVti"],"Bu alternatifte stent içi hızlanma VTI ve EOA’yı yüksek gösterebilir. Dıştan dışa çapı stent içi VTI ile eşleştirmeyin."]},"panels":{"ld":["LVOT çapı","Parasternal uzun eksen · Orta sistol","Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün."],"lv":["LVOT VTI","Apikal beş boşluk · PW Doppler","3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin."],"avBeam":["CW hizası","Apikal beş boşluk · Sistol","Işını LVOT ve aort kapağından geçen ileri akıma paralel tutun. Gerekirse apikal üç boşluğu deneyin."],"avD":["Aort VTI ve Vmax","CW Doppler · Sistol","Yoğun sistolik zarfı baştan sona çizin. Vmax’ı tepeden, VTI ve ortalama gradiyenti aynı izden okuyun."],"ald":["LVOT çapı · İçten içe","PLAX · Orta sistol","Cerrahi protezin hemen altında, septum ile ön mitral yaprakçık arasındaki kan–doku sınırlarını işaretleyin."],"alv":["Protez altı LVOT VTI","Apikal beş boşluk · PW Doppler","Örnek hacmini protezin ventrikül tarafında, akım hızlanmadan hemen önce konumlandırın. Dar sistolik zarfı izleyin."],"arFlow":["Akım yakınsaması","Apikal beş boşluk · Erken diyastol","Aort tarafındaki yakınsamayı büyütün. Baz çizgisini ilk renk geçişi net bir yarım küre oluşturana kadar kaydırın."],"arZoom":["PISA yarıçapı ve aliasing hızı","Renkli Doppler · Aort tarafı","Orifisten ilk aliasing sınırına kadar ışın boyunca ölçün. Aynı karedeki aliasing hızını renk skalasından okuyun."],"arBeam":["AY jetinin yönü","Apikal beş boşluk · Diyastol","Aorttan LVOT’a dönen jeti renkli Doppler ile bulun. CW çizgisini jetin eksenine paralel tutun."],"arD":["AY Vmax ve VTI","CW Doppler · Diyastol","Erken diyastolik pik hızı okuyun. VTI için diyastolik zarfın tamamını izleyin."],"apBeam":["Protezden geçen akım","Apikal beş boşluk · Sistol","CW çizgisini protez jetine paralel tutun. Apikal ve sağ parasternal pencereleri karşılaştırın."],"apD":["Protez VTI ve Vmax","CW Doppler · Sistol","En yüksek hızın alındığı tam zarfı çizin. Vmax, VTI ve ortalama gradiyenti bu kayıttan alın."],"atD":["Akselerasyon zamanı (AT)","CW Doppler · Sistol","Sistolik akımın başlangıcından pik hıza kadar geçen süreyi yatay eksende ölçün."],"etD":["Ejeksiyon zamanı (ET)","CW Doppler · Sistol","Sistolik akımın başlangıcından zarfın baz çizgisine döndüğü ana kadar geçen süreyi ölçün."],"tavDiam":["Stent girişi · Dıştan dışa","PLAX · Orta sistol","Stentin sol ventriküle bakan ucunu büyütün. İki dış kenar arasını akıma dik ölçün."],"tavVti":["Stent öncesi LVOT VTI","Apikal beş boşluk · PW Doppler","PW örneğini stent girişinin hemen önüne, sol ventrikül tarafına yerleştirin. Laminer sistolik zarfı izleyin."],"deepDiam":["Derin TAVI · İçten içe","PLAX · Orta sistol","Derin yerleşimli, kendiliğinden genişleyen uygun protezlerde yaprakçıkların hemen altında stentin iç kenarları arasını ölçün."],"deepVti":["Stent içi VTI","Apikal beş boşluk · PW Doppler","Örneği stentin içinde, çapı ölçtüğünüz düzeyde ve yaprakçıklardaki hızlanmanın hemen önünde tutun."]},"variants":{"prosthesis":[["apdiam","Cerrahi (SAVR)"],["tavi","TAVI · Standart"],["deep","TAVI · Alternatif"]]}};
+  const books = {};
+  const scanByGroup = {};
   // Each teaching point travels with its diagram, even when a shortcut changes tabs.
 const addEchoTip = (() => {
   const {sources, tips} = {"sources":{"as":["EACVI/ASE 2017","Aort darlığının ekokardiyografik değerlendirmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017ValveStenosisGuideline.pdf"],"tte":["ASE 2019","Erişkinde kapsamlı transtorasik ekokardiyografi","https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf"],"pv":["ASE 2024","Protez kapak işlevinin kardiyovasküler görüntülemeyle değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731723005333.pdf"],"vr":["ASE 2017","Doğal kapak yetersizliklerinin değerlendirilmesi","https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf"]},"tips":{"ld":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","as",10],"lv":["Aort kapağından yaklaşık 5 mm uzakta, sol ventrikül tarafında başlayın. Spektrum genişse dar, laminer zarf görene kadar apekse doğru çekin.","tte",43,"as",9],"avBeam":["Sağ parasternal pencereden de kayıt alın. En yüksek hızı aldığınız pencereyi sonraki kontroller için not edin.","as",4],"avD":["Tepeyi yoğun sinyalin dış kenarından alın. Zarfın dışındaki ince, soluk çizgileri ölçüme katmayın.","as",7],"ald":["Çapın ölçüldüğü nokta ile PW Doppler VTI’nın alındığı nokta birebir aynı anatomik düzlemde olmalıdır.","pv",8],"alv":["Protez girişindeki hızlanmayı örneklerseniz DVI ve EOA yüksek, fazla apekse çekerseniz düşük çıkar.","pv",18],"arFlow":["Erken diyastolde jeti durdurun. Apikal kesitte yakınsama seçilemiyorsa parasternal uzun ekseni deneyin.","vr",34],"arZoom":["Kapak kalsifikasyonu orifisi gölgeliyorsa sağ parasternal pencereyi deneyin. İlk renk sınırı netleşmeden yarıçapı ölçmeyin.","vr",34],"arBeam":["Eksantrik kaçakta jet LVOT ekseninden sapabilir. Prob açısını, renkli jetin çıkış yönünde en net diyastolik zarfı bulana kadar değiştirin.","tte",44],"arD":["Erken pik silikse hizayı yeniden ayarlayın. Diyastolün yalnızca en parlak bölümünü çizmek VTI’yi düşük gösterir.","vr",35],"apBeam":["Çift yaprakçıklı mekanik protezde dar merkezî orifis daha hızlı bir jet üretebilir. Yüksek hızı DVI ve AT ile birlikte değerlendirin.","pv",7],"apD":["Apikal kayıt zayıfsa sağ parasternal ve suprasternal pencereleri de tarayın. Varsa küçük bir Pedoff probu kullanın.","tte",44],"atD":["Yuvarlak bir zarfta en yüksek noktayı seçmek için zaman ölçeğini genişletin. Açılış klikini akım başlangıcına katmayın.","pv",16],"etD":["Bitiş işaretini ileri akımın sıfırlandığı noktaya koyun. Kapanış klikinin ucuna kadar uzatmak AT/ET oranını düşürür.","pv",18],"tavDiam":["Standart TAVI yönteminde metal çerçeve çapa dahildir. Girişin iki kenarını aynı kesitte görün ve çapı eğik ölçmeyin.","pv",7],"tavVti":["Çap ve PW VTI aynı giriş düzeyini temsil etmelidir. Stentin içine ilerlerseniz hızlanma nedeniyle atım hacmi yüksek çıkabilir.","pv",7],"deepDiam":["Bu seçeneği stentin alt ucu septum ve ön mitral yaprakçıktan uzaksa düşünün. Çerçeve kalınlığını çapa katmayın.","pv",7],"deepVti":["İçten içe çapı aynı düzeydeki stent içi PW kaydıyla eşleştirin. Spektrum hızlanmayla genişliyorsa bu eşleşme güvenilir olmaz.","pv",7]}};
@@ -1774,6 +1776,11 @@ const withEchoECG = (() => {
   assign('lvES rvES','Sistol sonu',211);
   assign('tapBeam','Sistol',116,211);
   assign('hvGate','S dalgası',124,211);
+  assign('gRVES','Sistol sonu',211);
+  assign('gRVED linear gRoot effusion','Diyastol sonu',116);
+  assign('tracking','Sistol',116,211);
+  assign('gTDI','Erken diyastol',224,271);
+  assign('gVenousGate','Diyastol',216,330);
   const spectra={};
   function trace(ids,label,a,b,beats) {
     for(const id of ids.split(' ')) spectra[id]={label,a,b,beats};
@@ -1789,6 +1796,9 @@ const withEchoECG = (() => {
   trace('branchD','Diyastol',134,245,[[42,131],[274,363]]);
   trace('tapD','Sistol',52,138,[[52,138],[268,354],[484,570]]);
   trace('vspec pspec','Sistol',57,181,[[43,181],[293,431]]);
+  trace('gInflow','Diyastol',72,262,[[-38,56],[265,359]]);
+  trace('hcmJet','Sistol',59,223,[[49,226],[313,490]]);
+  trace('gVenousPW','Diyastol',145,264,[[36,141],[266,371]]);
   const staticBeats=[[116,211],[337,432]];
 
   // Horizontal coordinates of the actual measurement remain independent of the
@@ -1863,8 +1873,8 @@ const withEchoECG = (() => {
 
   // Canvas geometry, calipers and speckle match the shunt guide. All coordinates are schematic.
 const echoCache=new Map();
-function drawPlate(canvas,key,marked){
- withEchoECG(canvas,key,marked,drawValveScan)
+function drawPlate(canvas,key,marked,scan=drawValveScan){
+ withEchoECG(canvas,key,marked,scan)
 }
 function drawValveScan(c,key,marked){
  const W=520,H=372,scale=2;
@@ -2558,7 +2568,7 @@ function drawValveScan(c,key,marked){
  }
 
  function volumes(){
-  const right=key.startsWith('rv'),ed=key.endsWith('ED');
+  const right=key.startsWith('rv')||key.startsWith('gRV'),ed=key.endsWith('ED');
   const lv=ed?'M256 235Q241 157 253 85Q275 49 295 80Q359 161 387 233':
     'M269 207Q258 133 266 90Q280 69 294 95Q333 149 351 205';
   const rv=ed?'M114 226Q152 129 249 73Q275 55 271 129L257 227':
@@ -2594,7 +2604,7 @@ function drawValveScan(c,key,marked){
     valve(ed?'M256 237L277 200M385 235L342 199':'M269 208Q311 190 351 205',3)
    }
   },null,()=>{if(!right)biplane(false)});
-  header(right?'3B · RV kesiti':'A4C',ed?'Diyastol sonu':'Sistol sonu');
+  header(key.startsWith('gRV')?'RV odaklı A4C':right?'3B · RV kesiti':'A4C',ed?'Diyastol sonu':'Sistol sonu');
   if(!marked)return;
   if(!right)biplane(true);
   measure(centre+'Z');txt(right?'RV':'LV',right?223:ed?303:294,ed?170:158,gold,18);
@@ -2607,7 +2617,7 @@ function drawValveScan(c,key,marked){
   }
  }
  function subcostal(){
-  const hv=key==='hvGate',insp=key==='cavaInsp';
+  const hv=key==='hvGate'||key==='gVenousGate',insp=key==='cavaInsp';
   const top=insp?199:174,bottom=insp?226:247;
   base(key,()=>{
    path('M19 88Q246 -5 475 51L512 181Q394 191 343 230L18 271Z',shade(83),shade(129),5);
@@ -2689,6 +2699,86 @@ function drawValveScan(c,key,marked){
   txt('LPA',367,274);txt('RPA',224,255);txt('Ana PA',319,180);txt('Ao',204,144);
   pin('Bifürkasyon',30,310,322,255,white,true)
  }
+ // Additional adult modules use the same scan texture, ECG and caliper convention.
+ if(key==='linear'||key==='effusion'){
+  const fluid=key==='effusion';
+  base(key,()=>{
+   myocardium('M0 93Q148 21 330 46L520 98V284Q358 346 206 320L0 306Z');
+   cavity('M30 69L392 35L296 113L5 155Z');
+   cavity('M20 182L296 141L430 101L473 158L304 189Q246 200 217 249L30 277Z',4);
+   cavity('M236 259Q273 207 308 202L478 173L481 308L298 323Z');
+   valve('M296 141Q312 166 338 158L304 189M339 158L346 176');
+   valve('M292 195L223 216M220 248L204 237');
+   stroke('M69 303L219 280',shade(211),5);
+   if(fluid){cavity('M72 307L220 285Q244 302 252 317L90 344Z');stroke('M82 345L250 318',shade(239),5)}
+  });
+  header('PLAX','2B');if(!marked)return;
+  txt('LV',124,218);txt('RV',250,92);txt('LA',324,253);
+  if(fluid){cal(184,289,189,326);pin('Sıvı',55,295,180,310,gold,true)}
+  else{
+   cal(170,132,174,159);cal(174,159,189,253,mint);cal(189,253,194,284);
+   pin('IVSd',35,109,169,146,gold,true);pin('LVIDd',37,180,181,205,mint,true);
+   pin('PWd',42,286,190,266,gold,true)
+  }
+  return
+ }
+ if(key==='gRoot'){
+  base(key,()=>{
+   myocardium('M0 72L510 33V307L0 353Z');
+   cavity('M59 72L354 43L330 83L52 130Z');
+   cavity('M20 163L165 144Q205 93 267 126L484 99L491 171L278 198Q228 251 179 220L22 318Z',4);
+   cavity('M165 270Q213 252 277 217L510 183V355L254 342Z');
+   valve('M165 144Q200 172 231 170Q196 188 179 220M231 170L249 207');
+  });header('PLAX · Aort','2B');if(!marked)return;
+  cal(214,114,229,226);cal(265,124,276,196,mint);cal(353,113,363,185);
+  pin('Sinüs',40,150,213,144,gold,true);pin('STJ',292,60,268,124,mint);pin('Çıkan aort',487,220,365,187);
+  txt('LVOT',140,195);txt('LA',312,276);return
+ }
+ if(key==='tracking'||key==='gTDI'){
+  base(key,()=>apical(false));header('A4C',key==='tracking'?'Strain':'Doku Doppleri');
+  if(!marked)return;
+  txt('LV',305,176);txt('RV',185,177);txt('LA',328,302);
+  if(key==='tracking'){
+   measure('M247 233Q232 151 245 79Q274 36 304 76Q373 162 397 233',gold,3);
+   for(const [x,y] of [[247,233],[242,153],[245,79],[276,59],[304,76],[363,156],[397,233]])dot(x,y,mint);
+   pin('Apeks',480,69,280,59);pin('Septum',43,132,240,144,gold,true);
+  }else{
+   for(const [x,y] of [[239,234],[397,236]]){
+    guide('M260 4L'+x+' '+y,mint);stroke('M'+(x-10)+' '+(y-7)+'h20m-20 14h20',gold,4);
+   }
+   pin('Septal e′',36,259,237,236,gold,true);pin('Lateral e′',493,271,397,237)
+  }
+  return
+ }
+ if(key==='gInflow'){
+  grid(295);
+  const early=t=>-190*Math.sin(Math.PI*t**.56)**1.75,late=t=>-103*Math.sin(Math.PI*t)**1.5;
+  wave(295,72,190,early,true);wave(295,200,262,late,true);wave(295,376,494,early,true,true);
+  header('Mitral akım','PW');
+  if(marked){dot(106,105);dot(231,192);txt('E',106,78,gold,21);txt('A',231,164,gold,21)}
+  return
+ }
+ if(key==='gVenousPW'){
+  const z=176;
+  grid(z);header('Hepatik ven · PW','Ekspirasyon');
+  for(const x of [44,274]){
+   wave(z,x,x+94,t=>96*Math.sin(Math.PI*t)**.93,true);
+   const d=wave(z,x+101,x+155,t=>112*Math.sin(Math.PI*t)**.88,true);
+   const rev=wave(z,x+156,x+220,t=>-99*Math.sin(Math.PI*t)**.89,true);
+   if(x===44&&marked){
+    measure(d.curve,mint);dot(...d.peak,mint);txt('D · İleri',172,319,mint,17);
+    measure(rev.curve,gold);dot(...rev.peak);txt('D · Ters',232,52,gold,17);
+    txt('S',91,301,white,16)
+   }
+  }
+  return
+ }
+ if(key==='hcmJet'){
+  grid(87);const shape=t=>211*Math.sin(Math.PI*t**3.1)**.95;
+  wave(87,59,223,shape);wave(87,323,487,shape,false,true);header('LVOT','CW');
+  if(marked){dot(190,298);pin('Geç pik',308,297,190,298)}
+  return
+ }
  if(['ld','lv'].includes(key))lvot();
  else if(['ald','alv','tavDiam','tavVti','deepDiam','deepVti'].includes(key))prostheticLVOT();
  else if(['avBeam','apBeam','arFlow','arBeam'].includes(key))aorticScan();
@@ -2697,8 +2787,8 @@ function drawValveScan(c,key,marked){
  else if(['arZoom','mrZoom','trZoom','trNeck','trPlane'].includes(key))zoomScan();
  else if(key==='trArea')venaArea();
  else if(key==='mLong'||key==='mShort')mitralArea();
- else if(['lvED','lvES','rvED','rvES'].includes(key))volumes();
- else if(['cavaExp','cavaInsp','hvGate'].includes(key))subcostal();
+ else if(['lvED','lvES','rvED','rvES','gRVED','gRVES'].includes(key))volumes();
+ else if(['cavaExp','cavaInsp','hvGate','gVenousGate'].includes(key))subcostal();
  else if(['prBeam','pvBeam','ppBeam','pvGate','ppGate'].includes(key))pulmonaryFlow();
  else if(['prJet','prWall','prNeck','prRing'].includes(key))pulmonarySize();
  else if(key==='paGate')pulmonaryBranch();
@@ -2731,18 +2821,25 @@ function drawValveScan(c,key,marked){
   const tabs = find('.egTabs'), marks = find('#egMarks'), pair = find('.egImages');
   const methods = find('.egVariants');
   let keys = [], marked = true, groupName = '';
-  // Browse all four tricuspid sections without changing the underlying case or form.
+  // Keep guide navigation separate from the underlying calculator and its inputs.
   const sections = new Map();
-  if (groups.ts) {
-    dialog.classList.add('egTricuspid');
+  let activeBook, activeGroup;
+  function prepareBook(group) {
+    const book = Object.values(books).find(item => Object.hasOwn(item.sections,group));
+    if (!book || activeBook === book) return;
+    activeBook = book;
+    sections.clear();
+    find('.egSections')?.remove();
+    dialog.classList.add('egCatalog');
     dialog.setAttribute('aria-labelledby','clinicalTitle');
-    find('#clinicalTitle').textContent = 'Triküspit ölçüm rehberi';
+    find('#clinicalTitle').textContent = book.label + ' ölçüm rehberi';
     find('#egContext').hidden = true;
+    if (Object.keys(book.sections).length === 1) return;
     const nav = document.createElement('div');
     nav.className = 'egSections';
     nav.setAttribute('role','group');
-    nav.setAttribute('aria-label','Triküspit ölçüm bölümleri');
-    for (const [id,label] of Object.entries({ts:'Darlık',tr:'Yetersizlik',rv:'Sağ kalp',tp:'Protez'})) {
+    nav.setAttribute('aria-label',book.label + ' ölçüm bölümleri');
+    for (const [id,label] of Object.entries(book.sections)) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -2757,7 +2854,7 @@ function drawValveScan(c,key,marked){
   // On narrow screens, start on the relevant image of a stacked pair.
   const aliases = {pw:'lvot', appw:'apdiam', trNeck:'pisa', trD:'trcw', tapD:'tapse', hvD:'hv', trArea:'vca'};
   function paint(){
-    for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked);
+    for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked,scanByGroup[activeGroup]);
     marks.setAttribute('aria-pressed',String(marked));
     marks.textContent = marked ? 'İşaretleri gizle' : 'İşaretleri göster';
   }
@@ -2825,15 +2922,25 @@ function drawValveScan(c,key,marked){
     if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   };
   window.echoGuide = {
+    drawPlate,
+    title(region) {
+      return books[region].label + ' ölçüm rehberi';
+    },
+    openRegion(region) {
+      const book = books[region];
+      if (book) this.open(book.start,book.first);
+    },
     open(group, first) {
       if (!groups[group]) return;
+      prepareBook(group);
+      activeGroup = group;
       const [name, choices] = groups[group];
       keys = choices;
       const switching = dialog.open && sections.has(group);
       if (!switching) marked = true;
       groupName = name;
       for (const [id,button] of sections) button.setAttribute('aria-pressed',String(id===group));
-      if (sections.has(group)) tabs.setAttribute('aria-label',name+' ölçümleri');
+      if (activeBook) tabs.setAttribute('aria-label',name+' ölçümleri');
       tabs.replaceChildren(...keys.map(key => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -3599,7 +3706,7 @@ if(startValve==='ay')showAR();
 </script>
 
 <dialog id="installTips" aria-labelledby="installTitle">
-  <div class="popHead"><h2 id="installTitle">Ekokardiyografi Odası’na ekleme</h2>
+  <div class="popHead"><h2 id="installTitle">Eko Odası’na ekleme</h2>
     <button type="button" class="square plain" id="closeTips" aria-label="Kapat"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ic-close"/></svg></button>
   </div>
   <div class="install-help">

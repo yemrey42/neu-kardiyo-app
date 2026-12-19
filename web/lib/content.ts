@@ -21,7 +21,7 @@ export const news: NewsItem[] = [
     date: "2026-12-16",
     summary: "Aort, mitral, triküspit ve pulmoner kapak ile şantların 3B anatomisi ve yeni ekokardiyografi hesaplayıcıları Eko Odası'nda.",
     body:
-      "Ekokardiyografi Odası'na iki yeni bölüm ekledik. \"3B Kalp\" bölümünde aort, mitral, triküspit ve pulmoner kapakların ve şantların anatomisini üç boyutlu modeller üzerinde döndürerek inceleyebilir; aort, mitral ve şant için hesaplamaları adım adım yapabilirsiniz. \"Eko Hesaplayıcıları\" bölümünde ise güncel ASE/EACVI kılavuzlarına dayanan, günlük pratikte sık kullandığımız ölçüm ve hesaplamaları bir arada bulabilirsiniz. Geri bildirimlerinizi bekliyoruz.",
+      "Eko Odası'na iki yeni bölüm ekledik. \"3B Kalp\" bölümünde aort, mitral, triküspit ve pulmoner kapakların ve şantların anatomisini üç boyutlu modeller üzerinde döndürerek inceleyebilir; aort, mitral ve şant için hesaplamaları adım adım yapabilirsiniz. \"Eko Hesaplayıcıları\" bölümünde ise güncel ASE/EACVI kılavuzlarına dayanan, günlük pratikte sık kullandığımız ölçüm ve hesaplamaları bir arada bulabilirsiniz. Geri bildirimlerinizi bekliyoruz.",
     titleEn: "3D valve visuals and calculation tools added to the Echo Lab",
     summaryEn: "3D anatomy of the aortic, mitral, tricuspid and pulmonary valves and shunts, plus new echocardiography calculators, now in the Echo Lab.",
     bodyEn:
@@ -105,6 +105,7 @@ export const educationTools: EducationTool[] = [
     kind: "Simülasyon",
     desc: "Sağ ve sol kalp kateterizasyonu: kateter pozisyonuna göre basınç dalgaları ve EKG.",
     file: "/simulasyon/kateterizasyon.html",
+    fileEn: "/simulasyon/kateterizasyon-en.html",
     titleEn: "Catheterisation Simulation",
     kindEn: "Simulation",
     descEn: "Right and left heart catheterisation: pressure waveforms and ECG by catheter position.",
@@ -126,13 +127,14 @@ export const educationTools: EducationTool[] = [
     kind: "Hesaplayıcı",
     desc: "Fick / termodilüsyon debi, dirençler, şant ve kapak alanı; değerler kalp çizimi üzerinde.",
     file: "/simulasyon/hemodinami.html",
+    fileEn: "/simulasyon/hemodinami-en.html",
     titleEn: "Catheter Haemodynamics Calculator",
     kindEn: "Calculator",
     descEn: "Fick / thermodilution cardiac output, resistances, shunt and valve area, shown on a heart diagram.",
   },
 ];
 
-// Ekokardiyografi Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html).
+// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html).
 export const imagingModules: EducationTool[] = [
   {
     slug: "eko-raporlama-artefakt",

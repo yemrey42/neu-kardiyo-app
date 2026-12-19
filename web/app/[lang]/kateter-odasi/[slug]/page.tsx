@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/LocalLink";
 import { notFound } from "next/navigation";
 import { educationTools } from "@/lib/content";
-import { SimFrame } from "./SimFrame";
+import { ToolFrame } from "@/components/ToolFrame";
 import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
 
@@ -33,7 +33,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
       </div>
-      <SimFrame src={file} title={pick(lang, tool.title, tool.titleEn)} />
+      <ToolFrame src={file} title={pick(lang, tool.title, tool.titleEn)} />
     </div>
   );
 }

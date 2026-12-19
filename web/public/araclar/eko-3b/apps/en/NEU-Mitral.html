@@ -519,7 +519,7 @@ body:has(#clinicalGuide[open]) {overflow:hidden}
       </svg>
       <span>NEU Cardiology</span>
     </div>
-    <span class="section">Echocardiography Room</span>
+    <span class="section">Echo Room</span>
     <button id="reference">Measurement guide</button></div></header>
 <div class="wrap"><div class="intro echoIntro"><div><h1>Mitral valve</h1><p>Valve area, regurgitation and prosthesis Doppler</p></div><div class="echoModes" role="group" aria-label="Working mode"><button id="sim" aria-pressed="true">3D view</button><button id="quick" aria-pressed="false">Quick calc</button></div></div><div class="echoNav"><nav class="echoTabs" aria-label="Review"></nav><button id="normal" type="button">Prosthesis normal values</button></div>
 <div class="tools"><label><select id="cases" aria-label="Example case"></select></label><div class="actions"><button id="clear">Empty form</button><button id="reset">↺ Reset</button><button id="copy">Copy result</button></div></div>
@@ -1166,6 +1166,8 @@ window.valveLab=lab;
 })();</script><script>(() => {
   'use strict';
   const {groups, steps, panels, variants} = {"groups":{"ms":["Mitral · Stenosis",["plan","pht","mcw","lvot"]],"mr":["Mitral · Regurgitation",["mrpisa","mrcw","simpson"]],"mp":["Mitral · Surgical prosthesis",["mpcw","mppht","lvot"]]},"steps":{"plan":["Planimetry",["mLong","mShort"],"On the frame showing maximal diastolic opening, measure the narrowest anatomical orifice at the leaflet tips."],"pht":["PHT",["mIn","mHalf"],"If E and A merge, PHT may be unreliable. Use planimetry for area immediately after balloon valvuloplasty."],"mcw":["Mitral VTI",["mIn","mD"],"Take mean gradient and VTI from the same envelope. Record heart rate and rhythm."],"lvot":["LVOT",["ld","lv"],"Measure the diameter in mid-systole on a single frame. Trace the entire systolic envelope for PW VTI."],"mrpisa":["PISA",["mrFlow","mrZoom"],"PISA radius and aliasing velocity come from the same frame. Error can increase with eccentric, multiple or late systolic jets."],"mrcw":["MR Vmax / VTI",["mrBeam","mrD"],"Use the velocity from the same phase as PISA. Regurgitant volume needs the whole systolic envelope."],"simpson":["LV total SV",["lvED","lvES"],"Total LV stroke volume by biplane Simpson = LVEDV − LVESV. Do not foreshorten the apex in either view."],"mpcw":["Prosthesis VTI",["mpIn","mpD"],"For a mitral prosthesis, DVI = prosthesis VTI / LVOT VTI. Take the heart rate from the same recording."],"mppht":["PHT",["mpIn","mHalf"],"For a mitral prosthesis, calculate the effective orifice area with the continuity equation. The 220/PHT formula does not apply to prostheses."]},"panels":{"mLong":["Section level","Parasternal long axis · Diastole","Choose the frame with maximal diastolic leaflet opening. Set the short axis at the tips, perpendicular to inflow."],"mShort":["Mitral valve area","Parasternal short axis · Planimetry","Trace the inner edge of the orifice along the blood–tissue interface. Avoid an oblique cut. Enter the area in cm²."],"mIn":["Mitral inflow","Apical four-chamber · Diastole","Align the CW line parallel to mitral flow from the left atrium into the left ventricle."],"mHalf":["Pressure half-time","CW Doppler · E wave","Follow the dense edge of the descending slope. Measure in ms the time for peak E velocity to fall to E/√2."],"mD":["Mitral VTI and mean ΔP","CW Doppler · Diastole","Trace the dense envelope from the onset of the E wave to the end of diastolic flow. Include the A wave if present."],"ld":["LVOT diameter","Parasternal long axis · Mid-systole","In mid-systole with the aortic valve open, zoom on the LVOT. Measure inner edge to inner edge between the septum and the anterior mitral leaflet, perpendicular to flow."],"lv":["LVOT VTI","Apical five-chamber · PW Doppler","Place a 3–5 mm PW sample volume in the centre of the LVOT. For VTI, trace the middle of the dense band throughout systole."],"mrFlow":["Flow convergence","Apical four-chamber · Systole","Zoom on the left ventricular side of the mitral regurgitant orifice. Shift the baseline until the hemisphere is clear."],"mrZoom":["PISA radius and aliasing velocity","Colour Doppler · Left ventricular side","Measure along the beam from the orifice to the first aliasing boundary. Read the aliasing velocity from the scale on the same frame and enter its absolute value."],"mrBeam":["MR jet direction","Apical four-chamber · Systole","Find the jet directed into the left atrium with colour Doppler. Keep the CW line parallel to the long axis of the jet."],"mrD":["MR Vmax and VTI","CW Doppler · Systole","Measure the peak velocity of the dense jet envelope. For VTI, trace the whole envelope from the start to the end of regurgitation."],"lvED":["LV end-diastolic volume","Apical four- and two-chamber · Simpson","Choose the first frame after mitral closure or the frame where the LV is largest. In both views, trace the endocardium from the annulus to the apex and to the opposite annulus."],"lvES":["LV end-systolic volume","Apical four- and two-chamber · Simpson","Trace the same borders on the first frame after aortic closure or where the LV is smallest. Read the biplane volume in both phases."],"mpIn":["Mitral prosthesis flow","Apical four-chamber · Diastole","Keep the CW line parallel to diastolic flow through the prosthesis. Confirm direction with colour Doppler."],"mpD":["Prosthesis VTI and mean ΔP","CW Doppler · Diastole","Mark the peak E velocity. Trace the whole diastolic envelope to obtain VTI and mean gradient."]},"variants":{}};
+  const books = {};
+  const scanByGroup = {};
   // Each teaching point travels with its diagram, even when a shortcut changes tabs.
 const addEchoTip = (() => {
   const {sources, tips} = {"sources":{"ms":["ASE 2023","Assessment of rheumatic heart disease","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731722005211.pdf"],"as":["EACVI/ASE 2017","Echocardiographic assessment of aortic stenosis","https://www.asecho.org/wp-content/uploads/2025/04/2017ValveStenosisGuideline.pdf"],"tte":["ASE 2019","Comprehensive transthoracic echocardiography in adults","https://www.asecho.org/wp-content/uploads/2025/07/Guidelines-for-Performing-a-Comprehensive-Transthoracic-Echocardiographic-Examination-in-Adults.pdf"],"vr":["ASE 2017","Evaluation of native valvular regurgitation","https://www.asecho.org/wp-content/uploads/2025/04/2017VavularRegurgitationGuideline.pdf"],"pv":["ASE 2024","Evaluation of prosthetic valve function with cardiovascular imaging","https://www.asecho.org/wp-content/uploads/2025/04/PIIS0894731723005333.pdf"]},"tips":{"mLong":["Scan from the chordae towards the valve base. If you cannot see the tips in one plane, check alignment with 3D multiplanar reconstruction.","ms",8],"mShort":["Zoom on the leaflet tips. Excess gain thickens the edges and underestimates valve area.","ms",8],"mIn":["Look for the densest diastolic envelope in the apical view. Coexisting mitral regurgitation can raise inflow velocity and gradient.","ms",6],"mHalf":["If the descending slope has two slopes, extend the slower mid-diastolic slope. Following the steep initial part shortens PHT.","ms",11],"mD":["Record the heart rate from the beats you measure. In tachycardia, diastole shortens and mean gradient can rise.","ms",6],"ld":["The point where the diameter is measured and the point where PW Doppler VTI is recorded must be at exactly the same anatomical level.","as",10],"lv":["Start about 5 mm from the aortic valve on the left ventricular side. If the spectrum is broad, pull towards the apex until you see a narrow, laminar envelope.","tte",43,"as",9],"mrFlow":["Lower the aliasing velocity to 30–40 cm/s at first. Choose the frame where the hemisphere is clearest on the left ventricular side.","vr",23],"mrZoom":["Toggle colour to confirm the orifice location. A small error in the radius grows in the result because it is squared.","vr",10],"mrBeam":["Compare the apical four-, two- and three-chamber views. Follow the exit direction of a wall-hugging jet from the orifice.","tte",43],"mrD":["In late systolic regurgitation, trace only the interval during which the jet lasts. A single peak frame may not represent all of systole.","vr",8],"lvED":["The annulus–apex lengths in A4C and A2C should differ by less than 10%. If the difference is larger, reacquire the shorter view.","tte",32],"lvES":["Run the line along the compact myocardial border. Keep papillary muscles and trabeculae inside the cavity.","tte",32],"mpIn":["When you see a high inflow velocity across a prosthesis, also look for regurgitation. Significant mitral regurgitation can increase gradient and DVI.","pv",23],"mpD":["Record the heart rate at the time of measurement. When diastole shortens, the mean gradient across the same prosthesis can rise.","pv",6]}};
@@ -1225,6 +1227,11 @@ const withEchoECG = (() => {
   assign('lvES rvES','End-systole',211);
   assign('tapBeam','Systole',116,211);
   assign('hvGate','S wave',124,211);
+  assign('gRVES','End-systole',211);
+  assign('gRVED linear gRoot effusion','End-diastole',116);
+  assign('tracking','Systole',116,211);
+  assign('gTDI','Early diastole',224,271);
+  assign('gVenousGate','Diastole',216,330);
   const spectra={};
   function trace(ids,label,a,b,beats) {
     for(const id of ids.split(' ')) spectra[id]={label,a,b,beats};
@@ -1240,6 +1247,9 @@ const withEchoECG = (() => {
   trace('branchD','Diastole',134,245,[[42,131],[274,363]]);
   trace('tapD','Systole',52,138,[[52,138],[268,354],[484,570]]);
   trace('vspec pspec','Systole',57,181,[[43,181],[293,431]]);
+  trace('gInflow','Diastole',72,262,[[-38,56],[265,359]]);
+  trace('hcmJet','Systole',59,223,[[49,226],[313,490]]);
+  trace('gVenousPW','Diastole',145,264,[[36,141],[266,371]]);
   const staticBeats=[[116,211],[337,432]];
 
   // Horizontal coordinates of the actual measurement remain independent of the
@@ -1314,8 +1324,8 @@ const withEchoECG = (() => {
 
   // Canvas geometry, calipers and speckle match the shunt guide. All coordinates are schematic.
 const echoCache=new Map();
-function drawPlate(canvas,key,marked){
- withEchoECG(canvas,key,marked,drawValveScan)
+function drawPlate(canvas,key,marked,scan=drawValveScan){
+ withEchoECG(canvas,key,marked,scan)
 }
 function drawValveScan(c,key,marked){
  const W=520,H=372,scale=2;
@@ -1541,7 +1551,7 @@ function drawValveScan(c,key,marked){
   const {curve,peak:[xp,yp]}=wave(zero,offset,offset+len,fn);
   wave(zero,315,315+len,fn,false,true);
   if(!marked)return;
-  path(curve+'Z','#ffda691a');measure(curve);dot(xp,yp);txt('Pik E',xp,yp-22,gold,17);
+  path(curve+'Z','#ffda691a');measure(curve);dot(xp,yp);txt('Peak E',xp,yp-22,gold,17);
   txt('A',offset+.84*len,zero+fn(.84)-22,gold,16);
   pin('VTI',285,125,147,zero+fn((147-offset)/len))
  }
@@ -1560,7 +1570,7 @@ function drawValveScan(c,key,marked){
   measure('M'+peakX+' '+y1+'L'+(peakX+dec)+' '+zero,gold,2.5);
   cal(peakX,324,x2,324);txt('PHT',(peakX+x2)/2,351,gold,17);
   dot(peakX,y1);dot(x2,y2,mint);
-  txt(pr?'Peak velocity':'Pik E',peakX,73,gold,17);
+  txt(pr?'Peak velocity':'Peak E',peakX,73,gold,17);
   txt(pr?'Vmax / √2':'E / √2',458,y2-19,mint,17,'right');
  }
  function regurgitant(){
@@ -2009,7 +2019,7 @@ function drawValveScan(c,key,marked){
  }
 
  function volumes(){
-  const right=key.startsWith('rv'),ed=key.endsWith('ED');
+  const right=key.startsWith('rv')||key.startsWith('gRV'),ed=key.endsWith('ED');
   const lv=ed?'M256 235Q241 157 253 85Q275 49 295 80Q359 161 387 233':
     'M269 207Q258 133 266 90Q280 69 294 95Q333 149 351 205';
   const rv=ed?'M114 226Q152 129 249 73Q275 55 271 129L257 227':
@@ -2045,7 +2055,7 @@ function drawValveScan(c,key,marked){
     valve(ed?'M256 237L277 200M385 235L342 199':'M269 208Q311 190 351 205',3)
    }
   },null,()=>{if(!right)biplane(false)});
-  header(right?'3D · RV cut':'A4C',ed?'End-diastole':'End-systole');
+  header(key.startsWith('gRV')?'RV-focused A4C':right?'3D · RV cut':'A4C',ed?'End-diastole':'End-systole');
   if(!marked)return;
   if(!right)biplane(true);
   measure(centre+'Z');txt(right?'RV':'LV',right?223:ed?303:294,ed?170:158,gold,18);
@@ -2058,7 +2068,7 @@ function drawValveScan(c,key,marked){
   }
  }
  function subcostal(){
-  const hv=key==='hvGate',insp=key==='cavaInsp';
+  const hv=key==='hvGate'||key==='gVenousGate',insp=key==='cavaInsp';
   const top=insp?199:174,bottom=insp?226:247;
   base(key,()=>{
    path('M19 88Q246 -5 475 51L512 181Q394 191 343 230L18 271Z',shade(83),shade(129),5);
@@ -2140,6 +2150,86 @@ function drawValveScan(c,key,marked){
   txt('LPA',367,274);txt('RPA',224,255);txt('Main PA',319,180);txt('Ao',204,144);
   pin('Bifurcation',30,310,322,255,white,true)
  }
+ // Additional adult modules use the same scan texture, ECG and caliper convention.
+ if(key==='linear'||key==='effusion'){
+  const fluid=key==='effusion';
+  base(key,()=>{
+   myocardium('M0 93Q148 21 330 46L520 98V284Q358 346 206 320L0 306Z');
+   cavity('M30 69L392 35L296 113L5 155Z');
+   cavity('M20 182L296 141L430 101L473 158L304 189Q246 200 217 249L30 277Z',4);
+   cavity('M236 259Q273 207 308 202L478 173L481 308L298 323Z');
+   valve('M296 141Q312 166 338 158L304 189M339 158L346 176');
+   valve('M292 195L223 216M220 248L204 237');
+   stroke('M69 303L219 280',shade(211),5);
+   if(fluid){cavity('M72 307L220 285Q244 302 252 317L90 344Z');stroke('M82 345L250 318',shade(239),5)}
+  });
+  header('PLAX','2B');if(!marked)return;
+  txt('LV',124,218);txt('RV',250,92);txt('LA',324,253);
+  if(fluid){cal(184,289,189,326);pin('Fluid',55,295,180,310,gold,true)}
+  else{
+   cal(170,132,174,159);cal(174,159,189,253,mint);cal(189,253,194,284);
+   pin('IVSd',35,109,169,146,gold,true);pin('LVIDd',37,180,181,205,mint,true);
+   pin('PWd',42,286,190,266,gold,true)
+  }
+  return
+ }
+ if(key==='gRoot'){
+  base(key,()=>{
+   myocardium('M0 72L510 33V307L0 353Z');
+   cavity('M59 72L354 43L330 83L52 130Z');
+   cavity('M20 163L165 144Q205 93 267 126L484 99L491 171L278 198Q228 251 179 220L22 318Z',4);
+   cavity('M165 270Q213 252 277 217L510 183V355L254 342Z');
+   valve('M165 144Q200 172 231 170Q196 188 179 220M231 170L249 207');
+  });header('PLAX · Aorta','2B');if(!marked)return;
+  cal(214,114,229,226);cal(265,124,276,196,mint);cal(353,113,363,185);
+  pin('Sinus',40,150,213,144,gold,true);pin('STJ',292,60,268,124,mint);pin('Ascending aorta',487,220,365,187);
+  txt('LVOT',140,195);txt('LA',312,276);return
+ }
+ if(key==='tracking'||key==='gTDI'){
+  base(key,()=>apical(false));header('A4C',key==='tracking'?'Strain':'Tissue Doppler');
+  if(!marked)return;
+  txt('LV',305,176);txt('RV',185,177);txt('LA',328,302);
+  if(key==='tracking'){
+   measure('M247 233Q232 151 245 79Q274 36 304 76Q373 162 397 233',gold,3);
+   for(const [x,y] of [[247,233],[242,153],[245,79],[276,59],[304,76],[363,156],[397,233]])dot(x,y,mint);
+   pin('Apex',480,69,280,59);pin('Septum',43,132,240,144,gold,true);
+  }else{
+   for(const [x,y] of [[239,234],[397,236]]){
+    guide('M260 4L'+x+' '+y,mint);stroke('M'+(x-10)+' '+(y-7)+'h20m-20 14h20',gold,4);
+   }
+   pin('Septal e′',36,259,237,236,gold,true);pin('Lateral e′',493,271,397,237)
+  }
+  return
+ }
+ if(key==='gInflow'){
+  grid(295);
+  const early=t=>-190*Math.sin(Math.PI*t**.56)**1.75,late=t=>-103*Math.sin(Math.PI*t)**1.5;
+  wave(295,72,190,early,true);wave(295,200,262,late,true);wave(295,376,494,early,true,true);
+  header('Mitral inflow','PW');
+  if(marked){dot(106,105);dot(231,192);txt('E',106,78,gold,21);txt('A',231,164,gold,21)}
+  return
+ }
+ if(key==='gVenousPW'){
+  const z=176;
+  grid(z);header('Hepatic vein · PW','Expiration');
+  for(const x of [44,274]){
+   wave(z,x,x+94,t=>96*Math.sin(Math.PI*t)**.93,true);
+   const d=wave(z,x+101,x+155,t=>112*Math.sin(Math.PI*t)**.88,true);
+   const rev=wave(z,x+156,x+220,t=>-99*Math.sin(Math.PI*t)**.89,true);
+   if(x===44&&marked){
+    measure(d.curve,mint);dot(...d.peak,mint);txt('D · Forward',172,319,mint,17);
+    measure(rev.curve,gold);dot(...rev.peak);txt('D · Reversed',232,52,gold,17);
+    txt('S',91,301,white,16)
+   }
+  }
+  return
+ }
+ if(key==='hcmJet'){
+  grid(87);const shape=t=>211*Math.sin(Math.PI*t**3.1)**.95;
+  wave(87,59,223,shape);wave(87,323,487,shape,false,true);header('LVOT','CW');
+  if(marked){dot(190,298);pin('Late peak',308,297,190,298)}
+  return
+ }
  if(['ld','lv'].includes(key))lvot();
  else if(['ald','alv','tavDiam','tavVti','deepDiam','deepVti'].includes(key))prostheticLVOT();
  else if(['avBeam','apBeam','arFlow','arBeam'].includes(key))aorticScan();
@@ -2148,8 +2238,8 @@ function drawValveScan(c,key,marked){
  else if(['arZoom','mrZoom','trZoom','trNeck','trPlane'].includes(key))zoomScan();
  else if(key==='trArea')venaArea();
  else if(key==='mLong'||key==='mShort')mitralArea();
- else if(['lvED','lvES','rvED','rvES'].includes(key))volumes();
- else if(['cavaExp','cavaInsp','hvGate'].includes(key))subcostal();
+ else if(['lvED','lvES','rvED','rvES','gRVED','gRVES'].includes(key))volumes();
+ else if(['cavaExp','cavaInsp','hvGate','gVenousGate'].includes(key))subcostal();
  else if(['prBeam','pvBeam','ppBeam','pvGate','ppGate'].includes(key))pulmonaryFlow();
  else if(['prJet','prWall','prNeck','prRing'].includes(key))pulmonarySize();
  else if(key==='paGate')pulmonaryBranch();
@@ -2182,18 +2272,25 @@ function drawValveScan(c,key,marked){
   const tabs = find('.egTabs'), marks = find('#egMarks'), pair = find('.egImages');
   const methods = find('.egVariants');
   let keys = [], marked = true, groupName = '';
-  // Browse all four tricuspid sections without changing the underlying case or form.
+  // Keep guide navigation separate from the underlying calculator and its inputs.
   const sections = new Map();
-  if (groups.ts) {
-    dialog.classList.add('egTricuspid');
+  let activeBook, activeGroup;
+  function prepareBook(group) {
+    const book = Object.values(books).find(item => Object.hasOwn(item.sections,group));
+    if (!book || activeBook === book) return;
+    activeBook = book;
+    sections.clear();
+    find('.egSections')?.remove();
+    dialog.classList.add('egCatalog');
     dialog.setAttribute('aria-labelledby','clinicalTitle');
-    find('#clinicalTitle').textContent = 'Tricuspid measurement guide';
+    find('#clinicalTitle').textContent = book.label + ' measurement guide';
     find('#egContext').hidden = true;
+    if (Object.keys(book.sections).length === 1) return;
     const nav = document.createElement('div');
     nav.className = 'egSections';
     nav.setAttribute('role','group');
-    nav.setAttribute('aria-label','Tricuspid measurement sections');
-    for (const [id,label] of Object.entries({ts:'Stenosis',tr:'Regurgitation',rv:'Right heart',tp:'Prosthesis'})) {
+    nav.setAttribute('aria-label',book.label + ' measurement sections');
+    for (const [id,label] of Object.entries(book.sections)) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
@@ -2208,7 +2305,7 @@ function drawValveScan(c,key,marked){
   // On narrow screens, start on the relevant image of a stacked pair.
   const aliases = {pw:'lvot', appw:'apdiam', trNeck:'pisa', trD:'trcw', tapD:'tapse', hvD:'hv', trArea:'vca'};
   function paint(){
-    for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked);
+    for(const canvas of pair.querySelectorAll('canvas')) drawPlate(canvas,canvas.dataset.scan,marked,scanByGroup[activeGroup]);
     marks.setAttribute('aria-pressed',String(marked));
     marks.textContent = marked ? 'Hide markers' : 'Show markers';
   }
@@ -2276,15 +2373,25 @@ function drawValveScan(c,key,marked){
     if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   };
   window.echoGuide = {
+    drawPlate,
+    title(region) {
+      return books[region].label + ' measurement guide';
+    },
+    openRegion(region) {
+      const book = books[region];
+      if (book) this.open(book.start,book.first);
+    },
     open(group, first) {
       if (!groups[group]) return;
+      prepareBook(group);
+      activeGroup = group;
       const [name, choices] = groups[group];
       keys = choices;
       const switching = dialog.open && sections.has(group);
       if (!switching) marked = true;
       groupName = name;
       for (const [id,button] of sections) button.setAttribute('aria-pressed',String(id===group));
-      if (sections.has(group)) tabs.setAttribute('aria-label',name+' measurements');
+      if (activeBook) tabs.setAttribute('aria-label',name+' measurements');
       tabs.replaceChildren(...keys.map(key => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -2337,7 +2444,7 @@ function installEchoModes({section, loadSection, restoreModel, render}) {
   function mark() {
     document.body.dataset.mode = view;
     for (const key of ['sim','quick']) byId(key).setAttribute('aria-pressed',String(view === key));
-    byId('clear').textContent = view === 'quick' ? 'Temizle' : 'Empty form';
+    byId('clear').textContent = view === 'quick' ? 'Clear' : 'Empty form';
   }
   function set(to) {
     if (!['sim','quick'].includes(to) || view === to) return;

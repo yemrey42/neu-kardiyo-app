@@ -1,0 +1,234 @@
+/* Eko Odası / Kateter Odası giriş sayfası (emre'nin 2026-12-19 tasarımı). Fontlar neu-fonts.css içinde. */
+.neu-room{
+ color-scheme:dark;--paper:#080e1c;--clear:#eff7ff;--sub:#b4c3d9;--line:#a4b9e325;
+ --a:#61eee1;--b:#5ab9ff;--v:#57d7fa;--glow:39,193,235;--ink:#041d2a;
+ --halo:#397cf320;--wide:clamp(22px,6.7vw,165px);
+ --cap:"NeuGrotesk","NeuSans",sans-serif;
+ background:var(--paper);color:var(--clear);font-family:NeuSans,system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased; font-synthesis:none;
+}
+.neu-room[data-room=cath]{--a:#ff9f6a;--b:#ff4c76;--v:#ff8077;--glow:255,94,96;--ink:#250b11;--halo:#af446024;--paper:#0c0c1d}
+.neu-room *{box-sizing:border-box}
+.neu-room{overflow-x:hidden}
+.neu-room button,.neu-room a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.neu-room button{cursor:pointer;background:none;border:0;padding:0;outline-offset:5px}
+.neu-room a:focus-visible,.neu-room button:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.neu-room button:active,.neu-room a:active{scale:.985}
+.neu-room svg{display:block;flex-shrink:0}
+.neu-room p,.neu-room h1,.neu-room h2{margin:0}
+.neu-room ::selection{background:#7356a9;color:white}
+.neu-room [hidden]{display:none!important}
+.neu-room{position:relative;isolation:isolate;min-height:calc(100vh - 4rem);min-height:calc(100svh - 4rem);display:flex;flex-direction:column;
+ background:radial-gradient(ellipse 53% 65% at 72% 30%,rgba(var(--glow),.105),transparent 74%),radial-gradient(ellipse 47% 68% at 22% 72%,#27418529,transparent 83%),linear-gradient(115deg,#090e1e 0%,#080c1b 40%,var(--paper) 100%);overflow:clip}
+.neu-room:before{position:absolute;inset:0;content:"";z-index:-1;background-image:linear-gradient(90deg,#8ea3ef0b 1px,transparent 1px),linear-gradient(#8ea3ef0b 1px,transparent 1px);background-size:63px 63px;mask-image:linear-gradient(to right,#0004,#000 68%,#000b)}
+.neu-room .mast,.neu-room .brand,.neu-room .rooms,.neu-room .tools,.neu-room .rooms a,.neu-room .lang,.neu-room .lang button,.neu-room .bigbtn,.neu-room .secondary,.neu-room .act,.neu-room .eyebrow,.neu-room .shelf-title,.neu-room .badge,.neu-room .legend,.neu-room .foot,.neu-room .tooltext,.neu-room .launch,.neu-room .iconctrl{display:flex;align-items:center}
+.neu-room .mast{padding:0 var(--wide);height:clamp(73px,9.25vh,95px);background:#080c1cbb;border-bottom:1px solid var(--line);position:relative;z-index:3;justify-content:space-between;gap:16px}
+.neu-room .brand{gap:10px;font:700 clamp(1.2rem,1.64vw,1.56rem) var(--cap);letter-spacing:-.046em;white-space:nowrap}
+.neu-room .brand svg{width:42px;height:auto;filter:drop-shadow(1px 0px 10px #fe466436)}
+.neu-room .rooms{height:100%;gap:clamp(15px,3vw,56px);position:absolute;left:50%;translate:-50% 0}
+.neu-room .rooms a{gap:10px;position:relative;height:100%;color:#b3bfd6;font-weight:530;font-size:1rem;white-space:nowrap;letter-spacing:-.018em;transition:color .22s}
+.neu-room .rooms a:after{content:"";position:absolute;inset:auto 0 -1px;width:100%;height:2px;border-radius:4px}
+.neu-room .rooms a[aria-current=page]{color:var(--a)}
+.neu-room .rooms a[aria-current=page]:after{background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 -2px 17px 2px rgba(var(--glow),.34)}
+.neu-room .rooms a:hover,.neu-room .iconctrl:hover{color:white}
+.neu-room .tools{gap:20px}
+.neu-room .iconctrl{justify-content:center;min-height:38px;min-width:38px;color:#c8d4ea;border-radius:12px}
+.neu-room .iconctrl:hover{background:#daeaff11}
+.neu-room .lang{background:#02071755;border-radius:13px;padding:4px;gap:1px;border:1px solid #c9daff29}
+.neu-room .lang button{font-size:.875rem;font-weight:620;border-radius:9px;color:#acbad4;height:31px;padding:0 12px}
+.neu-room .lang button[aria-pressed=true]{color:#f5f7ff;background:#263451;box-shadow:inset 0 1px #a3bfff1c}
+.neu-room .neu-room-main{display:flex;flex-direction:column;flex:1;justify-content:center;padding:0 var(--wide)}
+.neu-room .scene{display:grid;position:relative;align-items:center;grid-template-columns:53% 47%;min-height:clamp(430px,55.7vh,735px);flex:1;padding:clamp(29px,4.4vh,54px) 0}
+.neu-room .copy{position:relative;z-index:2;pointer-events:none}
+.neu-room .copy button,.neu-room .copy a{pointer-events:auto}
+.neu-room .eyebrow{gap:12px;color:var(--a);font-size:.884rem;letter-spacing:.16em;font-weight:650;line-height:1.4}
+.neu-room .eyebrow svg{width:51px;height:25px;filter:drop-shadow(0 0 6px rgba(var(--glow),.55))}
+.neu-room h1{font-family:var(--cap);font-size:clamp(3.8rem,6.5vw,7.75rem);line-height:1.05;letter-spacing:-.057em;word-spacing:.052em;white-space:nowrap;margin:clamp(18px,2.85vh,33px) 0 18px}
+.neu-room h1 span{background:linear-gradient(110deg,var(--a) 5%,var(--b) 88%);background-clip:text;-webkit-background-clip:text;color:transparent;padding-right:.06em}
+.neu-room[data-lang=en] h1{font-size:clamp(3rem,5.45vw,6.8rem)}
+.neu-room .lede{color:var(--sub);font-size:clamp(1.04rem,1.39vw,1.4rem);line-height:1.57;letter-spacing:-.018em;max-width:min(41vw,26em);text-wrap:pretty}
+.neu-room .act{gap:14px;margin-top:clamp(25px,4.3vh,43px)}
+.neu-room .bigbtn,.neu-room .secondary{min-height:clamp(55px,6.7vh,67px);padding:0 clamp(21px,2vw,35px);border-radius:16px;justify-content:center;gap:11px;font-size:clamp(1rem,1.15vw,1.24rem);font-weight:625;letter-spacing:-.022em;position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,border-color .22s;white-space:nowrap}
+.neu-room .bigbtn{color:var(--ink);background:linear-gradient(104deg,var(--a),var(--b));box-shadow:inset 0 1px 0 #fff9,0 10px 34px -10px rgba(var(--glow),.56)}
+.neu-room .bigbtn:after{position:absolute;content:"";inset:0;transform:translateX(-100%);transition:transform .6s;background:linear-gradient(105deg,transparent 20%,#ffffff4d,transparent 78%)}
+.neu-room .bigbtn:hover:after{transform:translateX(110%)}
+.neu-room .bigbtn:hover,.neu-room .secondary:hover{transform:translateY(-3px);box-shadow:0 12px 33px -10px rgba(var(--glow),.48)}
+.neu-room .secondary{color:#e4ebfb;border:1px solid #a9c4f346;background:linear-gradient(110deg,#253c602e,#34405e1d);font-weight:550}
+.neu-room .secondary svg{color:var(--a)}
+.neu-room .secondary:hover{border-color:var(--a)}
+.neu-room .art{mix-blend-mode:screen;pointer-events:none;position:absolute;inset:0 -6vw 0 41%;display:grid;place-items:center;overflow:visible;z-index:0}
+.neu-room .art:before{content:"";position:absolute;inset:-5% 0;background:radial-gradient(ellipse 51% 57% at 51% 50%,rgba(var(--glow),.14),var(--halo) 51%,transparent 83%)}
+.neu-room .hologram{position:absolute;width:100%;height:93%;top:3.5%;left:0;object-fit:contain;mix-blend-mode:screen;mask-image:linear-gradient(0deg,transparent,#000 3%,#000 97%,transparent);user-select:none}
+.neu-room[data-room=cath] .hologram{height:96%;top:2%;mask-image:radial-gradient(ellipse 51% 52% at 50% 54%,#000 78%,transparent 100%)}
+.neu-room .radar{position:absolute;height:102%;width:98%;color:var(--v);opacity:.67;overflow:visible}
+.neu-room .sky{position:absolute;inset:0;mask-image:radial-gradient(ellipse at center,#000,#0009 62%,transparent 84%)}
+.neu-room .sky i{position:absolute;border-radius:50%;background:var(--v);box-shadow:0 0 6px var(--v);animation:breathe 4.7s ease-in-out infinite alternate}
+.neu-room .trace{width:112%;height:27%;position:absolute;color:var(--v);left:-5%;top:38%;filter:drop-shadow(0 0 6px rgba(var(--glow),.3));mask-image:linear-gradient(90deg,transparent,black 14%,#000b 34%,#000b 68%,black 84%,transparent)}
+.neu-room .sweep{stroke-dasharray:92 1330;animation:scan 5s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
+.neu-room .rotor{transform-origin:350px 270px;animation:rotate 94s linear infinite}
+.neu-room .shelf{position:relative;margin:0 0 clamp(26px,4.1vh,54px)}
+.neu-room .shelf-title{font:700 clamp(1.32rem,1.62vw,1.8rem) var(--cap);letter-spacing:-.043em;gap:21px;margin-bottom:clamp(12px,2.1vh,24px)}
+.neu-room .shelf-title:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#a3b5e237,#8bade509)}
+.neu-room .tiles{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(11px,1.25vw,26px)}
+.neu-room .tile{display:flex;flex-direction:column;position:relative;isolation:isolate;align-items:flex-start;min-width:0;min-height:clamp(162px,20.7vh,248px);overflow:hidden;text-align:left;border-radius:20px;border:1px solid #a4b7e92b;background:linear-gradient(122deg,#1a243dd4,#0e162bde);box-shadow:inset 0 1px 0 #ffffff04;transition:transform .25s,border-color .25s,box-shadow .25s;padding:clamp(16px,1.55vw,30px);gap:16px;justify-content:space-between}
+.neu-room .tile:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 20% 0,color-mix(in srgb,var(--tone) 12%,transparent),transparent 68%)}
+.neu-room .tile:hover:not(:disabled){transform:translateY(-5px);border-color:color-mix(in srgb,var(--tone) 65%,transparent);box-shadow:0 14px 32px -19px color-mix(in srgb,var(--tone) 34%,transparent)}
+.neu-room .tile:hover .artwork{transform:scale(1.08) rotate(-3deg)}
+.neu-room .tile .artwork{color:var(--tone);transition:transform .32s;width:auto;height:clamp(54px,6.9vh,85px);max-width:100%;margin-left:-5px;overflow:visible;filter:drop-shadow(0 3px 12px color-mix(in srgb,var(--tone) 25%,transparent))}
+.neu-room .tile .title{color:#f0f4ff;display:block;line-height:1.18;letter-spacing:-.038em;font:700 clamp(1.05rem,1.35vw,1.57rem)/1.19 var(--cap);text-wrap:balance}
+.neu-room .tile small{font-size:clamp(.85rem,.99vw,1.02rem);line-height:1.45;color:#abbad3;letter-spacing:-.015em;display:block;margin-top:7px}
+.neu-room .tile[disabled]{cursor:default}
+.neu-room .badge{position:absolute;top:17px;right:17px;gap:6px;line-height:1;color:#bcc9de;font-size:.82rem;letter-spacing:-.01em}
+.neu-room .badge.soon{background:#c6d4fd0e;color:#c9d2e8;padding:6px 9px;border-radius:9px;border:1px solid #adbbe51a}
+.neu-room .foot{gap:12px;justify-content:center;color:#93a3c2;padding:0 var(--wide) clamp(19px,2.9vh,36px);font-size:.84rem;line-height:1.45;text-align:center;position:relative}
+.neu-room .foot svg{opacity:.78}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes breathe{from{opacity:.16}to{opacity:.88}}
+@keyframes scan{from{stroke-dashoffset:160}to{stroke-dashoffset:-1262}}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.neu-room .copy,.neu-room .art,.neu-room .shelf{animation:arrive .45s ease-out both}
+.neu-room .shelf{animation-delay:.04s}
+@media(min-width:1800px){
+.neu-room .scene{min-height:clamp(601px,54vh,860px)}
+.neu-room .art{inset-inline-start:42%}
+.neu-room .tile{gap:26px}}
+@media(max-height:800px) and (min-width:1001px){
+.neu-room .mast{height:68px}
+.neu-room .scene{min-height:380px;padding:26px 0}
+.neu-room .tile{min-height:148px;gap:10px;padding:16px 17px}
+.neu-room .tile .artwork{height:54px}
+.neu-room .tile small{margin-top:5px}
+.neu-room .shelf{margin-bottom:21px}
+.neu-room .foot{padding-bottom:17px}
+.neu-room h1{font-size:clamp(4rem,6.1vw,6.6rem);margin:18px 0 12px}
+.neu-room .act{margin-top:25px}
+}
+@media(max-width:1210px){
+.neu-room{--wide:4.2vw}
+.neu-room .mast{gap:12px}
+.neu-room .brand{font-size:1.2rem;gap:7px}
+.neu-room .brand svg{width:36px}
+.neu-room .rooms{position:static;translate:none;gap:24px}
+.neu-room .rooms a{font-size:.94rem;gap:7px}
+.neu-room .act{gap:12px}
+.neu-room .act a{padding:0 19px;font-size:1rem;gap:9px}
+.neu-room .tools{gap:9px}
+.neu-room .tile .title{font-size:1.12rem}
+.neu-room .scene{min-height:405px}
+.neu-room .tile{padding:15px;gap:13px}
+.neu-room .art{right:-4vw}
+.neu-room .lede{max-width:44vw}
+.neu-room .tile small{font-size:.86rem}
+.neu-room .badge{top:14px;right:14px}
+}
+@media(max-width:1030px){
+.neu-room .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+.neu-room .tile{grid-column:span 2;gap:10px;min-height:141px}
+.neu-room .tile:nth-child(n+4){grid-column:span 3;flex-direction:row;align-items:center;justify-content:flex-start;min-height:97px;padding-right:36px;gap:15px}
+.neu-room .tile .artwork{height:54px}
+.neu-room .tile:nth-child(n+4) .artwork{height:46px}
+.neu-room .scene{min-height:395px}
+.neu-room .art{left:46%}
+.neu-room .lede{max-width:46vw}
+.neu-room h1{font-size:6.95vw}
+.neu-room .rooms a{font-size:.95rem}
+.neu-room .mast{height:72px}
+.neu-room .eyebrow{font-size:.83rem;letter-spacing:.115em}
+.neu-room .act a{padding:0 16px;min-height:52px;font-size:.96rem;gap:8px}
+.neu-room .act a svg{width:20px}
+.neu-room .copy{width:112%}
+}
+@media(min-width:801px) and (max-width:940px){
+.neu-room .rooms{gap:18px}
+.neu-room .rooms a svg{display:none}
+.neu-room .lang button{padding-inline:10px}
+.neu-room .art{left:48%}
+.neu-room .act a{font-size:.91rem;padding-inline:13px}}
+@media(max-width:800px){
+.neu-room{--wide:5vw}
+.neu-room .mast{height:auto;flex-wrap:wrap;gap:0 12px;justify-content:space-between;padding-top:12px}
+.neu-room .brand{font-size:1.23rem}
+.neu-room .tools{gap:10px}
+.neu-room .rooms{order:3;width:100%;justify-content:center;height:54px;gap:0;margin-top:4px}
+.neu-room .rooms a{flex:1;justify-content:center;padding-inline:7px}
+.neu-room .scene{display:contents}
+.neu-room .copy{display:contents}
+.neu-room .art{position:relative;inset:auto;order:-1;width:100%;height:clamp(245px,35svh,395px);margin:13px auto 10px}
+.neu-room .art .hologram{height:94%;top:3%}
+.neu-room .radar{width:115%}
+.neu-room .sky{inset:0 -7%}
+.neu-room .trace{left:-10%;width:120%}
+.neu-room .eyebrow{display:none}
+.neu-room h1,.neu-room[data-lang=en] h1{font-size:clamp(2.5rem,10.2vw,4.6rem);text-align:center;margin:5px 0 10px}
+.neu-room[data-lang=en] h1{font-size:clamp(2.05rem,8.68vw,4rem)}
+.neu-room .lede{font-size:1.045rem;text-align:center;line-height:1.43;text-wrap:balance;max-width:32em;align-self:center}
+.neu-room .act{margin:22px 0 30px;justify-content:center}
+.neu-room .shelf{margin-bottom:24px}
+.neu-room .shelf-title{margin-bottom:14px;font-size:1.28rem}
+.neu-room .tile{border-radius:17px}
+.neu-room .tiles{gap:11px}
+.neu-room .tile .title{font-size:1.08rem}
+.neu-room .foot{font-size:.82rem;padding-bottom:22px}
+}
+@media(max-width:660px){
+.neu-room .tiles{display:flex;flex-direction:column;gap:0;border-top:1px solid #c7d9ff22}
+.neu-room .tile,.neu-room .tile:nth-child(n+4){width:100%;border-radius:0;flex-direction:row;align-items:center;justify-content:flex-start;min-height:85px;padding:14px 32px 14px 4px;gap:16px;background:none;box-shadow:none;border-width:0 0 1px;border-color:#a4b7e924}
+.neu-room .tile:before{background:none}
+.neu-room .tile .artwork,.neu-room .tile:nth-child(n+4) .artwork{width:64px;height:47px;flex-shrink:0;margin:0}
+.neu-room .shelf-title:after{display:none}
+.neu-room .tile small{margin-top:3px;font-size:.9rem}
+.neu-room .tile .title{font-size:1.145rem}
+.neu-room .tile .badge{top:50%;translate:0 -50%;right:5px}
+.neu-room .tile:has(.soon){padding-right:86px}
+.neu-room .tile:hover:not(:disabled){transform:none}
+.neu-room .rooms a{font-size:.965rem}
+.neu-room .rooms a svg{width:20px}
+.neu-room .act{gap:10px}
+.neu-room .act a{border-radius:14px;min-height:52px;padding:0 16px}
+.neu-room .art{margin-top:10px;height:clamp(185px,min(66vw,32svh),316px)}
+.neu-room .lede{font-size:1rem}
+.neu-room .brand svg{width:35px}
+.neu-room .lang button{height:29px;font-size:.84rem;padding-inline:10px}
+}
+@media(max-width:490px){
+.neu-room .act a{padding:0 9px;flex:1;min-height:52px;font-size:.95rem}
+.neu-room .act a svg{width:19px}
+.neu-room .act .bigbtn{flex-grow:1.08}
+.neu-room .mast .brand{font-size:1.15rem}
+.neu-room .rooms{margin-top:1px;height:52px}
+.neu-room .rooms a{font-size:.91rem;padding-inline:1px}
+.neu-room .foot svg{display:none}
+.neu-room .lede{font-size:1rem}
+.neu-room .art{margin-bottom:7px}
+.neu-room[data-room=cath] .act a{font-size:.91rem}
+.neu-room .shelf-title{font-size:1.21rem}
+.neu-room .shelf{margin-bottom:18px}
+.neu-room .iconctrl{min-width:30px}
+.neu-room .tools{gap:10px}
+}
+@media(max-width:405px){
+.neu-room .rooms a{font-size:.875rem}
+.neu-room .rooms a svg{width:17px}
+.neu-room .mast{padding-top:9px}
+.neu-room .act{gap:8px}
+.neu-room .act a{padding-inline:5px;gap:6px;font-size:.91rem}
+.neu-room .tile .artwork,.neu-room .tile:nth-child(n+4) .artwork{width:55px}
+.neu-room .tile,.neu-room .tile:nth-child(n+4){gap:12px}
+.neu-room .brand svg{width:31px}
+.neu-room .lede{font-size:.965rem}
+.neu-room[data-room=cath] .act a svg{display:none}
+.neu-room .lang button{padding-inline:8px}
+}
+@media(max-width:355px){
+.neu-room .rooms a svg,.neu-room .act a svg,.neu-room .tools .iconctrl{display:none}
+.neu-room .mast .brand{font-size:1.04rem}
+.neu-room .rooms a{font-size:.83rem}
+.neu-room .act a,.neu-room .act .bigbtn{flex:none;width:100%;font-size:1rem}
+.neu-room .act{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+.neu-room *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Sitede: üst menünün altında, sayfa genişliğinde; marka, dil ve tam ekran düğmeleri sitenin kendi menüsünde. */
+.neu-room .mast{justify-content:center}
+@media(max-width:800px){.neu-room .mast{padding-top:0}.neu-room .rooms{margin-top:0}}

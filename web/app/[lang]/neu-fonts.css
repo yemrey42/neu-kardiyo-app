@@ -1,0 +1,3 @@
+/* Oda tasarımlarının fontları: Inter (NeuSans) ve Space Grotesk (NeuGrotesk), SIL OFL 1.1. */
+@font-face{font-family:NeuSans;src:url(/odalar/NeuSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:NeuGrotesk;src:url(/odalar/NeuGrotesk.woff) format("woff");font-weight:700;font-display:swap}

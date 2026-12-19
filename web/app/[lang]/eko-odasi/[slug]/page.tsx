@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const lang = await getLang();
   const mod = imagingModules.find((m) => m.slug === slug);
-  return { title: mod ? pick(lang, mod.title, mod.titleEn) : tx(lang, "Ekokardiyografi Odası", "Echocardiography Room") };
+  return { title: mod ? pick(lang, mod.title, mod.titleEn) : tx(lang, "Eko Odası", "Echo Room") };
 }
 
 export default async function ImagingModulePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,7 +27,7 @@ export default async function ImagingModulePage({ params }: { params: Promise<{ 
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/eko-odasi" className="text-sm text-brand">
-          {tx(lang, "← Ekokardiyografi Odası", "← Echocardiography Room")}
+          {tx(lang, "← Eko Odası", "← Echo Room")}
         </Link>
         <a href={file} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}

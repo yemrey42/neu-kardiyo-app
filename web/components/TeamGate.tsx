@@ -38,7 +38,7 @@ export async function TeamGate({
   );
 }
 
-/** Asistan Odası ve Ekokardiyografi Odası'ndaki girişli sayfalar için. */
+/** Asistan Odası ve Eko Odası'ndaki girişli sayfalar için. */
 export async function AssistantGate({ next, title }: { next: string; title: string }) {
   const lang = await getLang();
   return (

@@ -6,7 +6,7 @@ import { getLang } from "@/lib/lang";
 const nav = [
   { href: "/literatur", tr: "Literatür", en: "Literature" },
   { href: "/kateter-odasi", tr: "Kateter Odası", en: "Cath Lab" },
-  { href: "/eko-odasi", tr: "Ekokardiyografi Odası", en: "Echocardiography Room" },
+  { href: "/eko-odasi", tr: "Eko Odası", en: "Echo Room" },
   { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
   { href: "/calismalar", tr: "Klinik Çalışmalar", en: "Clinical Studies" },
   { href: "/haberler", tr: "Haberler", en: "News" },

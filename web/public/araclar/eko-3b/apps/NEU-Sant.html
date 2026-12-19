@@ -432,7 +432,7 @@ body :is(#clinicalGuide,#plates) canvas[data-ecg] {aspect-ratio:520/434;object-f
       </svg>
       <span>NEÜ Kardiyoloji</span>
     </div>
-    <span class="section">Ekokardiyografi Odası</span>
+    <span class="section">Eko Odası</span>
     <button id="reference" class="book"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6 Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></svg>Ölçüm rehberi</button></div></header>
 <div class="wrap"><div class="intro echoIntro"><div><h1>Şant ve Qp/Qs</h1><p>Pulmoner ve sistemik akım, şant yönü ve basınç</p></div><div class="echoModes" role="group" aria-label="Çalışma modu"><button id="sim" aria-pressed="true">3B inceleme</button><button id="quick" aria-pressed="false">Hızlı hesap</button></div></div><div class="echoNav"><nav class="echoTabs" aria-label="İnceleme"></nav></div>
 <div class="tools"><label><select id="cases" aria-label="Örnek olgu"></select></label><div class="actions"><button id="clear">Boş form</button><button id="reset">Sıfırla</button><button id="copy">Sonucu kopyala</button></div></div>
@@ -669,28 +669,15 @@ for(const d of [$('large'),$('guide')])d.onclick=e=>{
 
 
 // Synthetic TTE teaching plates. Coordinates shared by contours, labels and gates.
-const topics=[
- {label:'RVOT',note:'PSAX’ta aort kökünün önündeki geniş proksimal RVOT ölçümünü burada kullanmayın. İzole PDA’da bu akım Qs’yi temsil eder.',panels:[
- ['rd','RVOT çapı','Parasternal kısa aks · Erken ejeksiyon','R dalgasından yaklaşık 2–3 kare sonra, pulmoner kapağın (PK) ventrikül tarafında akıma dik, içten içe ölçün.'],
- ['rv','RVOT VTI','Parasternal kısa aks · PW Doppler','4–5 mm’lik PW aralığını PK’nin 5–10 mm proksimalinde akımın ortasına yerleştirin. Işını akıma paralel tutup sistolik zarfı çizin.']]},
- {label:'LVOT',note:'LVOT çapını orta sistolde, PW VTI’yı sistolik zarfın tamamında ölçün. Çapı mm, VTI’yı cm olarak girin.',panels:[
- ['ld','LVOT çapı','Parasternal uzun aks · Orta sistol','Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün.'],
- ['lv','LVOT VTI','Apikal beş boşluk · PW Doppler','3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin.']]},
- {label:'ASD',note:'ASD jetinin hızı Qp/Qs formülüne girmez. Basınç için triküspit yetersizliği (TY) jetini kullanın. Sağ atriyum basıncı ayrıca değerlendirilir.',panels:[
- ['asd','Atriyal septum','Subkostal dört boşluk · Renkli Doppler','Septumu ışına dik görüntüleyin. Örnekte sol atriyumdan (LA) sağ atriyuma (RA) geçen akım işaretlidir.'],
- ['ty','TY Vmax','Apikal dört boşluk · CW Doppler','CW ışınını RA’ya uzanan jete paralel tutun. En yüksek hızı veren tam, yoğun sistolik zarfı seçin.']]},
- {label:'VSD',note:'Şant gradiyenti için CW ile ölçülen pik sistolik hızı kullanın. RVOT ve LVOT atım hacimleri için hâlâ PW ile VTI gerekir. Çizimde müsküler VSD örneği gösterilmiştir.',panels:[
- ['vsd','Ventriküler septum','Parasternal uzun aks · Renkli Doppler','Septumu tabandan apekse tarayın. Örnekte sol ventrikülden (LV) sağ ventriküle (RV) yönelen jet gösterilir. Defekti kısa aks, apikal veya subkostal kesitle doğrulayın.'],
- ['vspec','VSD pik hızı','CW Doppler · Sistol','Sistolik zarfın tepe hızını ölçün. Basınç hesabında eş zamanlı sistolik kan basıncını kullanın.']]},
- {label:'PDA',note:'Duktus jetini pulmoner VTI yerine kullanmayın. RVOT örneği, duktusun pulmoner artere katıldığı yerden önce ve pulmoner kapağın ventrikül tarafında olmalıdır.',panels:[
- ['pda','Duktus bağlantısı','Suprasternal uzun aks · Renkli Doppler','Distal arkus ile sol pulmoner arter (LPA) arasındaki bağlantıyı arayın. Bu örnekte akım aorttan LPA’ya doğru. Yüksek sol parasternal kısa aks da kullanılabilir.'],
- ['pspec','PDA sistolik hızı','CW Doppler · Sistol ve diyastol','CW ışınını duktal akıma paralel tutun. Sistolik basınç için diyastol sonu hızıyla karıştırmadan sistolik tepeyi seçin.']]}
-];
+/*shunt-topics*/
+const topics=[{"label":"RVOT","note":"PSAX’ta aort kökünün önündeki geniş proksimal RVOT ölçümünü burada kullanmayın. İzole PDA’da bu akım Qs’yi temsil eder.","panels":[["rd","RVOT çapı","Parasternal kısa aks · Erken ejeksiyon","R dalgasından yaklaşık 2–3 kare sonra, pulmoner kapağın (PK) ventrikül tarafında akıma dik, içten içe ölçün."],["rv","RVOT VTI","Parasternal kısa aks · PW Doppler","4–5 mm’lik PW aralığını PK’nin 5–10 mm proksimalinde akımın ortasına yerleştirin. Işını akıma paralel tutup sistolik zarfı çizin."]]},{"label":"LVOT","note":"LVOT çapını orta sistolde, PW VTI’yı sistolik zarfın tamamında ölçün. Çapı mm, VTI’yı cm olarak girin.","panels":[["ld","LVOT çapı","Parasternal uzun eksen · Orta sistol","Orta sistolde, aort kapağı açıkken LVOT’u büyütün. Septum ile ön mitral yaprakçık arasını içten içe, akıma dik ölçün."],["lv","LVOT VTI","Apikal beş boşluk · PW Doppler","3–5 mm’lik PW örnek aralığını LVOT’un ortasına yerleştirin. VTI için sistol boyunca yoğun bandın ortasını izleyin."]]},{"label":"ASD","note":"ASD jetinin hızı Qp/Qs formülüne girmez. Basınç için triküspit yetersizliği (TY) jetini kullanın. Sağ atriyum basıncı ayrıca değerlendirilir.","panels":[["asd","Atriyal septum","Subkostal dört boşluk · Renkli Doppler","Septumu ışına dik görüntüleyin. Örnekte sol atriyumdan (LA) sağ atriyuma (RA) geçen akım işaretlidir."],["ty","TY Vmax","Apikal dört boşluk · CW Doppler","CW ışınını RA’ya uzanan jete paralel tutun. En yüksek hızı veren tam, yoğun sistolik zarfı seçin."]]},{"label":"VSD","note":"Şant gradiyenti için CW ile ölçülen pik sistolik hızı kullanın. RVOT ve LVOT atım hacimleri için hâlâ PW ile VTI gerekir. Çizimde müsküler VSD örneği gösterilmiştir.","panels":[["vsd","Ventriküler septum","Parasternal uzun aks · Renkli Doppler","Septumu tabandan apekse tarayın. Örnekte sol ventrikülden (LV) sağ ventriküle (RV) yönelen jet gösterilir. Defekti kısa aks, apikal veya subkostal kesitle doğrulayın."],["vspec","VSD pik hızı","CW Doppler · Sistol","Sistolik zarfın tepe hızını ölçün. Basınç hesabında eş zamanlı sistolik kan basıncını kullanın."]]},{"label":"PDA","note":"Duktus jetini pulmoner VTI yerine kullanmayın. RVOT örneği, duktusun pulmoner artere katıldığı yerden önce ve pulmoner kapağın ventrikül tarafında olmalıdır.","panels":[["pda","Duktus bağlantısı","Suprasternal uzun aks · Renkli Doppler","Distal arkus ile sol pulmoner arter (LPA) arasındaki bağlantıyı arayın. Bu örnekte akım aorttan LPA’ya doğru. Yüksek sol parasternal kısa aks da kullanılabilir."],["pspec","PDA sistolik hızı","CW Doppler · Sistol ve diyastol","CW ışınını duktal akıma paralel tutun. Sistolik basınç için diyastol sonu hızıyla karıştırmadan sistolik tepeyi seçin."]]}];
+/*end-shunt-topics*/
 let guideIndex=0,marked=true;
 const echoCache=new Map();
 function echoPlate(canvas,key){
  withEchoECG(canvas,key,marked,drawShuntScan)
 }
+/*shunt-scans*/
 function drawShuntScan(c,key,marked){
  const W=520,H=372,scale=2;
  const narrow=window.innerWidth<490;
@@ -923,6 +910,7 @@ function drawShuntScan(c,key,marked){
   beam(318,178,false);pin('PDA',498,87,318,183,gold);txt('CW',370,336,mint)
  }
 }
+/*end-shunt-scans*/
 /*spot-data*/
 // Each teaching point travels with its diagram, even when a shortcut changes tabs.
 const addEchoTip = (() => {
@@ -983,6 +971,11 @@ const withEchoECG = (() => {
   assign('lvES rvES','Sistol sonu',211);
   assign('tapBeam','Sistol',116,211);
   assign('hvGate','S dalgası',124,211);
+  assign('gRVES','Sistol sonu',211);
+  assign('gRVED linear gRoot effusion','Diyastol sonu',116);
+  assign('tracking','Sistol',116,211);
+  assign('gTDI','Erken diyastol',224,271);
+  assign('gVenousGate','Diyastol',216,330);
   const spectra={};
   function trace(ids,label,a,b,beats) {
     for(const id of ids.split(' ')) spectra[id]={label,a,b,beats};
@@ -998,6 +991,9 @@ const withEchoECG = (() => {
   trace('branchD','Diyastol',134,245,[[42,131],[274,363]]);
   trace('tapD','Sistol',52,138,[[52,138],[268,354],[484,570]]);
   trace('vspec pspec','Sistol',57,181,[[43,181],[293,431]]);
+  trace('gInflow','Diyastol',72,262,[[-38,56],[265,359]]);
+  trace('hcmJet','Sistol',59,223,[[49,226],[313,490]]);
+  trace('gVenousPW','Diyastol',145,264,[[36,141],[266,371]]);
   const staticBeats=[[116,211],[337,432]];
 
   // Horizontal coordinates of the actual measurement remain independent of the
