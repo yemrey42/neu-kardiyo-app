@@ -70,6 +70,17 @@
           "titleEn": "2026 AHA/ACC HCM guideline: 2024 recommendations reaffirmed, myosin inhibitors now a drug class",
           "summaryEn": "The 2026 guideline replaces the 2024 HCM guideline, but the evidence review through August 2026 found no new data that changed any recommendation; recommendations, tables and figures are identical to 2024. The only update is Take-Home Message #6: as further agents have been approved after mavacamten, cardiac myosin inhibitors are now referred to as a class, an option in obstructive HCM that remains symptomatic despite first-line therapy (beta-blocker / non-dihydropyridine CCB). Unchanged key messages: anticoagulation (preferably a DOAC) in AF regardless of CHA₂DS₂-VASc; shared decision-making on sudden death risk using adult and paediatric risk calculators; septal reduction at experienced centres for drug-refractory obstruction; light, moderate and vigorous recreational exercise has not been linked to more ventricular arrhythmias; mavacamten is contraindicated in pregnancy.",
           "sourceEn": "Ommen SR et al. · J Am Coll Cardiol 2026 (AHA/ACC/AMSSM/HRS/PACES/SCMR)"
+        },
+        {
+          "category": "Konsensüs",
+          "title": "Miyokard enfarktüsünde ilaç tedavisi: 2026 ACC bilimsel bildirisi",
+          "summary": "ACC, akut MI'da ilaç kullanımına dair güncel kanıtları ve pratik konsensüs önerilerini tek metinde topladı. Temel tedaviler: kişiye göre seçilen antiplatelet tedavi, PCI sırasında antikoagülasyon, farmakoinvaziv sistem içinde fibrinolitik, erken ve yoğun lipid düşürme, LVEF ve klinik stabiliteye göre beta bloker, yüksek riskli hastada RAAS inhibisyonu. SGLT2 inhibitörü, GLP-1 reseptör agonisti, kolşisin, transfüzyon stratejisi, influenza aşısı ve sigara bırakma da ele alındı. Vurgu: kanıtlı tedaviyi erken başlatmak, etkisiz ya da zararlı ilaçlardan kaçınmak ve sabit rejimler yerine bireysel tedavi. Antitrombotik seçimi ve süresi ile kardiyometabolik ilaçların zamanlaması hâlâ açık soru.",
+          "source": "Kontos MC ve ark. · J Am Coll Cardiol 2026 (17 Aralık)",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.127",
+          "categoryEn": "Consensus",
+          "titleEn": "Pharmacologic management of myocardial infarction: 2026 ACC scientific statement",
+          "summaryEn": "The ACC brought together current evidence and practical consensus recommendations on drug therapy in acute MI. Core therapies: individualized antiplatelet therapy, procedural anticoagulation during PCI, fibrinolysis within pharmacoinvasive systems of care, early and intensive lipid lowering, beta-blockers guided by LVEF and clinical stability, and RAAS inhibition in high-risk patients. SGLT2 inhibitors, GLP-1 receptor agonists, colchicine, transfusion strategy, influenza vaccination and smoking cessation are also covered. The emphasis: start evidence-based therapy early, avoid ineffective or harmful drugs, and move from fixed regimens to individualized care. Optimal antithrombotic choice and duration and the timing of cardiometabolic drugs remain open questions.",
+          "sourceEn": "Kontos MC et al. · J Am Coll Cardiol 2026 (17 December)"
         }
       ],
       "titleEn": "December 2026",
