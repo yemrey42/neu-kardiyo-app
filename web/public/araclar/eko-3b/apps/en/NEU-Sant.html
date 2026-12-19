@@ -619,7 +619,7 @@ function annotate(){
  const project=([x,y,z])=>[330+scale*(x*Math.cos(radians)+y*Math.sin(radians)),210+scale*(.82-z)];
  // Positions on the cut face are used so a tag remains on its chamber as the viewer turns.
  const targets=[
-  ['Pulmonary artery',0,90,[-.08,-1.12,3.08]],['Aorta',1,57,[.39,-.2,5.33]],
+  ['Pulmonary artery',0,90,[-.08,-1.12,3.08]],['Aortic',1,57,[.39,-.2,5.33]],
   ['Right atrium',0,192,[-1.83,-.22,1.32]],['Left atrium',1,192,[1.60,-.30,1.39]],
   ['Right ventricle',0,322,[-1.18,-.24,-1.8]],['Left ventricle',1,322,[2.13,-.23,-1.73]]
  ];
@@ -669,28 +669,15 @@ for(const d of [$('large'),$('guide')])d.onclick=e=>{
 
 
 // Synthetic TTE teaching plates. Coordinates shared by contours, labels and gates.
-const topics=[
- {label:'RVOT',note:'Do not use here the wide proximal RVOT in front of the aortic root on PSAX. In isolated PDA this flow represents Qs.',panels:[
- ['rd','RVOT diameter','Parasternal short axis · Early ejection','About 2–3 frames after the R wave, on the ventricular side of the pulmonary valve (PV), measure inner to inner, perpendicular to flow.'],
- ['rv','RVOT VTI','Parasternal short axis · PW Doppler','Place a 4–5 mm PW gate in the centre of flow 5–10 mm proximal to the PV. Keep the beam parallel to flow and trace the systolic envelope.']]},
- {label:'LVOT',note:'Measure LVOT diameter in mid-systole and PW VTI over the whole systolic envelope. Enter diameter in mm and VTI in cm.',panels:[
- ['ld','LVOT diameter','Parasternal long axis · Mid-systole','In mid-systole with the aortic valve open, zoom on the LVOT. Measure inner edge to inner edge between the septum and the anterior mitral leaflet, perpendicular to flow.'],
- ['lv','LVOT VTI','Apical five-chamber · PW Doppler','Place a 3–5 mm PW sample volume in the centre of the LVOT. For VTI, trace the middle of the dense band throughout systole.']]},
- {label:'ASD',note:'ASD jet velocity is not part of the Qp/Qs formula. Use the tricuspid regurgitation (TR) jet for pressure. Right atrial pressure is assessed separately.',panels:[
- ['asd','Atrial septum','Subcostal four-chamber · Colour Doppler','Image the septum perpendicular to the beam. In the example, flow from the left atrium (LA) to the right atrium (RA) is marked.'],
- ['ty','TR Vmax','Apical four-chamber · CW Doppler','Keep the CW beam parallel to the jet reaching the RA. Choose the complete, dense systolic envelope with the highest velocity.']]},
- {label:'VSD',note:'Use the CW-measured peak systolic velocity for the shunt gradient. RVOT and LVOT stroke volumes still need PW VTI. The drawing shows a muscular VSD example.',panels:[
- ['vsd','Ventricular septum','Parasternal long axis · Colour Doppler','Scan the septum from base to apex. The example shows a jet from the left ventricle (LV) to the right ventricle (RV). Confirm the defect in short-axis, apical or subcostal views.'],
- ['vspec','VSD peak velocity','CW Doppler · Systole','Measure the peak velocity of the systolic envelope. Use simultaneous systolic blood pressure in the pressure calculation.']]},
- {label:'PDA',note:'Do not use the ductal jet in place of pulmonary VTI. The RVOT sample must be proximal to where the duct joins the pulmonary artery, on the ventricular side of the pulmonary valve.',panels:[
- ['pda','Ductal connection','Suprasternal long axis · Colour Doppler','Look for the connection between the distal arch and the left pulmonary artery (LPA). In this example, flow goes from the aorta to the LPA. The high left parasternal short axis can also be used.'],
- ['pspec','PDA systolic velocity','CW Doppler · Systole and diastole','Keep the CW beam parallel to ductal flow. For systolic pressure, pick the systolic peak without confusing it with end-diastolic velocity.']]}
-];
+/*shunt-topics*/
+const topics=[{"label":"RVOT","note":"Do not use here the wide proximal RVOT in front of the aortic root on PSAX. In isolated PDA this flow represents Qs.","panels":[["rd","RVOT diameter","Parasternal short axis · Early ejection","About 2–3 frames after the R wave, on the ventricular side of the pulmonary valve (PV), measure inner to inner, perpendicular to flow."],["rv","RVOT VTI","Parasternal short axis · PW Doppler","Place a 4–5 mm PW gate in the centre of flow 5–10 mm proximal to the PV. Keep the beam parallel to flow and trace the systolic envelope."]]},{"label":"LVOT","note":"Measure LVOT diameter in mid-systole and PW VTI over the whole systolic envelope. Enter diameter in mm and VTI in cm.","panels":[["ld","LVOT diameter","Parasternal long axis · Mid-systole","In mid-systole with the aortic valve open, zoom on the LVOT. Measure inner edge to inner edge between the septum and the anterior mitral leaflet, perpendicular to flow."],["lv","LVOT VTI","Apical five-chamber · PW Doppler","Place a 3–5 mm PW sample volume in the centre of the LVOT. For VTI, trace the middle of the dense band throughout systole."]]},{"label":"ASD","note":"ASD jet velocity is not part of the Qp/Qs formula. Use the tricuspid regurgitation (TR) jet for pressure. Right atrial pressure is assessed separately.","panels":[["asd","Atrial septum","Subcostal four-chamber · Colour Doppler","Image the septum perpendicular to the beam. In the example, flow from the left atrium (LA) to the right atrium (RA) is marked."],["ty","TR Vmax","Apical four-chamber · CW Doppler","Keep the CW beam parallel to the jet reaching the RA. Choose the complete, dense systolic envelope with the highest velocity."]]},{"label":"VSD","note":"Use the CW-measured peak systolic velocity for the shunt gradient. RVOT and LVOT stroke volumes still need PW VTI. The drawing shows a muscular VSD example.","panels":[["vsd","Ventricular septum","Parasternal long axis · Colour Doppler","Scan the septum from base to apex. The example shows a jet from the left ventricle (LV) to the right ventricle (RV). Confirm the defect in short-axis, apical or subcostal views."],["vspec","VSD peak velocity","CW Doppler · Systole","Measure the peak velocity of the systolic envelope. Use simultaneous systolic blood pressure in the pressure calculation."]]},{"label":"PDA","note":"Do not use the ductal jet in place of pulmonary VTI. The RVOT sample must be proximal to where the duct joins the pulmonary artery, on the ventricular side of the pulmonary valve.","panels":[["pda","Ductal connection","Suprasternal long axis · Colour Doppler","Look for the connection between the distal arch and the left pulmonary artery (LPA). In this example, flow goes from the aorta to the LPA. The high left parasternal short axis can also be used."],["pspec","PDA systolic velocity","CW Doppler · Systole and diastole","Keep the CW beam parallel to ductal flow. For systolic pressure, pick the systolic peak without confusing it with end-diastolic velocity."]]}];
+/*end-shunt-topics*/
 let guideIndex=0,marked=true;
 const echoCache=new Map();
 function echoPlate(canvas,key){
  withEchoECG(canvas,key,marked,drawShuntScan)
 }
+/*shunt-scans*/
 function drawShuntScan(c,key,marked){
  const W=520,H=372,scale=2;
  const narrow=window.innerWidth<490;
@@ -923,6 +910,7 @@ function drawShuntScan(c,key,marked){
   beam(318,178,false);pin('PDA',498,87,318,183,gold);txt('CW',370,336,mint)
  }
 }
+/*end-shunt-scans*/
 /*spot-data*/
 // Each teaching point travels with its diagram, even when a shortcut changes tabs.
 const addEchoTip = (() => {
@@ -983,6 +971,11 @@ const withEchoECG = (() => {
   assign('lvES rvES','End-systole',211);
   assign('tapBeam','Systole',116,211);
   assign('hvGate','S wave',124,211);
+  assign('gRVES','End-systole',211);
+  assign('gRVED linear gRoot effusion','End-diastole',116);
+  assign('tracking','Systole',116,211);
+  assign('gTDI','Early diastole',224,271);
+  assign('gVenousGate','Diastole',216,330);
   const spectra={};
   function trace(ids,label,a,b,beats) {
     for(const id of ids.split(' ')) spectra[id]={label,a,b,beats};
@@ -998,6 +991,9 @@ const withEchoECG = (() => {
   trace('branchD','Diastole',134,245,[[42,131],[274,363]]);
   trace('tapD','Systole',52,138,[[52,138],[268,354],[484,570]]);
   trace('vspec pspec','Systole',57,181,[[43,181],[293,431]]);
+  trace('gInflow','Diastole',72,262,[[-38,56],[265,359]]);
+  trace('hcmJet','Systole',59,223,[[49,226],[313,490]]);
+  trace('gVenousPW','Diastole',145,264,[[36,141],[266,371]]);
   const staticBeats=[[116,211],[337,432]];
 
   // Horizontal coordinates of the actual measurement remain independent of the
@@ -1133,7 +1129,7 @@ function installEchoModes({section, loadSection, restoreModel, render}) {
   function mark() {
     document.body.dataset.mode = view;
     for (const key of ['sim','quick']) byId(key).setAttribute('aria-pressed',String(view === key));
-    byId('clear').textContent = view === 'quick' ? 'Temizle' : 'Empty form';
+    byId('clear').textContent = view === 'quick' ? 'Clear' : 'Empty form';
   }
   function set(to) {
     if (!['sim','quick'].includes(to) || view === to) return;
