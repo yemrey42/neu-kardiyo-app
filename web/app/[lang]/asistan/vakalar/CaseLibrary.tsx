@@ -287,6 +287,10 @@ function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string;
     onReveal();
   };
   const mc = c.options && c.correct;
+  const choose = (l: Letter) => {
+    setPick(l);
+    reveal();
+  };
   return (
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             {label && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>}
@@ -309,7 +313,7 @@ function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string;
                       key={o.letter}
                       type="button"
                       disabled={revealed}
-                      onClick={() => (setPick(o.letter), reveal())}
+                      onClick={() => choose(o.letter)}
                       className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left text-sm transition ${style}`}
                     >
                       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-slate-100 text-xs font-bold">{o.letter}</span>
@@ -339,6 +343,93 @@ function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string;
                 {c.source && <p className="text-xs opacity-70">{t("Kaynak", "Source")}: {c.source}</p>}
               </div>
             )}
+
+            {revealed && mc && pick && <AnswerStats c={c} pick={pick} />}
           </div>
+  );
+}
+
+const VOTE_KEY = "neu-vaka-oy-v1";
+
+function loadVotes(): Record<string, Letter> {
+  try {
+    return JSON.parse(localStorage.getItem(VOTE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+/** Soru çözüldükten sonra açılan anket görünümü: her seçeneği kaç kişinin işaretlediği. Aynı tarayıcı bir soruya bir kez oy verir. */
+function AnswerStats({ c, pick }: { c: ClinicalCase; pick: Letter }) {
+  const t = useT();
+  const [counts, setCounts] = useState<Partial<Record<Letter, number>> | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    const votes = loadVotes();
+    const first = !votes[c.id];
+    const req = first
+      ? fetch("/api/vaka-yanit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: c.id, a: pick }) })
+      : fetch(`/api/vaka-yanit?id=${encodeURIComponent(c.id)}`);
+    req
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d: { counts?: Partial<Record<Letter, number>> }) => {
+        if (!alive) return;
+        const got = { ...(d.counts ?? {}) };
+        // Kendi cevabı tablodan henüz okunmadıysa en az bir kez sayılır.
+        const own = first ? pick : votes[c.id];
+        if (!got[own]) got[own] = 1;
+        setCounts(got);
+        if (first) {
+          try {
+            localStorage.setItem(VOTE_KEY, JSON.stringify({ ...votes, [c.id]: pick }));
+          } catch {}
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [c.id, pick]);
+
+  if (!counts) return null;
+  const total = c.options!.reduce((n, o) => n + (counts[o.letter] ?? 0), 0);
+  if (!total) return null;
+  return (
+    <div className="mt-4 animate-[qin_.3s_ease-out] rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <p className="text-sm font-semibold text-slate-800">{t("Katılımcıların cevapları", "How others answered")}</p>
+        <p className="text-xs text-slate-500">{t(`${total} yanıt`, `${total} ${total === 1 ? "answer" : "answers"}`)}</p>
+      </div>
+      <div className="space-y-2">
+        {c.options!.map((o) => {
+          const n = counts[o.letter] ?? 0;
+          const pct = Math.round((n / total) * 100);
+          const correct = o.letter === c.correct;
+          const mine = o.letter === pick;
+          return (
+            <div key={o.letter} className="flex items-center gap-3 text-sm">
+              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold ${correct ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-700"}`}>
+                {o.letter}
+              </span>
+              <div className="relative h-6 flex-1 overflow-hidden rounded-md bg-white ring-1 ring-slate-200">
+                <div
+                  className={`h-full rounded-md transition-[width] duration-700 ease-out ${correct ? "bg-emerald-400" : mine ? "bg-red-300" : "bg-slate-300"}`}
+                  style={{ width: `${pct}%` }}
+                />
+                {mine && (
+                  <span className="absolute inset-y-0 left-2 flex items-center text-[11px] font-semibold text-slate-800">
+                    {t("senin cevabın", "your answer")}
+                  </span>
+                )}
+              </div>
+              <span className="w-16 shrink-0 text-right tabular-nums text-slate-700">
+                <b>{t(`%${pct}`, `${pct}%`)}</b> <span className="text-xs text-slate-400">({n})</span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
