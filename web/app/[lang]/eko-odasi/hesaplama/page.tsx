@@ -14,7 +14,7 @@ export default async function CalculatorsPage() {
   return (
     <>
       <Link href="/eko-odasi" className="text-sm text-brand">
-        {tx(lang, "← Ekokardiyografi Odası", "← Echocardiography Room")}
+        {tx(lang, "← Eko Odası", "← Echo Room")}
       </Link>
       <div className="mt-4">
         <PageTitle

@@ -62,7 +62,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
   const t = (tr: string, en: string) => (lang === "tr" ? tr : en);
   const url = (p: string) => (lang === "en" ? "/en" : "") + p;
   const echo = room === "echo";
-  const roomName = echo ? t("Ekokardiyografi Odası", "Echocardiography Room") : t("Kateter Odası", "Cath Lab");
+  const roomName = echo ? t("Eko Odası", "Echo Room") : t("Kateter Odası", "Cath Lab");
   const list: Tile[] = echo
     ? [
         ["calc", t("Eko hesaplayıcıları", "Echo calculators"), t("Kapaklar ve boşluklar", "Valves and chambers"), "#65dcff", "/eko-odasi/hesaplama"],
@@ -91,10 +91,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
   const launch = echo
     ? [url("/eko-odasi/3b-kalp"), "cube", t("3B kalbi aç", "Open 3D heart"), url("/eko-odasi/3b-kalp?tur"), "play", t("Anatomi turu", "Anatomy tour")]
     : [url("/kateter-odasi/kateterizasyon"), "cath", t("Kateteri ilerlet", "Move catheter"), url("/kateter-odasi/kateterizasyon"), "pulse", t("Basınç dalgaları", "Waveforms")];
-  return `<header class="mast"><nav class="rooms" aria-label="${t("Odalar", "Rooms")}">
- <a href="${url("/eko-odasi")}" ${echo ? 'aria-current="page"' : ""}>${icon("echo")}${t("Ekokardiyografi", "Echocardiography")}</a>
- <a href="${url("/kateter-odasi")}" ${!echo ? 'aria-current="page"' : ""}>${icon("cath")}${t("Kateter Odası", "Cath Lab")}</a></nav></header>
- <div class="neu-room-main"><div class="scene"><div class="copy">
+  return `<div class="neu-room-main"><div class="scene"><div class="copy">
  <div class="eyebrow"><svg viewBox="0 0 56 25" fill="none" aria-hidden="true"><path d="M0 13h12l3-5 4 10 6-16 5 21 5-10h6l4-4 4 4h7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>${roomName.toLocaleUpperCase(lang)}</div>
  <h1>${heading}</h1><p class="lede">${sub}</p>
  <div class="act"><a class="bigbtn" href="${launch[0]}">${icon(launch[1], 23)}${launch[2]}</a><a class="secondary" href="${launch[3]}">${icon(launch[4], 22)}${launch[5]}</a></div></div>${artwork(room, ART[room])}</div>

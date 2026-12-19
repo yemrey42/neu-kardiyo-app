@@ -23,7 +23,7 @@ export default async function Heart3DPage({ searchParams }: { searchParams: Prom
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/eko-odasi" className="text-sm text-brand">
-          {tx(lang, "← Ekokardiyografi Odası", "← Echocardiography Room")}
+          {tx(lang, "← Eko Odası", "← Echo Room")}
         </Link>
         <a href={SRC} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}

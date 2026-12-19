@@ -5,7 +5,7 @@ import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: tx(await getLang(), "Ekokardiyografi Odası", "Echocardiography Room") };
+  return { title: tx(await getLang(), "Eko Odası", "Echo Room") };
 }
 
 // Sayfa herkese açık; rapor asistanı ve artefakt modülü giriş ister (kartta kilit işareti).

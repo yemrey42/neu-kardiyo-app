@@ -13,7 +13,7 @@ export default async function ReportAssistantPage() {
   return (
     <>
       <Link href="/eko-odasi" className="text-sm text-brand">
-        ← Ekokardiyografi Odası
+        ← Eko Odası
       </Link>
       <PageTitle tone="emerald" title="TTE/TEE Rapor Asistanı" desc="Rapor metnini yapıştır; standart rapor, sonuç ve öneriler hazırlansın." />
       <ReportAssistant ready={reportAiConfigured()} />
