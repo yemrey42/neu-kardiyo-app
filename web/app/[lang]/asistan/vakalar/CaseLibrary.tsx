@@ -178,7 +178,7 @@ function Viewer({ m }: { m: CaseMedia }) {
         />
         <Signature />
         <button type="button" onClick={full} className="absolute left-3 top-3 rounded-md bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/75" aria-label={t("Tam ekran", "Full screen")}>
-          ⛶ Tam ekran
+          ⛶ {t("Tam ekran", "Full screen")}
         </button>
       </div>
     );
