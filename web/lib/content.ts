@@ -19,13 +19,13 @@ export const news: NewsItem[] = [
     slug: "yeni-odalar-ve-simulatorler",
     title: "Eko Odası, Kateter Odası ve soru bankası yenilendi",
     date: "2026-12-19",
-    summary: "Yeni oda tasarımları, genel EKO hesaplamalarıyla 3B Kalp, yenilenen simülatörler ve soru bankası. Hepsi artık İngilizce de.",
+    summary: "Yeni oda tasarımları, genel EKO hesaplamalarıyla 3B Kalp, yenilenen simülatörler ve soru bankası. İngilizce dil eklendi.",
     body:
-      "Eko Odası ve Kateter Odası yeni tasarımlarına kavuştu. 3B Kalp'e genel EKO hesaplamaları eklendi: sol ve sağ ventrikül, diyastolik fonksiyon, pulmoner hipertansiyon, aort, kardiyomiyopatiler, perikard ve hemodinami. Kateterizasyon simülatörü, hemodinami hesaplayıcısı ve transseptal ponksiyon simülasyonu yenilendi. Teorik Soru Bankası da yeni görünümüyle pratik, sınav ve seri modlarında kullanılabiliyor. Tüm araçlar artık İngilizce sitede de var.",
+      "Eko Odası ve Kateter Odası yeni tasarımlarına kavuştu. 3B Kalp'e genel EKO hesaplamaları eklendi: sol ve sağ ventrikül, diyastolik fonksiyon, pulmoner hipertansiyon, aort, kardiyomiyopatiler, perikard ve hemodinami. Kateterizasyon simülatörü, hemodinami hesaplayıcısı ve transseptal ponksiyon simülasyonu yenilendi. Teorik Soru Bankası da yeni görünümüyle pratik, sınav ve seri modlarında kullanılabiliyor. Siteye İngilizce dil eklendi.",
     titleEn: "Echo Room, Cath Lab and question bank redesigned",
-    summaryEn: "New room designs, a 3D Heart with general echo calculations, redesigned simulators and question bank. All now in English too.",
+    summaryEn: "New room designs, a 3D Heart with general echo calculations, redesigned simulators and question bank. English language added.",
     bodyEn:
-      "The Echo Room and Cath Lab have a new design. The 3D Heart now includes general echo calculations: left and right ventricle, diastolic function, pulmonary hypertension, aorta, cardiomyopathies, pericardium and haemodynamics. The catheterisation simulator, haemodynamics calculator and transseptal puncture simulation have been redesigned. The Theory Question Bank also has a new look, with practice, exam and streak modes. All tools are now available on the English site.",
+      "The Echo Room and Cath Lab have a new design. The 3D Heart now includes general echo calculations: left and right ventricle, diastolic function, pulmonary hypertension, aorta, cardiomyopathies, pericardium and haemodynamics. The catheterisation simulator, haemodynamics calculator and transseptal puncture simulation have been redesigned. The Theory Question Bank also has a new look, with practice, exam and streak modes. The site is now also available in English.",
     links: [
       { href: "/eko-odasi", label: "Eko Odası", labelEn: "Echo Room" },
       { href: "/kateter-odasi", label: "Kateter Odası", labelEn: "Cath Lab" },
