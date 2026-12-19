@@ -3,10 +3,11 @@ import { LogoLink } from "./LogoLink";
 import { LangSwitcher } from "./LangSwitcher";
 import { getLang } from "@/lib/lang";
 
-const nav = [
+// tone: oda menü öğeleri, odaların içindeki renkler (kateter kırmızı, eko turkuaz)
+const nav: { href: string; tr: string; en: string; tone?: string }[] = [
   { href: "/literatur", tr: "Literatür", en: "Literature" },
-  { href: "/kateter-odasi", tr: "Kateter Odası", en: "Cath Lab" },
-  { href: "/eko-odasi", tr: "Eko Odası", en: "Echo Room" },
+  { href: "/kateter-odasi", tr: "Kateter Odası", en: "Cath Lab", tone: "bg-gradient-to-r from-[#ff8a5c] to-[#ff3d6e] bg-clip-text font-semibold text-transparent" },
+  { href: "/eko-odasi", tr: "Eko Odası", en: "Echo Room", tone: "bg-gradient-to-r from-[#19c9b9] to-[#3a9cf2] bg-clip-text font-semibold text-transparent" },
   { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
   { href: "/calismalar", tr: "Klinik Çalışmalar", en: "Clinical Studies" },
   { href: "/haberler", tr: "Haberler", en: "News" },
@@ -20,7 +21,7 @@ export async function SiteHeader() {
         <LogoLink lang={lang} />
         <nav className="flex flex-wrap items-center gap-4 text-sm font-medium">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="inline-block transition duration-200 hover:scale-110 hover:text-brand">
+            <Link key={n.href} href={n.href} className={`inline-block transition duration-200 hover:scale-110 ${n.tone ?? "hover:text-brand"}`}>
               {n[lang]}
             </Link>
           ))}

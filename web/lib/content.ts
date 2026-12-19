@@ -16,19 +16,35 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    slug: "yeni-odalar-ve-simulatorler",
+    title: "Eko Odası, Kateter Odası ve soru bankası yenilendi",
+    date: "2026-12-19",
+    summary: "Yeni oda tasarımları, genel EKO hesaplamalarıyla 3B Kalp, yenilenen simülatörler ve soru bankası. Hepsi artık İngilizce de.",
+    body:
+      "Eko Odası ve Kateter Odası yeni tasarımlarına kavuştu. 3B Kalp'e genel EKO hesaplamaları eklendi: sol ve sağ ventrikül, diyastolik fonksiyon, pulmoner hipertansiyon, aort, kardiyomiyopatiler, perikard ve hemodinami. Kateterizasyon simülatörü, hemodinami hesaplayıcısı ve transseptal ponksiyon simülasyonu yenilendi. Teorik Soru Bankası da yeni görünümüyle pratik, sınav ve seri modlarında kullanılabiliyor. Tüm araçlar artık İngilizce sitede de var.",
+    titleEn: "Echo Room, Cath Lab and question bank redesigned",
+    summaryEn: "New room designs, a 3D Heart with general echo calculations, redesigned simulators and question bank. All now in English too.",
+    bodyEn:
+      "The Echo Room and Cath Lab have a new design. The 3D Heart now includes general echo calculations: left and right ventricle, diastolic function, pulmonary hypertension, aorta, cardiomyopathies, pericardium and haemodynamics. The catheterisation simulator, haemodynamics calculator and transseptal puncture simulation have been redesigned. The Theory Question Bank also has a new look, with practice, exam and streak modes. All tools are now available on the English site.",
+    links: [
+      { href: "/eko-odasi", label: "Eko Odası", labelEn: "Echo Room" },
+      { href: "/kateter-odasi", label: "Kateter Odası", labelEn: "Cath Lab" },
+      { href: "/asistan/soru-bankasi", label: "Teorik Soru Bankası", labelEn: "Theory Question Bank" },
+    ],
+  },
+  {
     slug: "eko-odasi-3b-kalp-ve-hesaplama",
     title: "Eko Odası'na 3B kapak görselleri ve hesaplama araçları eklendi",
     date: "2026-12-16",
     summary: "Aort, mitral, triküspit ve pulmoner kapak ile şantların 3B anatomisi ve yeni ekokardiyografi hesaplayıcıları Eko Odası'nda.",
     body:
       "Eko Odası'na iki yeni bölüm ekledik. \"3B Kalp\" bölümünde aort, mitral, triküspit ve pulmoner kapakların ve şantların anatomisini üç boyutlu modeller üzerinde döndürerek inceleyebilir; aort, mitral ve şant için hesaplamaları adım adım yapabilirsiniz. \"Eko Hesaplayıcıları\" bölümünde ise güncel ASE/EACVI kılavuzlarına dayanan, günlük pratikte sık kullandığımız ölçüm ve hesaplamaları bir arada bulabilirsiniz. Geri bildirimlerinizi bekliyoruz.",
-    titleEn: "3D valve visuals and calculation tools added to the Echo Lab",
-    summaryEn: "3D anatomy of the aortic, mitral, tricuspid and pulmonary valves and shunts, plus new echocardiography calculators, now in the Echo Lab.",
+    titleEn: "3D valve visuals and calculation tools added to the Echo Room",
+    summaryEn: "3D anatomy of the aortic, mitral, tricuspid and pulmonary valves and shunts, plus new echocardiography calculators, now in the Echo Room.",
     bodyEn:
-      "We have added two new sections to the Echocardiography Lab. In \"3D Heart\" you can rotate and explore 3D models of the aortic, mitral, tricuspid and pulmonary valves and of shunts, and work through aortic, mitral and shunt calculations step by step. \"Echo Calculators\" brings together the measurements and calculations we use most in daily practice, based on current ASE/EACVI guidelines. We look forward to your feedback.",
+      "We have added two new sections to the Echo Room. In \"3D Heart\" you can rotate and explore 3D models of the aortic, mitral, tricuspid and pulmonary valves and of shunts, and work through aortic, mitral and shunt calculations step by step. \"Echo Calculators\" brings together the measurements and calculations we use most in daily practice, based on current ASE/EACVI guidelines. We look forward to your feedback.",
     links: [
       { href: "/eko-odasi/3b-kalp", label: "3B Kalp", labelEn: "3D Heart" },
-      { href: "/eko-odasi/hesaplama", label: "Eko Hesaplayıcıları", labelEn: "Echo Calculators" },
     ],
   },
   {

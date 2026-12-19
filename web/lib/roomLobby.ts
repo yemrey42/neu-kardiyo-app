@@ -65,7 +65,6 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
   const roomName = echo ? t("Eko Odası", "Echo Room") : t("Kateter Odası", "Cath Lab");
   const list: Tile[] = echo
     ? [
-        ["calc", t("Eko hesaplayıcıları", "Echo calculators"), t("Kapaklar ve boşluklar", "Valves and chambers"), "#65dcff", "/eko-odasi/hesaplama"],
         ["diastole", t("Diyastolik fonksiyon", "Diastolic function"), t("Dolum basıncı ve evre", "Filling pressure and grade"), "#ae94ff", "/eko-odasi/diyastolik-fonksiyon"],
         ["cases", t("Klinikten vakalar", "Clinical cases"), t("Eko görüntüleri ve videolar", "Images and videos"), "#ff83a4", "/asistan/vakalar"],
         ["report", t("Rapor asistanı", "Report assistant"), t("TTE ve TEE raporları", "TTE and TEE reports"), "#ffc680", "/eko-odasi/rapor-asistani", true],
