@@ -1,0 +1,104 @@
+/* eslint-disable */
+// Çizimler ve ikonlar tasarım dosyasından birebir alındı.
+export type Room = "echo" | "cath";
+
+const icons: Record<string, string> = {
+ echo:'<path d="M12 3 2 17q10 8 20 0L12 3Z M7 11q5 3 10 0M4.5 14.5q7.5 5 15 0M12 3v14" />',
+ cath:'<path d="M2 21h3c6 0 12-5 12-10V8a4 4 0 0 0-8 0v2a2.5 2.5 0 0 0 5 0V9M17 6l4-4M16 3l4 4M4 17l3 5"/>',
+ full:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/>', shrink:'<path d="M3 8h5V3m8 0v5h5m0 8h-5v5M3 16h5v5"/>',
+ cube:'<path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.4 4.5l9.1 5.1"/>',
+ play:'<circle cx="12" cy="12" r="9.6"/><path d="M10 8.6v6.8l5.6-3.4Z" stroke-width="1.1" fill="currentColor"/>',
+ pulse:'<path d="M1 12h5l3-8 5 16 3-8h6"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
+ book:'<path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 15v2"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/>'
+};
+const icon = (name: string, n = 22) =>`<svg width="${n}" height="${n}" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icons[name]}</svg>`;
+function badgeArt(id: string, col: string) {
+ const glow=`url(#gl-${id})`,face=`url(#fc-${id})`;
+ const line = (d: string, s = 'currentColor', w = 1.7) =>`<path d="${d}" stroke="${s}" stroke-width="${w}"/>`;
+ const box = (x: number, y: number, w: number, h: number, r: number, fill = face) =>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+ const dot = (x: number, y: number, r = 2) =>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" stroke="none"/>`;
+ const organ=`<path d="M29 30C27 18 40 16 43 23C51 15 62 24 55 34L43 45Z" fill="${face}"/>`;
+ const pulse=line('M21 32H34l3-6 5 13 5-17 4 10h12','#e6faff',2);
+ const diagrams: Record<string, string> = {
+ calc:`<g transform="rotate(-9 45 32)">${box(23,6,44,57,8,glow)}${box(20,3,44,57,8)}${box(25,9,34,12,3,"#0e2942")}${line('M31 16h5l3-4 3 6 3-3h8','#b5ffff',1.4)}${[0,1,2,3,4,5,6,7,8].map((i) =>box(26+i%3*12,27+Math.floor(i/3)*10,7,5,1.6,i==8?'white':glow)).join('')}</g>`,
+ diastole:`${box(5,10,79,45,7)}<g opacity=".3" stroke-width=".7"><path d="M6 22h76M6 34h76M6 46h76M21 10v45M34 10v45M47 10v45M60 10v45M73 10v45"/></g><path d="M10 45h8Q23 44 26 16Q30 38 40 45h5Q52 43 56 29Q61 43 67 45h11" fill="${glow}" stroke-width="2"/>${line('M10 45h68M26 17h11M56 29h10','#d3faff',1)}${dot(26,16)}${dot(56,29)}`,
+ cases:`<g transform="rotate(-6 40 32)"><path d="M8 48V15Q8 9 13 9h21l8 7h31q5 0 5 6v25Z" fill="${face}"/>${box(16,19,56,28,5,"#181b36")}<path fill="${face}" d="M6 29q0-4 4-4h67q4 0 4 4l-4 23q-1 5-6 5H16q-5 0-6-5Z"/>${line('M20 41h13l4-7 5 15 5-19 4 11h13','#ffe4f5',2.2)}</g>`,
+ report:`${box(20,6,47,55,6,glow)}${box(16,3,47,55,6)}${box(24,11,14,12,2,glow)}${line('M31 14v6m-3-3h6M43 14h12m-12 6h9M24 31h30m-30 7h18m-18 7h13','#fff8df',1.7)}<path d="M47 52l4-10 22-22q5-3 8 4L58 48Z" fill="${glow}"/>${line('M71 23l6 5M47 52l6-3-3-3','#fff8e7')}`,
+ teach:`<g transform="rotate(-5 40 31)">${box(8,6,71,46,7,face)}<path d="M42 11L17 38Q41 54 68 38Z" fill="${glow}"/><path d="M42 17L28 37Q42 43 57 37Z" fill="#101f32"/><path d="M36 33q6-14 8 3l3-9 4 8" stroke="#ebffff"/>${line('M34 53v5m18-5v5M23 59h40','currentColor',2)}</g>`,
+ septal:`<ellipse cx="44" cy="32" rx="24" ry="29" transform="rotate(25 44 32)" fill="${face}"/><ellipse cx="44" cy="32" rx="16" ry="21" transform="rotate(25 44 32)" fill="#14182d"/>${line('M3 57Q19 59 28 42Q36 28 48 30L80 19',glow,5)}${line('M3 56Q19 58 28 41Q36 27 48 29L80 18','#ffe6cb',1.6)}${dot(49,29,3.3)}`,
+ hemo:`${box(5,5,79,50,7)}${line('M10 44h66M10 23h66M10 35h66','#647eaa',.7)}${line('M10 42q6 0 9-19t10 6l2-3 5 16h4q6 0 9-19t10 6l2-3 5 16h12','#b4edff',2)}${line('M29 59h32','currentColor',3)}${dot(20,17)}${dot(50,17)}`,
+ coronary:`<g transform="translate(-23 -17) scale(1.55)">${organ}${line('M44 23l-3 8 6 10m-5-8-6 2m6-7 9 3M42 31l-8-4','#eee6ff',1.1)}</g>`
+ };
+ return `<svg class="artwork" viewBox="0 0 90 65" width="90" height="65" fill="none" stroke="${col}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="gl-${id}" x2=".45" y2="1"><stop stop-color="white"/><stop offset=".3" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".18"/></linearGradient><linearGradient id="fc-${id}" x2="1" y2="1"><stop stop-color="${col}" stop-opacity=".42"/><stop offset="1" stop-color="${col}" stop-opacity=".035"/></linearGradient></defs>${diagrams[id]}</svg>`
+}
+function artwork(room: Room, src: string) {
+ const ticks = Array.from({ length: 120 }, (_, i) =>`<path d="M350 36v${i%10===0?12:i%5===0?7:3.3}" transform="rotate(${i*3} 350 270)" opacity="${i%10===0?.78:.38}"/>`).join('');
+ const sky = Array.from({ length: 110 }, (_, i) =>`<i style="left:${(i*57.15)%100}%;top:${(i*43.21+i*i*1.559)%100}%;width:${i%4===0?2.3:1.4}px;aspect-ratio:1;animation-delay:-${i%11*.53}s"></i>`).join('');
+ const wave=room==='echo'?'M0 82H108q10-16 23 0h27l9 18 12-85 15 118 10-51h23q22-37 45 0h490q10-16 23 0h23l9 15 12-76 15 110 12-49h21q24-37 47 0h96':
+ 'M0 100Q46 116 60 95C83 15 102 3 120 41L132 59l6-10q17 40 65 46l26 3c23-1 30-88 75-66l29 17 95 28H730C762 88 770 3 801 30l21 30 7-10q12 36 72 45h120';
+ return `<div class="art" aria-hidden="true"><div class="sky">${sky}</div><svg class="radar" viewBox="0 0 700 540" fill="none" stroke="currentColor">
+  <g stroke-width=".8"><circle cx="350" cy="270" r="235" opacity=".18"/><circle cx="350" cy="270" r="194" opacity=".12"/>
+  <ellipse cx="350" cy="270" rx="326" ry="161" transform="rotate(-28 350 270)" opacity=".19" stroke-dasharray="3 5"/>
+  <circle cx="350" cy="270" r="257" opacity=".23" stroke-dasharray="153 365 345 108 162 410" transform="rotate(-70 350 270)"/>
+  <g class="rotor">${ticks}<circle cx="350" cy="36" r="3" fill="currentColor"/><circle cx="350" cy="36" r="8" opacity=".43"/></g></g>
+  <path d="M51 175h13m-6.5-6v12m533 189h13m-6.5-6v12M217 480h11m-5.5-6v12" stroke-width="1.1" opacity=".65"/>
+  </svg><svg class="trace" viewBox="0 0 1020 154" preserveAspectRatio="none" stroke="currentColor" fill="none">
+  <path d="${wave}" stroke-width="1.3" opacity=".53" /><path class="sweep" d="${wave}" pathLength="1330" stroke-width="2.2" opacity=".94"/></svg>
+ <img class="hologram" draggable="false" alt="" src="${src}"></div>`;
+}
+
+type Tile = [id: string, title: string, sub: string, color: string, href?: string, locked?: boolean];
+
+const ART: Record<Room, string> = { echo: "/odalar/eko-kalp.webp", cath: "/odalar/kateter-kalp.webp" };
+
+// Eko Odası / Kateter Odası giriş sayfası (emre'nin 2026-12-19 tasarımı, NEU-Eko-Kateter-Odalari.html).
+// Tek dosyalık tasarımdaki lobi aynen alındı; araçlar dosyanın içinde değil sitedeki sayfalarında açılır.
+// Metinler sabit ve bizim yazdığımız içerik olduğu için HTML olarak üretilir.
+export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean): string {
+  const t = (tr: string, en: string) => (lang === "tr" ? tr : en);
+  const url = (p: string) => (lang === "en" ? "/en" : "") + p;
+  const echo = room === "echo";
+  const roomName = echo ? t("Ekokardiyografi Odası", "Echocardiography Room") : t("Kateter Odası", "Cath Lab");
+  const list: Tile[] = echo
+    ? [
+        ["calc", t("Eko hesaplayıcıları", "Echo calculators"), t("Kapaklar ve boşluklar", "Valves and chambers"), "#65dcff", "/eko-odasi/hesaplama"],
+        ["diastole", t("Diyastolik fonksiyon", "Diastolic function"), t("Dolum basıncı ve evre", "Filling pressure and grade"), "#ae94ff", "/eko-odasi/diyastolik-fonksiyon"],
+        ["cases", t("Klinikten vakalar", "Clinical cases"), t("Eko görüntüleri ve videolar", "Images and videos"), "#ff83a4", "/asistan/vakalar"],
+        ["report", t("Rapor asistanı", "Report assistant"), t("TTE ve TEE raporları", "TTE and TEE reports"), "#ffc680", "/eko-odasi/rapor-asistani", true],
+        ["teach", t("Artefakt eğitimi", "Echo artefacts"), t("Görüntü ve raporlama", "Imaging and reporting"), "#60e9c5", "/eko-odasi/eko-raporlama-artefakt", true],
+      ]
+    : [
+        ["septal", t("Transseptal ponksiyon", "Transseptal puncture"), t("Eş zamanlı floroskopi ve TEE", "Simultaneous fluoroscopy and TEE"), "#ff9a77", "/kateter-odasi/transseptal-ponksiyon"],
+        ["hemo", t("Hemodinami hesaplayıcısı", "Haemodynamics calculator"), t("Debi, dirençler ve şantlar", "Output, resistance and shunts"), "#70d4fc", "/kateter-odasi/hemodinami"],
+        ["coronary", t("Koroner anjiyografi", "Coronary angiography"), t("Eğitim ve simülasyon", "Training and simulation"), "#b59cf8"],
+      ];
+  const tile = ([id, title, sub, color, href, locked]: Tile) => {
+    if (!href) {
+      return `<button type="button" class="tile" style="--tone:${color}" disabled><span class="badge soon">${t("Yakında", "Coming soon")}</span>${badgeArt(id, color)}<span><span class="title">${title}</span><small>${sub}</small></span></button>`;
+    }
+    const lock = locked && !signedIn;
+    const badge = lock ? `<span class="badge" title="${t("Giriş yaparak kullanılır", "Sign in to use")}">${icon("lock", 17)}</span>` : "";
+    return `<a class="tile" style="--tone:${color}" href="${url(href)}">${badge}${badgeArt(id, color)}<span><span class="title">${title}</span><small>${sub}</small></span></a>`;
+  };
+  const heading = echo ? t("Kalbi <span>keşfet.</span>", "Explore the <span>heart.</span>") : t("Basıncı <span>izle.</span>", "Trace the <span>pressure.</span>");
+  const sub = echo
+    ? t("Atan kalbi üç boyutlu incele. Kapaklara ve şantlara yakından bak, ölçüm rehberine ve hesaplamalara geç.", "Explore a beating heart in 3D. Inspect the valves and shunts, then open measurement guides and calculators.")
+    : t("Kateteri kalp boşluklarında ilerlet. Basınç dalgalarının her konumda nasıl değiştiğini EKG ile birlikte izle.", "Advance the catheter through the heart. Follow the pressure waveform alongside the ECG at each position.");
+  const launch = echo
+    ? [url("/eko-odasi/3b-kalp"), "cube", t("3B kalbi aç", "Open 3D heart"), url(lang === "en" ? "/eko-odasi/3b-kalp" : "/eko-odasi/3b-kalp?tur"), "play", t("Anatomi turu", "Anatomy tour")]
+    : [url("/kateter-odasi/kateterizasyon"), "cath", t("Kateteri ilerlet", "Move catheter"), url("/kateter-odasi/kateterizasyon"), "pulse", t("Basınç dalgaları", "Waveforms")];
+  return `<header class="mast"><nav class="rooms" aria-label="${t("Odalar", "Rooms")}">
+ <a href="${url("/eko-odasi")}" ${echo ? 'aria-current="page"' : ""}>${icon("echo")}${t("Ekokardiyografi", "Echocardiography")}</a>
+ <a href="${url("/kateter-odasi")}" ${!echo ? 'aria-current="page"' : ""}>${icon("cath")}${t("Kateter Odası", "Cath Lab")}</a></nav></header>
+ <div class="neu-room-main"><div class="scene"><div class="copy">
+ <div class="eyebrow"><svg viewBox="0 0 56 25" fill="none" aria-hidden="true"><path d="M0 13h12l3-5 4 10 6-16 5 21 5-10h6l4-4 4 4h7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>${roomName.toLocaleUpperCase(lang)}</div>
+ <h1>${heading}</h1><p class="lede">${sub}</p>
+ <div class="act"><a class="bigbtn" href="${launch[0]}">${icon(launch[1], 23)}${launch[2]}</a><a class="secondary" href="${launch[3]}">${icon(launch[4], 22)}${launch[5]}</a></div></div>${artwork(room, ART[room])}</div>
+ <section class="shelf"><h2 class="shelf-title">${echo ? t("Araçlar ve eğitim", "Tools and learning") : t("Simülasyon ve hesaplamalar", "Simulation and calculations")}</h2>
+ <div class="tiles" style="--columns:${list.length}">${list.map(tile).join("")}</div></section></div>
+ <footer class="foot">${icon("info", 16)}${t("Sağlık profesyonellerinin eğitimi içindir.", "For healthcare professional education.")}</footer>`;
+}

@@ -2,7 +2,7 @@ import { bySection, loadQuestionBank } from "@/lib/questionBank";
 import { LETTERS, type Letter } from "@/lib/questionTypes";
 import { cleanName, saveStreak, scoreStreak, topStreaks, type StreakAnswer } from "@/lib/streakBoard";
 
-// Teorik soru bankası seri liderlik tablosu: GET ilk 3, POST biten seriyi kaydeder.
+// Teorik soru bankası seri liderlik tablosu: GET ilk 3 (?n ile en fazla 10), POST biten seriyi kaydeder.
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 // Basit hız sınırı (sunucu örneği içinde): IP başına dakikada 5 kayıt.
@@ -15,8 +15,11 @@ function limited(ip: string) {
   return recent.length > 5;
 }
 
-export async function GET() {
-  return json(200, { top: await topStreaks(3) });
+// ?n=10: soru odasındaki "Tümünü gör" listesi için en fazla ilk 10.
+const topN = (request: Request) => Math.max(1, Math.min(10, Number(new URL(request.url).searchParams.get("n")) || 3));
+
+export async function GET(request: Request) {
+  return json(200, { top: await topStreaks(topN(request)) });
 }
 
 export async function POST(request: Request) {
@@ -50,5 +53,5 @@ export async function POST(request: Request) {
       saved = false;
     }
   }
-  return json(200, { streak, saved, top: await topStreaks(3) });
+  return json(200, { streak, saved, top: await topStreaks(topN(request)) });
 }
