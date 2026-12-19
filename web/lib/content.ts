@@ -28,7 +28,6 @@ export const news: NewsItem[] = [
       "We have added two new sections to the Echocardiography Lab. In \"3D Heart\" you can rotate and explore 3D models of the aortic, mitral, tricuspid and pulmonary valves and of shunts, and work through aortic, mitral and shunt calculations step by step. \"Echo Calculators\" brings together the measurements and calculations we use most in daily practice, based on current ASE/EACVI guidelines. We look forward to your feedback.",
     links: [
       { href: "/eko-odasi/3b-kalp", label: "3B Kalp", labelEn: "3D Heart" },
-      { href: "/eko-odasi/hesaplama", label: "Eko Hesaplayıcıları", labelEn: "Echo Calculators" },
     ],
   },
   {

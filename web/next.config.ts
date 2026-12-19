@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {
     return [
+      { source: "/eko-odasi/hesaplama", destination: "/eko-odasi/3b-kalp", permanent: false },
+      { source: "/en/eko-odasi/hesaplama", destination: "/en/eko-odasi/3b-kalp", permanent: false },
       { source: "/soru-bankasi", destination: "/asistan/soru-bankasi", permanent: true },
       // Ekokardiyografi Odası üst menüye taşındı.
       { source: "/asistan/eko-odasi/:path*", destination: "/eko-odasi/:path*", permanent: true },
