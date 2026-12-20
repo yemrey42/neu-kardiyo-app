@@ -49,15 +49,15 @@ export const news: NewsItem[] = [
   },
   {
     slug: "web-sitemiz-yayinda",
-    title: "Klinik web sitemiz hazırlanıyor",
+    title: "Klinik web sitemiz yayında",
     date: "2026-11-27",
-    summary: "Haberler, literatür, eğitim, soru bankası ve klinik çalışmalar tek çatı altında.",
+    summary: "Haberler, literatür, eğitim içerikleri ve soru bankası tek çatı altında.",
     body:
-      "NEÜ Kardiyoloji Kliniği'nin yeni web sitesi hazırlık aşamasındadır. Klinik içi duyurular, eğitim içerikleri ve yürütülen çalışmalar bu sitede yer alacaktır.",
-    titleEn: "Our clinic website is being built",
-    summaryEn: "News, literature, education, a question bank and clinical studies under one roof.",
+      "NEÜ Kardiyoloji Kliniği'nin web sitesi yayında. Klinik duyuruları, güncel literatür, Kateter Odası ve Eko Odası eğitim içerikleri ile soru bankası bu sitede yer alıyor.",
+    titleEn: "Our clinic website is live",
+    summaryEn: "News, literature, educational content and a question bank under one roof.",
     bodyEn:
-      "The new website of the NEU Cardiology Clinic is under construction. Clinic announcements, educational content and our ongoing studies will be published here.",
+      "The NEU Cardiology Clinic website is now live. Clinic announcements, current literature, Cath Lab and Echo Room educational content and our question bank are all here.",
   },
   {
     slug: "haftalik-egitim-programi",
