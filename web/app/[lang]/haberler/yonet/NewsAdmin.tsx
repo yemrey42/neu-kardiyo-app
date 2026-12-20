@@ -8,9 +8,11 @@ import { refreshNews } from "./actions";
 import { ImageShare } from "@/components/news/ImageShare";
 
 type Pending = { file: File; preview: string };
-type Draft = { id?: string; kategori: PostKategori; title: string; summary: string; body: string; images: PostImage[] };
+type Draft = { id?: string; kategori: PostKategori; title: string; summary: string; body: string; images: PostImage[]; date: string; origAt?: string };
 
-const EMPTY: Draft = { kategori: "haber", title: "", summary: "", body: "", images: [] };
+/** Türkiye saatine göre YYYY-MM-DD. */
+const dayOf = (d: Date | string) => new Date(d).toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+const emptyDraft = (): Draft => ({ kategori: "haber", title: "", summary: "", body: "", images: [], date: dayOf(new Date()) });
 const MAX_SIDE = 2000;
 const label = (k: PostKategori) => POST_SECTIONS.find((s) => s.key === k)?.label ?? k;
 
@@ -32,7 +34,7 @@ async function shrink(file: File): Promise<{ blob: Blob; w: number; h: number }>
 export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
   const router = useRouter();
   const [posts, setPosts] = useState(initial);
-  const [draft, setDraft] = useState<Draft>(EMPTY);
+  const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [pending, setPending] = useState<Pending[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -43,7 +45,7 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
 
   function reset() {
     pending.forEach((p) => URL.revokeObjectURL(p.preview));
-    setDraft(EMPTY);
+    setDraft(emptyDraft());
     setPending([]);
     setRemoved([]);
   }
@@ -57,6 +59,7 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!draft.title.trim()) return setMsg({ ok: false, text: "Başlık gerekli." });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)) return setMsg({ ok: false, text: "Tarih seçin." });
     if (!draft.body.trim() && !draft.images.length && !pending.length)
       return setMsg({ ok: false, text: "Metin veya fotoğraf ekleyin." });
     const sb = getSupabaseBrowserClient();
@@ -78,6 +81,13 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
         summary: isNews ? draft.summary.trim() : "",
         body: draft.body.trim(),
         images,
+        // Tarih değişmediyse saatine dokunma; yeni veya değişen tarih Türkiye saatiyle öğlene yazılır.
+        published_at:
+          draft.origAt && dayOf(draft.origAt) === draft.date
+            ? draft.origAt
+            : draft.date === dayOf(new Date()) && !draft.origAt
+              ? new Date().toISOString()
+              : new Date(`${draft.date}T12:00:00+03:00`).toISOString(),
       };
       const res = draft.id
         ? await sb.from("haberler").update({ ...row, updated_at: new Date().toISOString() }).eq("id", draft.id).select().single()
@@ -85,7 +95,11 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
       if (res.error) throw new Error(res.error.message);
       if (removed.length) await sb.storage.from(PHOTO_BUCKET).remove(removed);
       const saved = res.data as NewsPost;
-      setPosts((ps) => (draft.id ? ps.map((p) => (p.id === saved.id ? saved : p)) : [saved, ...ps]));
+      setPosts((ps) =>
+        (draft.id ? ps.map((p) => (p.id === saved.id ? saved : p)) : [saved, ...ps]).sort((a, b) =>
+          b.published_at.localeCompare(a.published_at),
+        ),
+      );
       await refreshNews();
       router.refresh();
       reset();
@@ -114,7 +128,16 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
 
   function edit(p: NewsPost) {
     reset();
-    setDraft({ id: p.id, kategori: p.kategori, title: p.title, summary: p.summary, body: p.body, images: p.images });
+    setDraft({
+      id: p.id,
+      kategori: p.kategori,
+      title: p.title,
+      summary: p.summary,
+      body: p.body,
+      images: p.images,
+      date: dayOf(p.published_at),
+      origAt: p.published_at,
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -137,10 +160,22 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
             </button>
           ))}
         </div>
-        <label className="block text-sm font-medium text-slate-700">
-          Başlık
-          <input className={`${input} mt-1`} value={draft.title} maxLength={200} onChange={(e) => set("title", e.target.value)} />
-        </label>
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_11rem]">
+          <label className="block text-sm font-medium text-slate-700">
+            Başlık
+            <input className={`${input} mt-1`} value={draft.title} maxLength={200} onChange={(e) => set("title", e.target.value)} />
+          </label>
+          <label className="block text-sm font-medium text-slate-700">
+            Tarih
+            <input
+              type="date"
+              className={`${input} mt-1`}
+              value={draft.date}
+              max={dayOf(new Date())}
+              onChange={(e) => set("date", e.target.value)}
+            />
+          </label>
+        </div>
         {isNews && (
           <label className="block text-sm font-medium text-slate-700">
             Kısa özet
