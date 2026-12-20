@@ -21,7 +21,7 @@ export default async function StudiesPage() {
     <>
       <PageTitle tone="sky"
         title={tx(lang, "Çalışma Alanı", "Workspace")}
-        desc={tx(lang, "Kliniğimizde yürütülen çalışmalar. Veri girişi yalnızca yetkili araştırma ekibine açıktır ve yalnızca anonimleştirilmiş veri kabul eder.", "Studies conducted in our clinic. Data entry is open only to the authorised research team and accepts anonymised data only.")}
+        desc={tx(lang, "Yetkili ekip girişi.", "Authorised team sign-in.")}
       />
       <StudyCards studies={studies} lang={lang} />
 
