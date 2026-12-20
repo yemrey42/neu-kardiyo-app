@@ -11,7 +11,11 @@ export type { NewsPost, PostKategori };
 export const NEWS_TAG = "haberler";
 
 /** "Kliniğimizden anılar" sayfası: haber listesinde değil, ayrı kutuda gösterilir. */
-export const MEMORIES_SLUG = "haftalik-egitim-programi";
+export const MEMORIES_SLUG = "anilar";
+
+/** Anı bölümlerinin kendi adresi: /haberler/anjiyo, /haberler/servis … */
+export const MEMORY_SECTIONS = POST_SECTIONS.filter((s) => s.key !== "haber");
+export const memorySection = (slug: string) => MEMORY_SECTIONS.find((s) => s.key === slug);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

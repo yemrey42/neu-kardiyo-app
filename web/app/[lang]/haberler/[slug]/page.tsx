@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/LocalLink";
 import { news } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { photoUrl, postById, MEMORIES_SLUG as MEMORIES } from "@/lib/newsPosts";
+import { photoUrl, postById, MEMORIES_SLUG as MEMORIES, MEMORY_SECTIONS, memorySection } from "@/lib/newsPosts";
 import { ImageShare } from "@/components/news/ImageShare";
 import { PhotoMasonry } from "@/components/PhotoMasonry";
 import { ClinicMemories, postPhotos } from "@/components/news/ClinicMemories";
@@ -13,13 +13,15 @@ import { pick, tx } from "@/lib/i18n";
 export const revalidate = 300;
 
 export function generateStaticParams() {
-  return news.map((n) => ({ slug: n.slug }));
+  return [...news.map((n) => ({ slug: n.slug })), ...MEMORY_SECTIONS.map((s) => ({ slug: s.key }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const item = news.find((n) => n.slug === slug);
   if (item) return { title: pick(await getLang(), item.title, item.titleEn) };
+  const sec = memorySection(slug);
+  if (sec) return { title: pick(await getLang(), sec.label, sec.labelEn) };
   const post = await postById(slug);
   return post ? { title: post.title } : {};
 }
@@ -29,6 +31,22 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
   const lang = await getLang();
   const back = <Link href="/haberler" className="text-sm text-brand">{tx(lang, "← Tüm haberler", "← All news")}</Link>;
   const item = news.find((n) => n.slug === slug);
+  const memories = news.find((n) => n.slug === MEMORIES);
+  // Anı bölümü sayfası: /haberler/anjiyo …
+  const sec = memorySection(slug);
+  if (sec && memories) {
+    const title = pick(lang, sec.label, sec.labelEn);
+    return (
+      <article className="max-w-5xl">
+        <Link href={`/haberler/${MEMORIES}`} className="text-sm text-brand">← {pick(lang, memories.title, memories.titleEn)}</Link>
+        <h1 className="mt-4 text-3xl font-bold">{title}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <ImageShare path={`/haberler/${sec.key}`} title={`${pick(lang, memories.title, memories.titleEn)}: ${title}`} summary={pick(lang, memories.summary, memories.summaryEn)} />
+        </div>
+        <ClinicMemories only={sec.key} />
+      </article>
+    );
+  }
   if (item) {
     return (
       <article className={item.slug === MEMORIES ? "max-w-5xl" : "max-w-3xl"}>

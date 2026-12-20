@@ -60,7 +60,7 @@ export const news: NewsItem[] = [
       "The NEU Cardiology Clinic website is now live. Clinic announcements, current literature, Cath Lab and Echo Room educational content and our question bank are all here.",
   },
   {
-    slug: "haftalik-egitim-programi",
+    slug: "anilar",
     title: "Kliniğimizden anılar",
     date: "2026-11-20",
     summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi ve eğitimlerimizden kareler.",
