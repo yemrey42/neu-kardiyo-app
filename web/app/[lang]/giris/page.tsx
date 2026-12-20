@@ -25,8 +25,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         title={tx(lang, "Ekip Girişi", "Team Sign-in")}
         desc={tx(
           lang,
-          "Klinik çalışmalar, Asistan Odası ve Eko Odası için e-posta ve şifrenizle giriş yapın.",
-          "Sign in with your email and password for Clinical Studies, the Residents' Room and the Echo Room.",
+          "Çalışma Alanı, Asistan Odası ve Eko Odası için e-posta ve şifrenizle giriş yapın.",
+          "Sign in with your email and password for the Workspace, the Residents' Room and the Echo Room.",
         )}
       />
       {email ? (

@@ -9,7 +9,7 @@ const nav: { href: string; tr: string; en: string; tone?: string }[] = [
   { href: "/kateter-odasi", tr: "Kateter Odası", en: "Cath Lab", tone: "bg-gradient-to-r from-[#ff8a5c] to-[#ff3d6e] bg-clip-text font-semibold text-transparent" },
   { href: "/eko-odasi", tr: "Eko Odası", en: "Echo Room", tone: "bg-gradient-to-r from-[#19c9b9] to-[#3a9cf2] bg-clip-text font-semibold text-transparent" },
   { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
-  { href: "/calismalar", tr: "Klinik Çalışmalar", en: "Clinical Studies" },
+  { href: "/calismalar", tr: "Çalışma Alanı", en: "Workspace" },
   { href: "/haberler", tr: "Haberler", en: "News" },
 ];
 

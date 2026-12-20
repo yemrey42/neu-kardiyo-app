@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? { default: "NEU Cardiology Clinic", template: "%s | NEU Cardiology" }
       : { default: "NEÜ Kardiyoloji Kliniği", template: "%s | NEÜ Kardiyoloji" },
     description: en
-      ? "NEU Cardiology Clinic: clinic news, current literature, education, question bank and clinical studies."
-      : "NEÜ Kardiyoloji Kliniği: klinik haberleri, güncel literatür, eğitim, soru bankası ve klinik çalışmalar.",
+      ? "NEU Cardiology Clinic: clinic news, current literature, education and question bank."
+      : "NEÜ Kardiyoloji Kliniği: klinik haberleri, güncel literatür, eğitim ve soru bankası.",
   };
 }
 

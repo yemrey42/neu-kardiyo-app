@@ -15,16 +15,16 @@ export async function TeamGate({
   note?: string;
 }) {
   const lang = await getLang();
-  title ??= tx(lang, "Klinik Çalışmalar", "Clinical Studies");
+  title ??= tx(lang, "Çalışma Alanı", "Workspace");
   text ??= tx(
     lang,
-    "Kliniğimizde yürütülen çalışmaların listesi, ayrıntıları ve veri girişi yalnızca yetkili araştırma ekibine açıktır. Devam etmek için ekip e-postanız ve şifrenizle giriş yapın.",
-    "The list of studies conducted in our clinic, their details and data entry are open only to the authorised research team. Sign in with your team email and password to continue.",
+    "Yetkili ekip girişi. Devam etmek için ekip e-postanız ve şifrenizle giriş yapın.",
+    "Authorised team sign-in. Sign in with your team email and password to continue.",
   );
   note ??= tx(
     lang,
-    "Hesabınız yoksa çalışma sorumlusundan erişim isteyin. Sitede yalnızca anonimleştirilmiş veri tutulur.",
-    "If you do not have an account, ask the study lead for access. Only anonymised data are stored on the site.",
+    "Hesabınız yoksa klinik sorumlusundan erişim isteyin.",
+    "If you do not have an account, ask the clinic lead for access.",
   );
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
