@@ -61,14 +61,14 @@ export const news: NewsItem[] = [
   },
   {
     slug: "haftalik-egitim-programi",
-    title: "Haftalık eğitim toplantıları",
+    title: "Kliniğimizden anılar",
     date: "2026-11-20",
     hidden: true, // emre 2026-12-16: şimdilik listeden kaldırıldı
-    summary: "Asistan eğitim programı, eğitim sunumları ve eğitimlerden anılar.",
-    body: "Kliniğimizde her hafta asistan eğitim toplantıları ve olgu sunumları yapılmaktadır. Toplantılarda sunulan eğitim sunumları ve eğitimlerden kareler bu sayfada yer alır.",
-    titleEn: "Weekly training meetings",
-    summaryEn: "Residents' training programme, training presentations and memories from our sessions.",
-    bodyEn: "Every week our clinic holds residents' training meetings and case presentations. The presentations given at these meetings and photos from the sessions are collected on this page.",
+    summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi ve eğitimlerimizden kareler.",
+    body: "Kliniğimizin anjiyo laboratuvarından, servisinden, koroner yoğun bakımından, ekokardiyografi laboratuvarından ve haftalık eğitim toplantılarından kareler.",
+    titleEn: "Memories from our clinic",
+    summaryEn: "Photos from our cath lab, ward, coronary care unit, echocardiography lab and training sessions.",
+    bodyEn: "Photos from our clinic's cath lab, ward, coronary care unit, echocardiography lab and weekly training meetings.",
   },
 ];
 

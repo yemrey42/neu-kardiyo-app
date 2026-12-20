@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "@/lib/supabaseConfig";
 
 // Oturum gerektiren (veya oturum çerezini yenilemesi gereken) yollar.
-const AUTH_PATHS = /^\/(calismalar|giris|asistan|eko-odasi|moduller|egitim-arsivi\/sunumlar|api\/soru-medya|api\/eko-rapor)(\/|$)/;
+const AUTH_PATHS = /^\/(calismalar|giris|asistan|eko-odasi|moduller|egitim-arsivi\/sunumlar|api\/soru-medya|api\/eko-rapor|haberler\/yonet)(\/|$)/;
 
 // Dil yönlendirmesi: Türkçe sayfalar öneksiz (/literatur -> içeride /tr/literatur),
 // İngilizce sayfalar /en altında. /tr/... adresleri öneksiz hâline yönlendirilir.
@@ -45,12 +45,14 @@ export async function proxy(request: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
+  // "editor" rolü (yalnızca haber paylaşımı) ekip içeriğine erişemez.
+  const team = !!data.user && data.user.app_metadata?.role !== "editor";
   // Ekokardiyografi Odası modüllerinin HTML dosyaları girişsiz doğrudan açılmasın.
   // Eğitim sunumları da yalnızca giriş yapan ekibe.
-  if (!data.user && pathname.startsWith("/egitim-arsivi/sunumlar/")) {
+  if (!team && pathname.startsWith("/egitim-arsivi/sunumlar/")) {
     return NextResponse.redirect(new URL("/giris?next=/haberler/haftalik-egitim-programi", request.url));
   }
-  if (!data.user && pathname.startsWith("/moduller/")) {
+  if (!team && pathname.startsWith("/moduller/")) {
     return NextResponse.redirect(new URL("/eko-odasi", request.url));
   }
   return response;

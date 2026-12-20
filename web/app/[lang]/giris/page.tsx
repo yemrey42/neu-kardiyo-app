@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/PageTitle";
-import { currentUserEmail } from "@/lib/supabaseServer";
+import Link from "@/components/LocalLink";
+import { currentUser, canEditNews } from "@/lib/supabaseServer";
 import { getLang } from "@/lib/lang";
 import { localHref, tx } from "@/lib/i18n";
 import { LoginForm } from "./LoginForm";
@@ -13,7 +14,8 @@ export const dynamic = "force-dynamic";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const lang = await getLang();
-  const email = await currentUserEmail();
+  const user = await currentUser();
+  const email = user?.email;
   const raw = (await searchParams).next ?? "";
   // Yalnızca site içi adreslere geri dönülür.
   const next = raw.startsWith("/") && !raw.startsWith("//") ? raw : undefined;
@@ -32,6 +34,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <input type="hidden" name="lang" value={lang} />
           <input type="hidden" name="next" value={localHref(lang, "/giris")} />
           <p>{tx(lang, "Giriş yapıldı:", "Signed in as")} <b>{email}</b></p>
+          {canEditNews(user) && (
+            <p>
+              <Link href="/haberler/yonet" className="font-semibold text-brand hover:underline">{tx(lang, "Haber Yönetimi →", "News admin →")}</Link>
+            </p>
+          )}
           <button className="rounded border px-3 py-1">{tx(lang, "Çıkış", "Sign out")}</button>
         </form>
       ) : (

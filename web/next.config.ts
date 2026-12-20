@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { qualities: [75, 90] },
+  images: {
+    qualities: [75, 90],
+    // Haber Yönetimi'nden yüklenen fotoğraflar (Supabase Storage, herkese açık "haber-foto" deposu)
+    remotePatterns: [{ protocol: "https", hostname: "oyupmosqmvlibykbsgzf.supabase.co", pathname: "/storage/v1/object/public/haber-foto/**" }],
+  },
   // Vercel'in ücretsiz planında "Function Storage" 10 GB ile sınırlı ve her dağıtımın fonksiyon paketleri bu kotaya sayılıyor.
   // Fonksiyonların hiç okumadığı dosyalar pakete girmesin: public/ altında yalnızca klasör listesi okunan
   // galeri, egitim-arsivi ve kongre-kareleri kalır (bkz. PhotoStrip, lib/trainingMedia); sharp'ın Vercel'de
