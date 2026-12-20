@@ -63,7 +63,6 @@ export const news: NewsItem[] = [
     slug: "haftalik-egitim-programi",
     title: "Kliniğimizden anılar",
     date: "2026-11-20",
-    hidden: true, // emre 2026-12-16: şimdilik listeden kaldırıldı
     summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi ve eğitimlerimizden kareler.",
     body: "Kliniğimizin anjiyo laboratuvarından, servisinden, koroner yoğun bakımından, ekokardiyografi laboratuvarından ve haftalık eğitim toplantılarından kareler.",
     titleEn: "Memories from our clinic",
