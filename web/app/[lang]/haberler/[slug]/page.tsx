@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/LocalLink";
 import { news } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { photoUrl, postById } from "@/lib/newsPosts";
+import { photoUrl, postById, MEMORIES_SLUG as MEMORIES } from "@/lib/newsPosts";
 import { ImageShare } from "@/components/news/ImageShare";
 import { PhotoMasonry } from "@/components/PhotoMasonry";
 import { ClinicMemories, postPhotos } from "@/components/news/ClinicMemories";
@@ -11,8 +11,6 @@ import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
 
 export const revalidate = 300;
-
-const MEMORIES = "haftalik-egitim-programi";
 
 export function generateStaticParams() {
   return news.map((n) => ({ slug: n.slug }));

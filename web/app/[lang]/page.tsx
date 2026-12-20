@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { ModuleStory } from "@/components/home/ModuleStory";
 import { Reveal } from "@/components/home/Reveal";
 import { PhotoStrip } from "@/components/home/PhotoStrip";
+import { MemoriesBox } from "@/components/news/MemoriesBox";
 import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
 
@@ -28,7 +29,8 @@ export default async function Home() {
 
       <ModuleStory />
 
-      <section className="py-24">
+      <section className="grid gap-8 py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div>
         <Reveal>
           <div className="mb-8 flex items-end justify-between">
             <div>
@@ -50,6 +52,10 @@ export default async function Home() {
             </Reveal>
           ))}
         </div>
+        </div>
+        <Reveal delay={0.2} className="h-full">
+          <MemoriesBox />
+        </Reveal>
       </section>
 
       <PhotoStrip />
