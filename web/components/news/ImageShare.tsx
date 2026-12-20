@@ -82,33 +82,24 @@ async function render({ title, summary, date, image, lang }: CardInput & { lang:
   g.addColorStop(1, "rgba(12,10,14,0.96)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  const top = ctx.createLinearGradient(0, 0, 0, 220);
-  top.addColorStop(0, "rgba(12,10,14,0.55)");
-  top.addColorStop(1, "rgba(12,10,14,0)");
-  ctx.fillStyle = top;
-  ctx.fillRect(0, 0, W, 220);
 
-  // Üstte marka rozeti.
   const brand = lang === "en" ? "NEU Cardiology" : "NEÜ Kardiyoloji";
-  ctx.font = "700 34px NeuSans, sans-serif";
-  const bw = ctx.measureText(brand).width + 56;
-  ctx.fillStyle = "#b91c1c";
-  ctx.beginPath();
-  ctx.roundRect(PAD, PAD, bw, 64, 32);
-  ctx.fill();
-  ctx.fillStyle = "#fff";
-  ctx.textBaseline = "middle";
-  ctx.fillText(brand, PAD + 28, PAD + 33);
 
-  // Alttan yukarı: alt bilgi, özet, başlık, tarih.
-  ctx.textBaseline = "alphabetic";
-  let y = H - PAD;
+  // En altta klinik şeridi: görselin siteden geldiği belli olsun.
+  const BAND = 104;
   ctx.fillStyle = "#b91c1c";
-  ctx.fillRect(PAD, y - 6, 72, 6);
-  ctx.font = "600 30px NeuSans, sans-serif";
-  ctx.fillStyle = "rgba(255,255,255,0.85)";
-  ctx.fillText("neu-cardio.com.tr", PAD + 96, y);
-  y -= 70;
+  ctx.fillRect(0, H - BAND, W, BAND);
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fff";
+  ctx.font = "700 36px NeuSans, sans-serif";
+  ctx.fillText(brand, PAD, H - BAND / 2 + 2);
+  ctx.font = "700 34px NeuGrotesk, NeuSans, sans-serif";
+  const site = "www.neu-cardio.com.tr";
+  ctx.fillText(site, W - PAD - ctx.measureText(site).width, H - BAND / 2 + 2);
+
+  // Alttan yukarı: özet, başlık, tarih.
+  ctx.textBaseline = "alphabetic";
+  let y = H - BAND - 56;
 
   const textW = W - PAD * 2;
   if (summary) {
