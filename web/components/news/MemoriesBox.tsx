@@ -14,8 +14,8 @@ export async function MemoriesBox() {
   const href = `/haberler/${MEMORIES_SLUG}`;
   const memories = posts.filter((p) => p.kategori !== "haber");
   const photos = [
-    ...memories.flatMap((p) => p.images.map((i) => ({ src: photoUrl(i.path), alt: p.title, anchor: `#${p.kategori}` }))),
-    ...training.photos.map((p) => ({ src: p.src, alt: p.title, anchor: "#egitim" })),
+    ...memories.flatMap((p) => p.images.map((i) => ({ src: photoUrl(i.path), alt: p.title, to: `/haberler/${p.kategori}` }))),
+    ...training.photos.map((p) => ({ src: p.src, alt: p.title, to: "/haberler/egitim" })),
   ].slice(0, 6);
   const sections = POST_SECTIONS.filter((s) => s.key !== "haber" && memories.some((p) => p.kategori === s.key));
 
@@ -29,7 +29,7 @@ export async function MemoriesBox() {
       {photos.length > 0 && (
         <div className="mt-4 grid grid-cols-3 gap-2">
           {photos.map((p) => (
-            <Link key={p.src} href={`${href}${p.anchor}`} className="group relative aspect-square overflow-hidden rounded-lg bg-fuchsia-100">
+            <Link key={p.src} href={p.to} className="group relative aspect-square overflow-hidden rounded-lg bg-fuchsia-100">
               <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 120px, 30vw" className="object-cover transition group-hover:scale-105" />
             </Link>
           ))}
@@ -38,7 +38,7 @@ export async function MemoriesBox() {
       {sections.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           {sections.map((s) => (
-            <Link key={s.key} href={`${href}#${s.key}`} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-fuchsia-900 ring-1 ring-fuchsia-200 hover:bg-fuchsia-100">
+            <Link key={s.key} href={`/haberler/${s.key}`} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-fuchsia-900 ring-1 ring-fuchsia-200 hover:bg-fuchsia-100">
               {pick(lang, s.label, s.labelEn)}
             </Link>
           ))}

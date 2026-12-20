@@ -263,7 +263,7 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
                 </p>
               </div>
               <ImageShare
-                path={p.kategori === "haber" ? `/haberler/${p.id}` : `/haberler/haftalik-egitim-programi#${p.kategori}`}
+                path={p.kategori === "haber" ? `/haberler/${p.id}` : `/haberler/${p.kategori}`}
                 title={p.title}
                 summary={p.summary || p.body.slice(0, 220)}
                 date={new Date(p.published_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}

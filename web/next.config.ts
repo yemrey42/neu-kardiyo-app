@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/eko-odasi/hesaplama", destination: "/eko-odasi/3b-kalp", permanent: false },
       { source: "/en/eko-odasi/hesaplama", destination: "/en/eko-odasi/3b-kalp", permanent: false },
+      // Kliniğimizden anılar sayfasının adresi sadeleşti (2026-12-20).
+      { source: "/haberler/haftalik-egitim-programi", destination: "/haberler/anilar", permanent: true },
+      { source: "/en/haberler/haftalik-egitim-programi", destination: "/en/haberler/anilar", permanent: true },
       { source: "/soru-bankasi", destination: "/asistan/soru-bankasi", permanent: true },
       // Ekokardiyografi Odası üst menüye taşındı.
       { source: "/asistan/eko-odasi/:path*", destination: "/eko-odasi/:path*", permanent: true },
