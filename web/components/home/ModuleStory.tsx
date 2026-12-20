@@ -64,7 +64,7 @@ const items: Item[] = [
     textEn: "Questions sorted by category, instant feedback and referenced explanations.", accent: "text-violet-600 bg-violet-50", wash: "bg-violet-100/70",
     text: "Kategorilere ayrılmış sorular, anında geri bildirim ve kaynaklı açıklamalar.",
     visual: <Checklist /> },
-  { href: "/calismalar", title: "Klinik çalışmalar", titleEn: "Clinical studies",
+  { href: "/calismalar", title: "Çalışma alanı", titleEn: "Workspace",
     textEn: "Information on our ongoing studies and anonymised data entry for the authorised team.", accent: "text-brand bg-red-50", wash: "bg-rose-100/70",
     text: "Yürüttüğümüz çalışmalar hakkında bilgi ve yetkili ekip için anonim veri girişi.",
     visual: <Bars /> },

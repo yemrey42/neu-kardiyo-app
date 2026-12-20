@@ -9,7 +9,7 @@ import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: tx(await getLang(), "Klinik Çalışmalar", "Clinical Studies") };
+  return { title: tx(await getLang(), "Çalışma Alanı", "Workspace") };
 }
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export default async function StudiesPage() {
   return (
     <>
       <PageTitle tone="sky"
-        title={tx(lang, "Klinik Çalışmalar", "Clinical Studies")}
+        title={tx(lang, "Çalışma Alanı", "Workspace")}
         desc={tx(lang, "Kliniğimizde yürütülen çalışmalar. Veri girişi yalnızca yetkili araştırma ekibine açıktır ve yalnızca anonimleştirilmiş veri kabul eder.", "Studies conducted in our clinic. Data entry is open only to the authorised research team and accepts anonymised data only.")}
       />
       <StudyCards studies={studies} lang={lang} />

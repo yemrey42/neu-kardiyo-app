@@ -15,7 +15,7 @@ export async function TeamGate({
   note?: string;
 }) {
   const lang = await getLang();
-  title ??= tx(lang, "Klinik Çalışmalar", "Clinical Studies");
+  title ??= tx(lang, "Çalışma Alanı", "Workspace");
   text ??= tx(
     lang,
     "Kliniğimizde yürütülen çalışmaların listesi, ayrıntıları ve veri girişi yalnızca yetkili araştırma ekibine açıktır. Devam etmek için ekip e-postanız ve şifrenizle giriş yapın.",
