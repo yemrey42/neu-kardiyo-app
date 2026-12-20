@@ -26,6 +26,11 @@ create table if not exists public.haberler (
 
 alter table public.haberler enable row level security;
 
+-- Yeni Supabase projelerinde tablolara otomatik yetki verilmiyor; sitenin okuyabilmesi
+-- ve editörün yazabilmesi için gerekli (satır bazlı kurallar aşağıda ayrıca sınırlar).
+grant select on public.haberler to anon, authenticated;
+grant insert, update, delete on public.haberler to authenticated;
+
 create or replace function public.is_haber_editor() returns boolean
 language sql stable as $$
   select coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') in ('editor', 'admin');
