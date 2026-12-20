@@ -10,6 +10,9 @@ export type { NewsPost, PostKategori };
 // Tablo henüz kurulmadıysa veya Supabase'e ulaşılamazsa boş liste döner; site eskisi gibi çalışır.
 export const NEWS_TAG = "haberler";
 
+/** "Kliniğimizden anılar" sayfası: haber listesinde değil, ayrı kutuda gösterilir. */
+export const MEMORIES_SLUG = "haftalik-egitim-programi";
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function query(params: string, fresh = false): Promise<NewsPost[]> {
@@ -38,7 +41,7 @@ export async function postById(id: string): Promise<NewsPost | null> {
   return rows[0] ?? null;
 }
 
-/** Sitedeki sabit (gizli olmayan) haberler + panelden gelen "haber" paylaşımları, en yenisi önce. */
+/** Sitedeki sabit (gizli olmayan, anılar hariç) haberler + panelden gelen "haber" paylaşımları, en yenisi önce. */
 export async function allNews(): Promise<(NewsItem & { cover?: string })[]> {
   const posts = (await allPosts()).filter((p) => p.kategori === "haber");
   const fromPanel = posts.map((p) => ({
@@ -49,5 +52,5 @@ export async function allNews(): Promise<(NewsItem & { cover?: string })[]> {
     body: p.body,
     cover: p.images[0] ? photoUrl(p.images[0].path) : undefined,
   }));
-  return [...fromPanel, ...visibleNews].sort((a, b) => b.date.localeCompare(a.date));
+  return [...fromPanel, ...visibleNews.filter((n) => n.slug !== MEMORIES_SLUG)].sort((a, b) => b.date.localeCompare(a.date));
 }
