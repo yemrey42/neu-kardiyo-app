@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { POST_SECTIONS, PHOTO_BUCKET, photoUrl, type NewsPost, type PostImage, type PostKategori } from "@/lib/newsPostTypes";
 import { refreshNews } from "./actions";
+import { ImageShare } from "@/components/news/ImageShare";
 
 type Pending = { file: File; preview: string };
 type Draft = { id?: string; kategori: PostKategori; title: string; summary: string; body: string; images: PostImage[] };
@@ -226,6 +227,13 @@ export function NewsAdmin({ initial }: { initial: NewsPost[] }) {
                   {label(p.kategori)} · {new Date(p.published_at).toLocaleDateString("tr-TR")}
                 </p>
               </div>
+              <ImageShare
+                path={p.kategori === "haber" ? `/haberler/${p.id}` : `/haberler/haftalik-egitim-programi#${p.kategori}`}
+                title={p.title}
+                summary={p.summary || p.body.slice(0, 220)}
+                date={new Date(p.published_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
+                image={p.images[0] ? photoUrl(p.images[0].path) : undefined}
+              />
               <button onClick={() => edit(p)} className="text-xs font-semibold text-amber-700 hover:underline">Düzenle</button>
               <button onClick={() => remove(p)} className="text-xs font-semibold text-rose-700 hover:underline">Sil</button>
             </li>

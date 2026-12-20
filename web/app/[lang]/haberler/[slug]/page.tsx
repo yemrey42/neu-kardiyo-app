@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "@/components/LocalLink";
 import { news } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { postById } from "@/lib/newsPosts";
+import { photoUrl, postById } from "@/lib/newsPosts";
+import { ImageShare } from "@/components/news/ImageShare";
 import { PhotoMasonry } from "@/components/PhotoMasonry";
 import { ClinicMemories, postPhotos } from "@/components/news/ClinicMemories";
 import type { Metadata } from "next";
@@ -35,7 +36,15 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
       <article className={item.slug === MEMORIES ? "max-w-5xl" : "max-w-3xl"}>
         {back}
         <h1 className="mt-4 text-3xl font-bold">{pick(lang, item.title, item.titleEn)}</h1>
-        {item.slug !== MEMORIES && <p className="mt-1 text-sm text-slate-500">{formatDate(item.date, lang)}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          {item.slug !== MEMORIES && <p className="text-sm text-slate-500">{formatDate(item.date, lang)}</p>}
+          <ImageShare
+            path={`/haberler/${item.slug}`}
+            title={pick(lang, item.title, item.titleEn)}
+            summary={pick(lang, item.summary, item.summaryEn)}
+            date={item.slug !== MEMORIES ? formatDate(item.date, lang) : undefined}
+          />
+        </div>
         <p className="mt-6 max-w-3xl leading-relaxed">{pick(lang, item.body, item.bodyEn)}</p>
         {item.links && (
           <div className="mt-6 flex flex-wrap gap-3">
@@ -58,7 +67,16 @@ export default async function NewsDetail({ params }: { params: Promise<{ slug: s
     <article className="max-w-4xl">
       {back}
       <h1 className="mt-4 text-3xl font-bold">{post.title}</h1>
-      <p className="mt-1 text-sm text-slate-500">{formatDate(post.published_at, lang)}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        <p className="text-sm text-slate-500">{formatDate(post.published_at, lang)}</p>
+        <ImageShare
+          path={`/haberler/${post.id}`}
+          title={post.title}
+          summary={post.summary || post.body.slice(0, 220)}
+          date={formatDate(post.published_at, lang)}
+          image={post.images[0] ? photoUrl(post.images[0].path) : undefined}
+        />
+      </div>
       {post.summary && <p className="mt-4 max-w-3xl text-lg text-slate-700">{post.summary}</p>}
       {post.body && <p className="mt-4 max-w-3xl whitespace-pre-line leading-relaxed">{post.body}</p>}
       {post.images.length > 0 && <PhotoMasonry photos={postPhotos(post)} />}
