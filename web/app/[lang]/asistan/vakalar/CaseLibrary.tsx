@@ -103,7 +103,11 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
               <p className="text-xs font-medium uppercase tracking-wide text-brand">{c.category}</p>
               {c.title && <h2 className="mt-1 font-semibold text-slate-900">{c.title}</h2>}
               <p className={`mt-1 line-clamp-3 text-sm ${c.title ? "text-slate-600" : "text-slate-800"}`}>{c.history || c.question}</p>
-              {c.followUps?.length ? <p className="mt-2 text-xs font-medium text-slate-500">{c.followUps.length + 1} {t("soru", "questions")}</p> : null}
+              {c.followUps?.length ? (
+                <p className="mt-3 inline-block rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white">
+                  {c.followUps.length + 1} {t("soru", "questions")}
+                </p>
+              ) : null}
             </div>
           </button>
         ))}
@@ -281,7 +285,7 @@ function CaseView({
             <div key={q.id} ref={i === shown - 1 && i > 0 ? nextRef : undefined} className="scroll-mt-24">
               <QuestionCard
                 c={q}
-                label={steps.length > 1 ? `${t("Soru", "Question")} ${i + 1} / ${steps.length}` : undefined}
+                step={steps.length > 1 ? { i: i + 1, n: steps.length } : undefined}
                 onReveal={() => {
                   setAnswered((n) => Math.max(n, i + 1));
                   if (i === steps.length - 1) onReveal();
@@ -304,7 +308,7 @@ function CaseView({
   );
 }
 
-function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string; onReveal: () => void }) {
+function QuestionCard({ c, step, onReveal }: { c: ClinicalCase; step?: { i: number; n: number }; onReveal: () => void }) {
   const [pick, setPick] = useState<Letter | null>(null);
   const t = useT();
   const [revealed, setRevealed] = useState(false);
@@ -319,7 +323,18 @@ function QuestionCard({ c, label, onReveal }: { c: ClinicalCase; label?: string;
   };
   return (
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            {label && <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>}
+            {step && (
+              <div className="mb-3 inline-flex items-center gap-3 rounded-xl bg-brand px-3 py-1.5 text-sm font-bold text-white shadow-sm">
+                <span>
+                  {t("Soru", "Question")} {step.i} / {step.n}
+                </span>
+                <span className="flex gap-1" aria-hidden>
+                  {Array.from({ length: step.n }, (_, k) => (
+                    <span key={k} className={`h-2 w-2 rounded-full ${k < step.i ? "bg-white" : "bg-white/35"}`} />
+                  ))}
+                </span>
+              </div>
+            )}
             <p className="whitespace-pre-line text-lg font-semibold leading-relaxed text-slate-900">{c.question}</p>
 
             {mc && (
