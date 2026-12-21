@@ -39,11 +39,12 @@ export const JOURNALS = [
 ];
 
 // Genel tıp dergilerinden yalnızca kardiyovasküler konulu makaleler alınır
-// (sedef, onkoloji vb. yayınlar akışa düşmesin).
+// (sedef, onkoloji vb. yayınlar akışa düşmesin). MeSH yalnızca ana konu ([majr]) olarak sayılır:
+// [mh] yan etki olarak geçen "Bradycardia" gibi terimlerle meme kanseri çalışmasını da alıyordu.
 const GENERAL_JOURNALS = ["N Engl J Med", "Lancet", "JAMA"];
 const CARDIO_FILTER = [
-  '"Cardiovascular Diseases"[mh]',
-  '"Cardiovascular Agents"[mh]',
+  '"Cardiovascular Diseases"[majr]',
+  '"Cardiovascular Agents"[majr]',
   "cardi*[ti]",
   "heart[ti]",
   "coronary[ti]",
