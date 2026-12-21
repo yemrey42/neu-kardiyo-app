@@ -103,7 +103,7 @@ export function CaseLibrary({ cases }: { cases: ClinicalCase[] }) {
               <p className="text-xs font-medium uppercase tracking-wide text-brand">{c.category}</p>
               {c.title && <h2 className="mt-1 font-semibold text-slate-900">{c.title}</h2>}
               <p className={`mt-1 line-clamp-3 text-sm ${c.title ? "text-slate-600" : "text-slate-800"}`}>{c.history || c.question}</p>
-              {c.followUps?.length ? <p className="mt-2 text-xs font-medium text-slate-500">{c.followUps.length + 1} soru</p> : null}
+              {c.followUps?.length ? <p className="mt-2 text-xs font-medium text-slate-500">{c.followUps.length + 1} {t("soru", "questions")}</p> : null}
             </div>
           </button>
         ))}
@@ -214,6 +214,15 @@ function CaseView({
 }) {
   const t = useT();
   const [active, setActive] = useState(0);
+  // Çok sorulu vakada sorular sırayla açılır: bir soru cevaplanınca "Sonraki soru" düğmesi çıkar.
+  const steps = [c, ...(c.followUps ?? [])];
+  const [shown, setShown] = useState(1);
+  const [answered, setAnswered] = useState(0);
+  const nextRef = useRef<HTMLDivElement>(null);
+  const showNext = () => {
+    setShown((n) => n + 1);
+    requestAnimationFrame(() => nextRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   return (
     <div className="space-y-5">
@@ -268,9 +277,26 @@ function CaseView({
               <p className="whitespace-pre-line">{c.history}</p>
             </div>
           )}
-          <QuestionCard c={c} label={c.followUps?.length ? t("Soru 1", "Question 1") : undefined} onReveal={onReveal} />
-          {c.followUps?.map((f, i) => (
-            <QuestionCard key={f.id} c={f} label={`${t("Soru", "Question")} ${i + 2}`} onReveal={() => {}} />
+          {steps.slice(0, shown).map((q, i) => (
+            <div key={q.id} ref={i === shown - 1 && i > 0 ? nextRef : undefined} className="scroll-mt-24">
+              <QuestionCard
+                c={q}
+                label={steps.length > 1 ? `${t("Soru", "Question")} ${i + 1} / ${steps.length}` : undefined}
+                onReveal={() => {
+                  setAnswered((n) => Math.max(n, i + 1));
+                  if (i === steps.length - 1) onReveal();
+                }}
+              />
+              {i === shown - 1 && answered > i && i < steps.length - 1 && (
+                <button
+                  type="button"
+                  onClick={showNext}
+                  className="mt-3 w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark"
+                >
+                  {t(`Sonraki soru (${i + 2}/${steps.length}) →`, `Next question (${i + 2}/${steps.length}) →`)}
+                </button>
+              )}
+            </div>
           ))}
         </section>
       </div>
