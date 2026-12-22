@@ -1,6 +1,19 @@
 {
   "cases": [
     {
+      "date": "2026-12-22",
+      "title": "Aort kapak replasmanından 36 yıl sonra asendan aort psödoanevrizması ve sinüs Valsalva rüptürü",
+      "summary": "36 yıl önce aort kapak replasmanı yapılan 70 yaşındaki erkek hasta, 3 yıldır ilerleyen nefes darlığıyla başvurdu; TTE psödoanevrizma şüphesi uyandırdı, TEE ise normal çalışan mekanik kapak, ciddi paravalvüler kaçak ve sinüs Valsalva'dan sağ atriyuma ek bir jet gösterdi. Kardiyak BT, sağ koroner arter çıkışını tutan 59 × 45 × 52 mm boyutunda asendan aort psödoanevrizmasını ve sinüs Valsalva'nın sağ atriyuma rüptürünü ayrıntılı olarak ortaya koydu. Hastaya psödoanevrizma rezeksiyonu, otolog perikardla aort kökü rekonstrüksiyonu, sağ koroner arter reimplantasyonu ve biyoprotez aort kapak replasmanı yapıldı.",
+      "modality": "Kardiyak BT",
+      "source": "European Heart Journal – Case Reports · 15 Aralık 2026",
+      "url": "https://doi.org/10.1093/ehjcr/ytag900",
+      "titleEn": "Ascending aortic pseudoaneurysm and sinus of Valsalva rupture 36 years after aortic valve replacement",
+      "summaryEn": "A 70-year-old man with aortic valve replacement 36 years earlier presented with 3 years of progressive dyspnoea; transthoracic echocardiography raised suspicion of a pseudoaneurysm, and transoesophageal echocardiography showed a normally functioning mechanical valve, severe paravalvular leak and an additional jet from the sinus of Valsalva to the right atrium. Cardiac CT defined a 59 × 45 × 52 mm ascending aortic pseudoaneurysm involving the right coronary artery origin, with rupture of the sinus of Valsalva into the right atrium. He underwent pseudoaneurysm resection, aortic root reconstruction with autologous pericardium, right coronary artery reimplantation and bioprosthetic aortic valve replacement.",
+      "modalityEn": "Cardiac CT",
+      "sourceEn": "European Heart Journal – Case Reports · 15 December 2026",
+      "video": true
+    },
+    {
       "date": "2026-12-21",
       "title": "Ekstravasküler ICD lead yer değişimini taklit eden perikardiyal efüzyon ve uygunsuz şok",
       "summary": "MYBPC3 varyantlı, obstrüktif olmayan hipertrofik kardiyomiyopatisi olan 37 yaşındaki kadın hastaya primer koruma amacıyla ekstravasküler ICD takıldı; 3 ay sonra empedans uyarısı, görüntülemede elektrotta lateral yer değişimi ve atriyal oversensing gelişti. Multimodalite görüntüleme lead perforasyonu veya yapısal bozukluk olmadan geniş, çevresel perikardiyal efüzyon gösterdi; şüpheli Lyme ilişkili perikardiyal tutulum için antibiyotik ve antiinflamatuvar tedaviyle efüzyon geriledi, lead konumu ve empedans düzeldi. Süren atriyal oversensing daha sonra uygunsuz şoka yol açtı ve algılama vektörünün yeniden programlanması ile pulmoner ven izolasyonu sonrası uygunsuz tedaviler durdu.",
