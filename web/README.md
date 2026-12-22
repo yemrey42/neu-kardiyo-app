@@ -67,16 +67,17 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
 
 | Bölüm | Yol | Erişim |
 |---|---|---|
-| Acil EKG simülasyonu | `/ekg/simulasyon` | Herkese açık |
-| EKG okuma (500 sentetik EKG) | `/ekg/okuma` | Ekip girişi ya da stajyer şifresi |
+| Simülasyon (36 vaka) ve Yaklaşım | `/ekg/simulasyon` | Herkese açık |
+| Örnek EKG'ler (500 sentetik EKG) | `/ekg/okuma` | Ekip girişi ya da stajyer şifresi |
 | Gerçek EKG'ler (eklenince görünür) | `/ekg/gercek` | Ekip girişi ya da stajyer şifresi |
 | Yarışmaya katıl | `/ekg/katil?kod=…` | Herkese açık (6 haneli kod / karekod) |
 | Yarışma aç, sonuçlar, stajyer şifresi | `/ekg/yarisma` | Ekip girişi |
 
 - **Kurulum:** `supabase/ekg-odasi.sql` Supabase → SQL Editor'da bir kez çalıştırılır. Yeni ortam değişkeni gerekmez.
-- **Simülasyon:** `public/simulasyon/ekg/` (`ekg.js` 12 derivasyon üreteci, `vakalar.js` vakalar ve yaklaşım kartları, `hasta/` görseller).
-  Hastalar kurgusaldır; görseller CC0 MakeHuman modeliyle bilgisayarda üretilmiştir.
-- **EKG okuma bankası:** `tools/ekg-bankasi/` altındaki `uret.js` (1–100), `ek1.js`, `ek2.js`, `ek3.js` (101–500) düzenlenir, `node tools/ekg-bankasi/uret.js` ile `web/lib/ekgBankasi.json` yeniden üretilir.
+- **Sayfa:** `public/simulasyon/ekg/` tek sayfa, üç sekme (`index.html`, `oda.css`, `oda.js`). Tasarım, vakalar ve hasta görselleri `NEU-EKG-Odasi.html` dosyasından.
+  `vakalar.js` 36 vaka ve yaklaşım kartları, `sim-ekg.js` bu vakaların EKG'si, `ekg.js` 500 EKG'nin üreteci ve ortak EKG kâğıdı.
+  Hastalar kurgusaldır.
+- **Örnek EKG bankası:** `tools/ekg-bankasi/` altındaki `uret.js` (1–100), `ek1.js`, `ek2.js`, `ek3.js` (101–500) düzenlenir, `node tools/ekg-bankasi/uret.js` ile `web/lib/ekgBankasi.json` yeniden üretilir.
   Bankayı `/api/ekg-bankasi` yalnızca yetkili kullanıcıya verir; yarışmacı yalnızca o an sorulan EKG'nin çizim verisini alır.
 - **Gerçek EKG ekleme:** görsel Drive'da soru görselleri klasörünün altındaki **EKG** klasörüne, satır soru tablosunun `Fotograflar`
   sekmesine eklenir (Kategori `EKG - …`, dosya adı `GorselURL`). Depo herkese açık olduğu için gerçek EKG'ler **asla** depoya konmaz.

@@ -17,12 +17,12 @@ const tarih = (s: string) => new Date(s).toLocaleString("tr-TR", { day: "numeric
 function simAdaylari(): Aday[] {
   const v = window.VAKA;
   if (!v) return [];
-  return v.liste.map((x, i) => {
-    const s = x.dx.map((m) => [Math.random(), m] as const).sort((a, b) => a[0] - b[0]).map(([, m], k) => ({ h: HARF[k], m }));
+  return v.liste.map((x) => {
+    const s = x.sec.map((m) => [Math.random(), m] as const).sort((a, b) => a[0] - b[0]).map(([, m], k) => ({ h: HARF[k], m }));
     return {
       id: `sim-${x.id}`,
       konu: v.grup.find((g) => g.id === x.g)?.ad ?? "",
-      soru: { metin: `${x.yas} yaşında ${x.c === "K" ? "kadın" : "erkek"}: “${x.sikayet}” ${x.klinik} Tanı ne?`, secenekler: s, dogru: s.find((o) => o.m === x.tani)!.h, aciklama: x.bulgu.join(". ") + ".", gorsel: `sim:${i}` },
+      soru: { metin: `${x.yas} yaş, ${x.c === "K" ? "kadın" : "erkek"}. ${x.oyku} ${x.soru}`, secenekler: s, dogru: s.find((o) => o.m === x.sec[x.dogru])!.h, aciklama: x.bulgu, gorsel: `sim:${x.id}` },
     };
   });
 }
@@ -103,7 +103,7 @@ function Kurulum({ gercek, banka, ac }: { gercek: Aday[]; banka: Aday[]; ac: (id
         <p className="mt-2 text-slate-600">Soruları seçin, yarışmayı açın, karekodu perdeye yansıtın. Stajyerler telefondan cevaplar, sonuçlar burada görünür.</p>
         {hata && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-red-800">{hata}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          {([["banka", `EKG okuma (${banka.length})`], ["sim", `Acil hastalar (${sim.length})`], ...(gercek.length ? [["gercek", `Gerçek EKG'ler (${gercek.length})`] as const] : [])] as const).map(([k, ad]) => (
+          {([["banka", `Örnek EKG'ler (${banka.length})`], ["sim", `Simülasyon (${sim.length})`], ...(gercek.length ? [["gercek", `Gerçek EKG'ler (${gercek.length})`] as const] : [])] as const).map(([k, ad]) => (
             <button key={k} onClick={() => { setKaynak(k); setKonu(""); setZor(0); }} aria-pressed={kaynak === k} className={`rounded-full px-4 py-2 font-medium ${kaynak === k ? "bg-slate-900 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"}`}>{ad}</button>
           ))}
           <span className="ml-auto flex gap-3 text-sm font-medium text-brand">
@@ -182,7 +182,7 @@ function SinifSifresi() {
       try { await rpc("ekg_sifre_belirle", { p_sifre: v }); setM({ ok: true, t: `Yeni şifre: ${v.trim()}. Eski şifreyle girenler çıkarıldı.` }); setV(""); } catch (x) { setM({ ok: false, t: (x as Error).message }); }
     }}>
       <h2 className="font-semibold text-slate-900">Stajyer şifresi</h2>
-      <p className="mt-1 text-sm text-slate-600">“EKG okuma” bölümünü açar. Her staj grubunda değiştirin.</p>
+      <p className="mt-1 text-sm text-slate-600">“Örnek EKG&apos;ler” bölümünü açar. Her staj grubunda değiştirin.</p>
       <div className="mt-3 flex gap-2">
         <input value={v} onChange={(e) => setV(e.target.value)} minLength={6} maxLength={60} required autoComplete="off" aria-label="Yeni stajyer şifresi" placeholder="Yeni şifre" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" />
         <button className="rounded-lg bg-slate-900 px-4 py-2 font-medium text-white">Kaydet</button>

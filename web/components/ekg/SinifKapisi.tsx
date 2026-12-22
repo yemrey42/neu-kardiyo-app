@@ -3,8 +3,8 @@ import { SinifForm } from "@/app/[lang]/ekg/gercek/SinifForm";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
-/** Stajyer şifresi isteyen EKG sayfalarının girişi. */
-export async function SinifKapisi({ next, title, text }: { next: "/ekg/okuma" | "/ekg/gercek"; title: string; text: string }) {
+/** Stajyer şifresi isteyen "Gerçek EKG'ler" sayfasının girişi ("Örnek EKG'ler" şifreyi kendi ekranında sorar). */
+export async function SinifKapisi({ title, text }: { title: string; text: string }) {
   const lang = await getLang();
   return (
     <>
@@ -15,10 +15,10 @@ export async function SinifKapisi({ next, title, text }: { next: "/ekg/okuma" | 
           <p className="mt-2 text-slate-600">{text}</p>
           <p className="mt-4 text-sm text-slate-500">
             {tx(lang, "Ekip üyesiyseniz", "Team members can")}{" "}
-            <Link href={`/giris?next=${next}`} className="font-medium text-brand">{tx(lang, "kendi hesabınızla girin", "sign in with their own account")}</Link>.
+            <Link href={"/giris?next=/ekg/gercek"} className="font-medium text-brand">{tx(lang, "kendi hesabınızla girin", "sign in with their own account")}</Link>.
           </p>
         </div>
-        <SinifForm next={next} />
+        <SinifForm />
       </div>
     </>
   );

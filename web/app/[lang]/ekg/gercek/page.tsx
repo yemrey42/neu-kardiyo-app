@@ -16,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RealEcgPage() {
   const lang = await getLang();
   const title = tx(lang, "Gerçek EKG'ler", "Real ECGs");
-  const back = <Link href="/ekg/okuma" className="mb-3 inline-block text-sm text-brand">{tx(lang, "← EKG okuma", "← ECG reading")}</Link>;
+  const back = <Link href="/ekg/okuma" className="mb-3 inline-block text-sm text-brand">{tx(lang, "← Örnek EKG'ler", "← Practice ECGs")}</Link>;
   if (!(await ekgErisimi())) {
-    return <SinifKapisi next="/ekg/gercek" title={title} text={tx(lang, "Kliniğimizde çekilmiş, kimlik bilgileri silinmiş EKG'ler. Staj grubunuza verilen şifreyle girin.", "De-identified ECGs recorded in our clinic. Enter with the password given to your clerkship group.")} />;
+    return <SinifKapisi title={title} text={tx(lang, "Kliniğimizde çekilmiş, kimlik bilgileri silinmiş EKG'ler. Staj grubunuza verilen şifreyle girin.", "De-identified ECGs recorded in our clinic. Enter with the password given to your clerkship group.")} />;
   }
   const { questions: all, origin } = await loadQuestionBank();
   const questions = origin === "google" ? localizeQuestions(bySection(all, "ekg"), lang) : [];

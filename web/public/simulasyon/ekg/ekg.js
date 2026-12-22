@@ -84,32 +84,37 @@
     };
   }
 
-  const PAPER = { bg: "#fff6f3", g1: "rgba(226,96,96,.22)", g2: "rgba(214,60,60,.46)", ink: "#15161a" };
   const ROWS = [["I", "aVR", "V1", "V4"], ["II", "aVL", "V2", "V5"], ["III", "aVF", "V3", "V6"]];
   const nm = (l) => (l === "I" ? "DI" : l === "II" ? "DII" : l === "III" ? "DIII" : l);
   /** Kâğıda çizer: 25 mm/sn, 10 mm/mV. mm: piksel/mm. mark: {lead: {c:'renk', t:'etiket'}} */
-  function draw(cv, e, opt) {
-    const mm = opt.mm, rowH = opt.rowH || 27, W = 256, rows = opt.strip ? 1 : 4, H = opt.strip ? 26 : rowH * 3 + 26 + 6, dpr = Math.min(3, g.devicePixelRatio || 1);
-    cv.width = Math.round(W * mm * dpr); cv.height = Math.round(H * mm * dpr); cv.style.width = W * mm + "px"; cv.style.height = H * mm + "px";
-    const c = cv.getContext("2d"); c.setTransform(dpr * mm, 0, 0, dpr * mm, 0, 0); c.fillStyle = PAPER.bg; c.fillRect(0, 0, W, H);
-    for (const [step, col, lw] of [[1, PAPER.g1, 0.1], [5, PAPER.g2, 0.16]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let x = 0; x <= W; x += step) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 0; y <= H; y += step) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); }
-    const X0 = 5, mark = opt.mark || {}, cell = 62.5;
+  /** Kâğıda çizer. o: {en: genişlik px, dar: telefon düzeni, mark: {derivasyon: {c, t}}, pmark: P işaretleri, tek: tek derivasyon, sure, t0} */
+  function kagit(cv, e, o) {
+    const tek = o.tek, sure = o.sure || DUR, W = tek ? 13 + sure * 25 : o.dar ? 138 : 264, H = tek ? o.boy || 38 : o.dar ? 190 : 117;
+    const dpr = Math.min(3, Math.max(2, g.devicePixelRatio || 1)), L = o.en / W, k = Math.ceil(o.en * dpr) / W;
+    cv.width = Math.ceil(o.en * dpr); cv.height = Math.round(H * k); cv.style.width = o.en + "px"; cv.style.height = H * L + "px";
+    const c = cv.getContext("2d"); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = "#fffafa"; c.fillRect(0, 0, W, H);
+    for (const [step, col, lw] of [[1, "#f5cecf", 0.13], [5, "#eca4a7", 0.22]]) { if (step * L < 1.6) continue; c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let x = 0; x <= W; x += step) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 0; y <= H; y += step) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); }
     c.lineJoin = "round"; c.lineCap = "round";
-    const seg = (sig, t0, t1, x0, y0, lo, hi) => { c.beginPath(); const a = Math.floor(t0 * FS), b = Math.min(sig.length - 1, Math.floor(t1 * FS)); for (let i = a; i <= b; i++) { let v = Math.max(lo, Math.min(hi, sig[i])); const x = x0 + ((i - a) / FS) * 25, y = y0 - v * 10; i === a ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); };
-    const label = (t, x, y, col) => { c.font = "700 4px NeuSans, Inter, Arial, sans-serif"; const w = c.measureText(t).width; c.fillStyle = "rgba(255,246,243,.86)"; c.fillRect(x - 0.6, y - 3.7, w + 1.2, 4.7); c.fillStyle = col || PAPER.ink; c.fillText(t, x, y); return w; };
-    const list = opt.strip ? [] : ROWS;
-    list.forEach((r, ri) => r.forEach((l, ci) => {
-      const x0 = X0 + ci * cell, y0 = rowH * ri + 17.5, m = mark[l];
-      if (m) { c.fillStyle = m.c + "26"; c.fillRect(x0 + 0.4, rowH * ri + 1.2, cell - 0.8, rowH - 1.2); c.strokeStyle = m.c; c.lineWidth = 0.35; c.strokeRect(x0 + 0.4, rowH * ri + 1.2, cell - 0.8, rowH - 1.2); }
-      c.strokeStyle = PAPER.ink; c.lineWidth = 0.32; seg(e.s[l], ci * 2.5, (ci + 1) * 2.5 - 0.01, x0, y0, -2.1, 2.3);
-      if (ci) { c.lineWidth = 0.3; c.beginPath(); c.moveTo(x0, y0 - 3); c.lineTo(x0, y0 + 3); c.stroke(); }
-      const w = label(nm(l), x0 + 1.6, rowH * ri + 6.4); if (m && m.t) { c.font = "700 3.2px NeuSans, Inter, Arial, sans-serif"; const tw = c.measureText(m.t).width; c.fillStyle = m.c; c.beginPath(); c.roundRect(x0 + 3.6 + w, rowH * ri + 2.6, tw + 2.4, 4.6, 1.2); c.fill(); c.fillStyle = "#fff"; c.fillText(m.t, x0 + 4.8 + w, rowH * ri + 6.05); }
-    }));
-    const yR = opt.strip ? 16 : rowH * 3 + 16, sl = opt.stripLead || "II"; c.strokeStyle = PAPER.ink; c.lineWidth = 0.32; seg(e.s[sl], 0, DUR, X0, yR, -1.4, 1.75); label(nm(sl), X0 + 1.6, yR - 9.4);
-    if (opt.pmark) { c.fillStyle = "#1f62d6"; for (const t of e.ps) { const x = X0 + t * 25; if (x < X0 || x > W - 1) continue; c.beginPath(); c.moveTo(x - 1, yR + 6.2); c.lineTo(x + 1, yR + 6.2); c.lineTo(x, yR + 4.4); c.fill(); } c.font = "700 3px NeuSans, Inter, Arial, sans-serif"; c.fillText("P", X0 - 3, yR + 7); }
-    // kalibrasyon ve yazı
-    if (!opt.strip) { c.lineWidth = 0.3; for (let r = 0; r < 3; r++) { const y0 = rowH * r + 17.5; c.beginPath(); c.moveTo(0.3, y0); c.lineTo(1, y0); c.lineTo(1, y0 - 10); c.lineTo(4, y0 - 10); c.lineTo(4, y0); c.lineTo(4.7, y0); c.stroke(); } }
-    c.font = "500 2.7px NeuSans, Inter, Arial, sans-serif"; c.fillStyle = "#7d3b3b"; c.fillText("25 mm/sn · 10 mm/mV · eğitim amaçlı sentetik EKG", X0 + 1.6, H - 1.4);
+    const mark = o.mark || {}, pt = Math.max(3.4, 12.8 / L), YAZI = '"Inter Variable", Inter, NeuSans, Arial, sans-serif';
+    const parca = (l, x, y, t0, dt, ilk, serit) => {
+      const m = serit ? null : mark[l], w = dt * 25, s = e.s[l], a = Math.round(t0 * FS), n = Math.round(dt * FS);
+      if (m) { c.fillStyle = m.c + "26"; c.fillRect(x + 0.2, y - 13.4, w - 0.4, 26); c.strokeStyle = m.c; c.lineWidth = 0.42; c.strokeRect(x + 0.2, y - 13.4, w - 0.4, 26); }
+      c.strokeStyle = "#101925"; c.lineWidth = Math.max(0.3, 1.1 / L); c.beginPath();
+      if (ilk) { c.moveTo(1.2, y); c.lineTo(2.8, y); c.lineTo(2.8, y - 10); c.lineTo(7.8, y - 10); c.lineTo(7.8, y); c.lineTo(10, y); } else { c.moveTo(x, y - 3.4); c.lineTo(x, y + 3.4); }
+      c.stroke(); c.lineWidth = Math.max(0.34, 1.23 / L); c.beginPath();
+      const ust = serit ? 1.75 : 2.3, alt = serit && !tek ? -1.35 : -2.1;
+      for (let i = 0; i <= n && a + i < s.length; i++) { const yy = y - Math.max(alt, Math.min(ust, s[a + i])) * 10; i ? c.lineTo(x + (i * 25) / FS, yy) : c.moveTo(x, yy); }
+      c.stroke();
+      const lx = x + 1.3, ly = y - (serit ? 9.2 : 9.4); c.font = `700 ${pt}px ${YAZI}`; c.lineWidth = 1; c.strokeStyle = "#fffafa"; c.fillStyle = m ? m.c : "#111d28";
+      c.strokeText(nm(l), lx, ly); c.fillText(nm(l), lx, ly);
+      if (m && m.t) { const w0 = c.measureText(nm(l)).width, p2 = pt * 0.78; c.font = `650 ${p2}px ${YAZI}`; const tw = c.measureText(m.t).width; c.fillStyle = m.c; c.beginPath(); c.roundRect(lx + w0 + 1.6, ly - pt * 0.86, tw + 2.4, pt * 1.12, 1.1); c.fill(); c.fillStyle = "#fff"; c.fillText(m.t, lx + w0 + 2.8, ly - pt * 0.06); }
+    };
+    if (tek) { parca(tek, 11, o.boy ? H * 0.62 : 22, o.t0 || 0, sure, true, true); return; }
+    let yS = 103;
+    if (o.dar) { for (let r = 0; r < 6; r++) for (let q = 0; q < 2; q++) parca(LEADS[r + q * 6], 11 + 62.5 * q, 20 + 25.5 * r, q * 5 + Math.floor(r / 3) * 2.5, 2.5, !q); yS = 175; parca("II", 11, yS, 0, 5, true, true); }
+    else { ROWS.forEach((r, i) => r.forEach((l, q) => parca(l, 11 + q * 62.5, 21 + 27 * i, q * 2.5, 2.5, !q))); parca("II", 11, yS, 0, DUR, true, true); }
+    if (o.pmark && e.ps) { c.fillStyle = "#1668c7"; const son = o.dar ? 5 : DUR; for (const t of e.ps) { if (t < 0 || t > son) continue; const x = 11 + t * 25; c.beginPath(); c.moveTo(x - 1.1, yS + 9); c.lineTo(x + 1.1, yS + 9); c.lineTo(x, yS + 6.9); c.fill(); } c.font = `700 3.6px ${YAZI}`; c.fillText("P", 6.5, yS + 9.2); }
+    c.font = `500 ${Math.max(2.5, 9 / L)}px ${YAZI}`; c.fillStyle = "#8a4b4e"; c.textAlign = "right"; c.fillText("25 mm/sn · 10 mm/mV · sentetik EKG", W - 2, H - 1.6); c.textAlign = "left";
   }
-  g.EKG = { build, draw, coz, NORMAL, SRC, LEADS, nm, FS, DUR };
+  g.EKG = { build, kagit, coz, NORMAL, SRC, LEADS, nm, FS, DUR };
 })(window);

@@ -7,10 +7,10 @@ import { tx } from "@/lib/i18n";
 const FILE = "/simulasyon/ekg/index.html";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: tx(await getLang(), "Acil EKG Simülasyonu", "Emergency ECG Simulation") };
+  return { title: tx(await getLang(), "EKG Odası: simülasyon ve yaklaşım", "ECG Room: simulation and approach") };
 }
 
-// Herkese açık. Vakalar ve EKG üreteci: public/simulasyon/ekg/ (vakalar.js, ekg.js, hasta/).
+// Simülasyon ve Yaklaşım sekmeleri herkese açık, "Örnek EKG'ler" sekmesi stajyer şifresi ister. Kaynak: public/simulasyon/ekg/.
 export default async function EkgSimPage() {
   const lang = await getLang();
   return (
@@ -22,7 +22,7 @@ export default async function EkgSimPage() {
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
       </div>
-      <ToolFrame src={FILE} title={tx(lang, "Acil EKG Simülasyonu", "Emergency ECG Simulation")} bg="#080f1d" />
+      <ToolFrame src={FILE} title={tx(lang, "Acil EKG Simülasyonu", "Emergency ECG Simulation")} bg="#090f1c" />
     </div>
   );
 }

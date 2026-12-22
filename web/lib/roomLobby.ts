@@ -69,8 +69,8 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
   const roomName = ekg ? t("EKG Odası", "ECG Room") : echo ? t("Eko Odası", "Echo Room") : t("Kateter Odası", "Cath Lab");
   const list: Tile[] = ekg
     ? [
-        ["ecg12", t("Acil hastalar", "Emergency cases"), t("24 hasta, 12 derivasyon", "24 patients, 12 leads"), "#6ff0a4", "/ekg/simulasyon"],
-        ["cases", t("EKG okuma", "ECG reading"), t("500 EKG, stajyer şifresiyle", "500 ECGs, class password"), "#ff9aa5", "/ekg/okuma", true],
+        ["ecg12", t("Simülasyon", "Simulation"), t("36 hasta ve kaba yaklaşım", "36 patients and approach"), "#6ff0a4", "/ekg/simulasyon"],
+        ["cases", t("Örnek EKG'ler", "Practice ECGs"), t("500 EKG, stajyer şifresiyle", "500 ECGs, class password"), "#ff9aa5", "/ekg/okuma", true],
         ["quiz", t("Yarışmaya katıl", "Join a quiz"), t("Karekodu okut, kodu gir", "Scan the code, enter the PIN"), "#7cc7ff", "/ekg/katil"],
         ["podium", t("Yarışma aç", "Host a quiz"), t("Öğretim üyeleri için", "For teaching staff"), "#ffc680", "/ekg/yarisma"],
       ]

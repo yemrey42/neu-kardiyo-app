@@ -4,14 +4,13 @@ import { useActionState } from "react";
 import { sinifGiris, type SinifState } from "./actions";
 import { useLang, useT } from "@/lib/useLang";
 
-export function SinifForm({ next }: { next: string }) {
+export function SinifForm() {
   const lang = useLang();
   const t = useT();
   const [state, action, pending] = useActionState<SinifState, FormData>(sinifGiris, null);
   return (
     <form action={action} className="w-full max-w-sm space-y-3 rounded-xl border border-slate-200 bg-white p-5">
       <input type="hidden" name="lang" value={lang} />
-      <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-medium">
         {t("Stajyer şifresi", "Class password")}
         <input name="sifre" type="password" required autoComplete="current-password" className="mt-1 w-full rounded border border-slate-300 px-3 py-2 text-base" />
