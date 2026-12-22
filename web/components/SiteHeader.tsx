@@ -8,6 +8,7 @@ const nav: { href: string; tr: string; en: string; tone?: string }[] = [
   { href: "/literatur", tr: "Literatür", en: "Literature" },
   { href: "/kateter-odasi", tr: "Kateter Odası", en: "Cath Lab", tone: "bg-gradient-to-r from-[#ff8a5c] to-[#ff3d6e] bg-clip-text font-semibold text-transparent" },
   { href: "/eko-odasi", tr: "Eko Odası", en: "Echo Room", tone: "bg-gradient-to-r from-[#19c9b9] to-[#3a9cf2] bg-clip-text font-semibold text-transparent" },
+  { href: "https://neu-ekg.yemrey.chatgpt.site/", tr: "EKG Odası", en: "ECG Room (TR)", tone: "font-semibold text-emerald-700 hover:text-emerald-800" },
   { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
   { href: "/calismalar", tr: "Çalışma Alanı", en: "Workspace" },
   { href: "/haberler", tr: "Haberler", en: "News" },
