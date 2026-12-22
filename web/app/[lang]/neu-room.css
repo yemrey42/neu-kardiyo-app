@@ -8,6 +8,8 @@
  -webkit-font-smoothing:antialiased; font-synthesis:none;
 }
 .neu-room[data-room=cath]{--a:#ff9f6a;--b:#ff4c76;--v:#ff8077;--glow:255,94,96;--ink:#250b11;--halo:#af446024;--paper:#0c0c1d}
+.neu-room[data-room=ekg]{--a:#8df5a6;--b:#2fd39a;--v:#63eaa0;--glow:60,220,140;--ink:#04210f;--halo:#2fa56a22;--paper:#07130f}
+.neu-room[data-room=ekg] .hologram{filter:hue-rotate(-42deg) saturate(1.05)}
 .neu-room *{box-sizing:border-box}
 .neu-room{overflow-x:hidden}
 .neu-room button,.neu-room a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

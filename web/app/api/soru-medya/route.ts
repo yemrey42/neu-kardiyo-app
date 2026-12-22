@@ -2,6 +2,7 @@ import { googleConfigured } from "@/lib/sheets";
 import { driveIndex, driveToken, nameKey, type DriveFile } from "@/lib/driveMedia";
 import { isOwnCaseFolder, watermarkImage } from "@/lib/watermark";
 import { currentUserEmail } from "@/lib/supabaseServer";
+import { isEkgFolder, sinifGirisiVar, yarismaGorseli } from "@/lib/ekgErisim";
 
 // Soru görsellerini/videolarını Streamlit'in kullandığı Drive klasöründen (ve alt klasörlerinden)
 // servis hesabıyla okuyup tarayıcıya aktarır. Klasörün herkese açık olması gerekmez; jeton tarayıcıya gitmez.
@@ -35,7 +36,11 @@ export async function GET(request: Request) {
 
     const own = isOwnCaseFolder(file.folder);
     // Kendi vakalarımız herkese açık; soru bankası ve Doppler görselleri yalnızca giriş yapanlara.
-    if (!own && !(await currentUserEmail())) return fail(401, "Giriş gerekli.");
+    // "EKG" klasörü ek olarak sınıf şifresiyle girenlere ve canlı yarışmada o anki soru için yarışmacılara açılır.
+    const ekgIzni = async () =>
+      isEkgFolder(file.folder) &&
+      ((await sinifGirisiVar()) || (await yarismaGorseli(request.headers.get("x-ekg-oyuncu") ?? "", request.headers.get("x-ekg-jeton") ?? "", `drive:${file.id}`)));
+    if (!own && !(await currentUserEmail()) && !(await ekgIzni())) return fail(401, "Giriş gerekli.");
     // Kendi vakalarımız: dosya adresi doğrudan sekmede açılıp kaydedilemesin (yalnızca sayfa içinden gösterilir).
     if (own && request.headers.get("sec-fetch-dest") === "document") return fail(403, "Bu görüntü yalnızca site içinde görüntülenebilir.");
 

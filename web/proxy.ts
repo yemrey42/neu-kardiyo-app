@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "@/lib/supabaseConfig";
 
 // Oturum gerektiren (veya oturum çerezini yenilemesi gereken) yollar.
-const AUTH_PATHS = /^\/(calismalar|giris|asistan|eko-odasi|moduller|egitim-arsivi\/sunumlar|api\/soru-medya|api\/eko-rapor|haberler\/yonet)(\/|$)/;
+const AUTH_PATHS = /^\/(calismalar|giris|asistan|eko-odasi|ekg|moduller|egitim-arsivi\/sunumlar|api\/soru-medya|api\/eko-rapor|api\/ekg-bankasi|haberler\/yonet)(\/|$)/;
 
 // Dil yönlendirmesi: Türkçe sayfalar öneksiz (/literatur -> içeride /tr/literatur),
 // İngilizce sayfalar /en altında. /tr/... adresleri öneksiz hâline yönlendirilir.
@@ -66,5 +66,6 @@ export const config = {
     "/egitim-arsivi/sunumlar/:path*",
     "/api/soru-medya",
     "/api/eko-rapor",
+    "/api/ekg-bankasi",
   ],
 };

@@ -1,6 +1,6 @@
 /* eslint-disable */
 // Çizimler ve ikonlar tasarım dosyasından birebir alındı.
-export type Room = "echo" | "cath";
+export type Room = "echo" | "cath" | "ekg";
 
 const icons: Record<string, string> = {
  echo:'<path d="M12 3 2 17q10 8 20 0L12 3Z M7 11q5 3 10 0M4.5 14.5q7.5 5 15 0M12 3v14" />',
@@ -31,6 +31,9 @@ function badgeArt(id: string, col: string) {
  teach:`<g transform="rotate(-5 40 31)">${box(8,6,71,46,7,face)}<path d="M42 11L17 38Q41 54 68 38Z" fill="${glow}"/><path d="M42 17L28 37Q42 43 57 37Z" fill="#101f32"/><path d="M36 33q6-14 8 3l3-9 4 8" stroke="#ebffff"/>${line('M34 53v5m18-5v5M23 59h40','currentColor',2)}</g>`,
  septal:`<ellipse cx="44" cy="32" rx="24" ry="29" transform="rotate(25 44 32)" fill="${face}"/><ellipse cx="44" cy="32" rx="16" ry="21" transform="rotate(25 44 32)" fill="#14182d"/>${line('M3 57Q19 59 28 42Q36 28 48 30L80 19',glow,5)}${line('M3 56Q19 58 28 41Q36 27 48 29L80 18','#ffe6cb',1.6)}${dot(49,29,3.3)}`,
  hemo:`${box(5,5,79,50,7)}${line('M10 44h66M10 23h66M10 35h66','#647eaa',.7)}${line('M10 42q6 0 9-19t10 6l2-3 5 16h4q6 0 9-19t10 6l2-3 5 16h12','#b4edff',2)}${line('M29 59h32','currentColor',3)}${dot(20,17)}${dot(50,17)}`,
+ ecg12:`${box(4,6,82,52,6)}<g opacity=".28" stroke-width=".7"><path d="M5 19h80M5 32h80M5 45h80M17 7v50M30 7v50M43 7v50M56 7v50M69 7v50"/></g>${line('M8 25h10l3-3 3 3h3l2-13 3 19 2-6h5q4-7 8 0h8l3-3 3 3h3l2-13 3 19 2-6h8','#e9fff2',1.9)}${line('M8 48h12l3-3 3 3h4l2-9 2 12 2-3h8q4-6 8 0h12l3-3 3 3h10','currentColor',1.5)}`,
+ podium:`${box(33,20,24,38,3,glow)}${box(9,33,24,25,3)}${box(57,39,24,19,3)}${line('M45 5l2.7 5.4 6 .9-4.3 4.2 1 5.9-5.4-2.8','#fff3dc',1.8)}${line('M45 5l-2.7 5.4-6 .9 4.3 4.2-1 5.9 5.4-2.8','#fff3dc',1.8)}${line('M42 33l3-2v12M18 42q3-4 5 0t-5 7h6M66 45h5l-3 3q4 0 3 3t-5 1','#fff8e7',1.7)}`,
+ quiz:`${box(8,5,40,40,6)}${[[13,10],[33,10],[13,30]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="10" rx="2" fill="#0e2433"/><rect x="${x+3}" y="${y+3}" width="4" height="4" fill="white" stroke="none"/>`).join('')}${line('M34 31v4m5-4h4m-9 9h3m6-3v4','#fff',2.2)}${box(56,14,26,46,6,glow)}${box(60,20,18,30,2,'#0e2433')}${line('M62 36h4l2-6 3 11 2-5h3','#fff',1.7)}`,
  coronary:`<g transform="translate(-23 -17) scale(1.55)">${organ}${line('M44 23l-3 8 6 10m-5-8-6 2m6-7 9 3M42 31l-8-4','#eee6ff',1.1)}</g>`
  };
  return `<svg class="artwork" viewBox="0 0 90 65" width="90" height="65" fill="none" stroke="${col}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="gl-${id}" x2=".45" y2="1"><stop stop-color="white"/><stop offset=".3" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".18"/></linearGradient><linearGradient id="fc-${id}" x2="1" y2="1"><stop stop-color="${col}" stop-opacity=".42"/><stop offset="1" stop-color="${col}" stop-opacity=".035"/></linearGradient></defs>${diagrams[id]}</svg>`
@@ -38,7 +41,7 @@ function badgeArt(id: string, col: string) {
 function artwork(room: Room, src: string) {
  const ticks = Array.from({ length: 120 }, (_, i) =>`<path d="M350 36v${i%10===0?12:i%5===0?7:3.3}" transform="rotate(${i*3} 350 270)" opacity="${i%10===0?.78:.38}"/>`).join('');
  const sky = Array.from({ length: 110 }, (_, i) =>`<i style="left:${(i*57.15)%100}%;top:${(i*43.21+i*i*1.559)%100}%;width:${i%4===0?2.3:1.4}px;aspect-ratio:1;animation-delay:-${i%11*.53}s"></i>`).join('');
- const wave=room==='echo'?'M0 82H108q10-16 23 0h27l9 18 12-85 15 118 10-51h23q22-37 45 0h490q10-16 23 0h23l9 15 12-76 15 110 12-49h21q24-37 47 0h96':
+ const wave=room!=='cath'?'M0 82H108q10-16 23 0h27l9 18 12-85 15 118 10-51h23q22-37 45 0h490q10-16 23 0h23l9 15 12-76 15 110 12-49h21q24-37 47 0h96':
  'M0 100Q46 116 60 95C83 15 102 3 120 41L132 59l6-10q17 40 65 46l26 3c23-1 30-88 75-66l29 17 95 28H730C762 88 770 3 801 30l21 30 7-10q12 36 72 45h120';
  return `<div class="art" aria-hidden="true"><div class="sky">${sky}</div><svg class="radar" viewBox="0 0 700 540" fill="none" stroke="currentColor">
   <g stroke-width=".8"><circle cx="350" cy="270" r="235" opacity=".18"/><circle cx="350" cy="270" r="194" opacity=".12"/>
@@ -53,7 +56,7 @@ function artwork(room: Room, src: string) {
 
 type Tile = [id: string, title: string, sub: string, color: string, href?: string, locked?: boolean];
 
-const ART: Record<Room, string> = { echo: "/odalar/eko-kalp.webp", cath: "/odalar/kateter-kalp.webp" };
+const ART: Record<Room, string> = { echo: "/odalar/eko-kalp.webp", cath: "/odalar/kateter-kalp.webp", ekg: "/odalar/eko-kalp.webp" };
 
 // Eko Odası / Kateter Odası giriş sayfası (emre'nin 2026-12-19 tasarımı, NEU-Eko-Kateter-Odalari.html).
 // Tek dosyalık tasarımdaki lobi aynen alındı; araçlar dosyanın içinde değil sitedeki sayfalarında açılır.
@@ -62,8 +65,16 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
   const t = (tr: string, en: string) => (lang === "tr" ? tr : en);
   const url = (p: string) => (lang === "en" ? "/en" : "") + p;
   const echo = room === "echo";
-  const roomName = echo ? t("Eko Odası", "Echo Room") : t("Kateter Odası", "Cath Lab");
-  const list: Tile[] = echo
+  const ekg = room === "ekg";
+  const roomName = ekg ? t("EKG Odası", "ECG Room") : echo ? t("Eko Odası", "Echo Room") : t("Kateter Odası", "Cath Lab");
+  const list: Tile[] = ekg
+    ? [
+        ["ecg12", t("Acil hastalar", "Emergency cases"), t("24 hasta, 12 derivasyon", "24 patients, 12 leads"), "#6ff0a4", "/ekg/simulasyon"],
+        ["cases", t("EKG okuma", "ECG reading"), t("500 EKG, stajyer şifresiyle", "500 ECGs, class password"), "#ff9aa5", "/ekg/okuma", true],
+        ["quiz", t("Yarışmaya katıl", "Join a quiz"), t("Karekodu okut, kodu gir", "Scan the code, enter the PIN"), "#7cc7ff", "/ekg/katil"],
+        ["podium", t("Yarışma aç", "Host a quiz"), t("Öğretim üyeleri için", "For teaching staff"), "#ffc680", "/ekg/yarisma"],
+      ]
+    : echo
     ? [
         ["diastole", t("Diyastolik fonksiyon", "Diastolic function"), t("Dolum basıncı ve evre", "Filling pressure and grade"), "#ae94ff", "/eko-odasi/diyastolik-fonksiyon"],
         ["cases", t("Klinikten vakalar", "Clinical cases"), t("Eko görüntüleri ve videolar", "Images and videos"), "#ff83a4", "/asistan/vakalar"],
@@ -83,18 +94,22 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     const badge = lock ? `<span class="badge" title="${t("Giriş yaparak kullanılır", "Sign in to use")}">${icon("lock", 17)}</span>` : "";
     return `<a class="tile" style="--tone:${color}" href="${url(href)}">${badge}${badgeArt(id, color)}<span><span class="title">${title}</span><small>${sub}</small></span></a>`;
   };
-  const heading = echo ? t("Kalbi <span>keşfet.</span>", "Explore the <span>heart.</span>") : t("Basıncı <span>izle.</span>", "Trace the <span>pressure.</span>");
-  const sub = echo
+  const heading = ekg ? t("Ritmi <span>çöz.</span>", "Read the <span>rhythm.</span>") : echo ? t("Kalbi <span>keşfet.</span>", "Explore the <span>heart.</span>") : t("Basıncı <span>izle.</span>", "Trace the <span>pressure.</span>");
+  const sub = ekg
+    ? t("Sedyedeki hastaya bak, 12 derivasyonlu EKG'yi oku, ilk hamleni seç. STEMI'den hiperkalemiye acilde karşına çıkacak tablolar.", "Look at the patient, read the 12-lead ECG and choose your first move. The emergencies you will meet, from STEMI to hyperkalaemia.")
+    : echo
     ? t("Atan kalbi üç boyutlu incele. Kapaklara ve şantlara yakından bak, ölçüm rehberine ve hesaplamalara geç.", "Explore a beating heart in 3D. Inspect the valves and shunts, then open measurement guides and calculators.")
     : t("Kateteri kalp boşluklarında ilerlet. Basınç dalgalarının her konumda nasıl değiştiğini EKG ile birlikte izle.", "Advance the catheter through the heart. Follow the pressure waveform alongside the ECG at each position.");
-  const launch = echo
+  const launch = ekg
+    ? [url("/ekg/simulasyon"), "pulse", t("Hastalara başla", "Start with a patient"), url("/ekg/katil"), "grid", t("Yarışmaya katıl", "Join a quiz")]
+    : echo
     ? [url("/eko-odasi/3b-kalp"), "cube", t("3B kalbi aç", "Open 3D heart"), url("/eko-odasi/3b-kalp?tur"), "play", t("Anatomi turu", "Anatomy tour")]
     : [url("/kateter-odasi/kateterizasyon"), "cath", t("Kateteri ilerlet", "Move catheter"), url("/kateter-odasi/kateterizasyon"), "pulse", t("Basınç dalgaları", "Waveforms")];
   return `<div class="neu-room-main"><div class="scene"><div class="copy">
  <div class="eyebrow"><svg viewBox="0 0 56 25" fill="none" aria-hidden="true"><path d="M0 13h12l3-5 4 10 6-16 5 21 5-10h6l4-4 4 4h7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>${roomName.toLocaleUpperCase(lang)}</div>
  <h1>${heading}</h1><p class="lede">${sub}</p>
  <div class="act"><a class="bigbtn" href="${launch[0]}">${icon(launch[1], 23)}${launch[2]}</a><a class="secondary" href="${launch[3]}">${icon(launch[4], 22)}${launch[5]}</a></div></div>${artwork(room, ART[room])}</div>
- <section class="shelf"><h2 class="shelf-title">${echo ? t("Araçlar ve eğitim", "Tools and learning") : t("Simülasyon ve hesaplamalar", "Simulation and calculations")}</h2>
+ <section class="shelf"><h2 class="shelf-title">${ekg ? t("Çalış ve yarış", "Practise and compete") : echo ? t("Araçlar ve eğitim", "Tools and learning") : t("Simülasyon ve hesaplamalar", "Simulation and calculations")}</h2>
  <div class="tiles" style="--columns:${list.length}">${list.map(tile).join("")}</div></section></div>
  <footer class="foot">${icon("info", 16)}${t("Sağlık profesyonellerinin eğitimi içindir.", "For healthcare professional education.")}</footer>`;
 }
