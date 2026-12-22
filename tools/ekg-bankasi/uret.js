@@ -34,7 +34,13 @@ const RENK = { k: "#d6283c", m: "#1f62d6", o: "#7a3fd1", t: "#c46a00" };
 const isaret = (s) => Object.fromEntries((s || "").split(";").filter(Boolean).flatMap((x) => { const [r, t, d] = x.split(":"); return d.split(",").map((l) => [l, { c: RENK[r], t }]); }));
 function E(konu, zor, yas, c, metin, tani, yanlis, aciklama, mark, fn, ek) {
   const id = liste.length + 1;
-  liste.push({ konu, zor, yas, c, metin, tani, yanlis: yanlis.split("|"), aciklama, mark: isaret(mark), ...(ek || {}), ekg: kur(1000 + id * 37, fn) });
+  liste.push({ konu, zor, yas, c, metin, tani, yanlis: yanlis.split("|"), aciklama, mark: isaret(mark), ...(ek || {}), ekg: kubbe(tani, kur(1000 + id * 37, fn)) });
+}
+/** STEMI'lerde ST ile T tek kubbe çizer (ekg.js, m.kb). Posterior'da ST çöktüğü için uygulanmaz. */
+function kubbe(tani, ekg) {
+  if (/(?<!N)STEMI|sağ ventrikül MI/.test(tani) && !/^Posterior/.test(tani)) ekg.m.forEach((m) => { m.kb = 1; });
+  else if (/^Polimorfik VT \(iskemik|^T üzerine VES/.test(tani)) ekg.m[0].kb = 1;
+  return ekg;
 }
 const EK3 = require("./ek3.js"), kullanilan = new Set();
 /** Aynı tanının farklı hastaları: vakalar = [[yaş, cinsiyet, öykü, seçenek]]; yanlış şıklar havuzdan seçilir. */

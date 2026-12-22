@@ -168,32 +168,44 @@
     const g = grupBul(id), d = diyalog(`Kaba yaklaşım: ${g.ad}`, `<div style="--r:${g.renk}">${adimlar(g)}</div><div class="fbtn alt"><button class="soft" data-tam>${ik("yol")}Tipik görünümlere bak</button></div>`);
     $("[data-tam]", d).onclick = () => { d.close(); yg = id; ac("yaklasim"); };
   }
+  /** Kutunun genişliğini izleyen tuval. */
+  function tuval(k, ciz) {
+    const cv = document.createElement("canvas");
+    k.append(cv);
+    let en = 0;
+    const yenile = () => { const w = k.clientWidth; if (w && w !== en) { en = w; ciz(cv, w); } };
+    const ro = new ResizeObserver(yenile);
+    ro.observe(k);
+    temizle.push(() => ro.disconnect());
+    yenile();
+  }
+  const seritler = (l) => l.map(([id, d, t]) => `<figure><div data-serit="${id}|${d}"></div><figcaption>${t}</figcaption></figure>`).join("");
+  const seritCiz = (kap) => $$("[data-serit]", kap).forEach((k) => {
+    const [id, l] = k.dataset.serit.split("|"), s = SIM.sinyal(V.find((x) => x.id === id));
+    tuval(k, (cv, en) => EKG.kagit(cv, s, { en, tek: l, sure: 2.8, t0: 0.05, boy: 42 }));
+  });
   function yaklasimCiz() {
-    const g = grupBul(yg), v = V.filter((x) => x.g === yg), haritali = yg === "gogus";
+    const g = grupBul(yg), v = V.filter((x) => x.g === yg), haritali = yg === "gogus", serit = g.serit || [];
     main.innerHTML = `
       <div class="topline"><h1>Kaba yaklaşım</h1></div>
       <div class="gruplar">${GRUP.map((x) => `<button data-yg="${x.id}" aria-pressed="${x.id === yg}" style="--r:${x.renk}"><b>${x.ad}</b><small>${x.ozet}</small></button>`).join("")}</div>
       <section class="yol" style="--r:${g.renk}">${adimlar(g)}
-        <div class="iki ${haritali ? "" : "tek"}">${haritali ? `<div><h2 class="bolum">Bölge ve damar</h2><div class="harita"></div></div>` : ""}
-        <div><h2 class="bolum">Tipik görünümler</h2><div class="seritler">${g.serit.map(([, , t], i) => `<figure><div data-serit="${i}"></div><figcaption>${t}</figcaption></figure>`).join("")}</div></div></div>
+        <h2 class="bolum ara">Tipik görünümler</h2>
+        ${g.desen ? `<div class="desenler">${g.desen.map((x, i) => `<figure><div data-desen="${i}"></div><figcaption><b>${x.ad}</b>${bolunmez(x.ac)}</figcaption></figure>`).join("")}</div>` : ""}
+        ${serit.length ? `<div class="seritler">${seritler(serit)}</div>` : ""}
+        ${haritali ? `<h2 class="bolum ara">Bölge ve damar</h2><div class="harita"></div>` : ""}
         <div class="fbtn" style="margin-top:22px"><button class="primary" data-coz>Bu gruptan ${v.length} hasta çöz</button>${g.konu.length ? `<button class="soft" data-konu="${g.konu.join("|")}">${ik("ornek")}Örnek EKG'lerde çalış</button>` : ""}</div></section>`;
-    $$("[data-serit]", main).forEach((k) => {
-      const [id, l] = g.serit[+k.dataset.serit], cv = document.createElement("canvas"), s = SIM.sinyal(V.find((x) => x.id === id));
-      k.append(cv);
-      let en = 0;
-      const ciz = () => { const w = k.clientWidth; if (w && w !== en) { en = w; EKG.kagit(cv, s, { en: w, tek: l, sure: 2.8, t0: 0.05, boy: 42 }); } };
-      const ro = new ResizeObserver(ciz);
-      ro.observe(k);
-      temizle.push(() => ro.disconnect());
-      ciz();
-    });
+    $$("[data-desen]", main).forEach((k) => tuval(k, (cv, en) => EKG.desen(cv, g.desen[+k.dataset.desen], { en })));
+    seritCiz(main);
     if (haritali) haritaCiz(0);
   }
   function haritaCiz(i) {
     const h = HARITA[i];
-    $(".harita", main).innerHTML = `<div class="cips">${HARITA.map((x, n) => `<button class="soft" data-h="${n}" aria-pressed="${n === i}">${x.ad}</button>`).join("")}</div>
+    const kap = $(".harita", main);
+    kap.innerHTML = `<div><div class="cips">${HARITA.map((x, n) => `<button class="soft" data-h="${n}" aria-pressed="${n === i}">${x.ad}</button>`).join("")}</div>
       <div class="hg">${DUZEN.flat().map((l) => `<span class="${h.d.includes(l) ? "v" : h.k.includes(l) ? "k" : ""}">${EKG.nm(l)}</span>`).join("")}</div>
-      <p><b>Damar:</b> ${h.damar}</p><p><b>${h.k.length ? "Karşı duvarda çökme" : "Unutma"}:</b> ${h.karsi}</p>`;
+      <p><b>Damar:</b> ${h.damar}</p><p><b>${h.k.length ? "Karşı duvarda çökme" : "Unutma"}:</b> ${h.karsi}</p></div><div class="seritler">${seritler(h.serit)}</div>`;
+    seritCiz(kap);
   }
 
   // ---------- 3. Örnek EKG'ler (500)

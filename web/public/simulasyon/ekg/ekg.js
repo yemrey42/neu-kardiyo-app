@@ -19,7 +19,7 @@
   // Tekrarlanabilir rastgelelik: aynı vaka her açılışta aynı EKG'yi gösterir.
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-  /** m: { L:{I:..}, w: QRS genişlik çarpanı, qt: QT sn, tw: T genişlik sn, pr: PR düzeyi (mV, derivasyon başına), u } */
+  /** m: { L:{I:..}, w: QRS genişlik çarpanı, qt: QT sn, tw: T genişlik sn, pr: PR düzeyi (mV, derivasyon başına), u, kb: STEMI kubbesi } */
   function beatInto(buf, li, t0, m, scale) {
     const d = m.L[SRC[li]] || NORMAL[SRC[li]], w = m.w || 1, arr = Array.isArray(d);
     const comps = arr ? [[-0.024 * w, 0.0075 * w, d[0]], [0, 0.0095 * w, d[1]], [0.026 * w, 0.0095 * w, d[2]]] : d.c;
@@ -34,7 +34,8 @@
         const k = Math.max(0.03, tp - qEnd - 1.3 * tw), lv = j + (st - j) * sm(tau / k);
         v += lv * sm((tau + 0.03) / 0.034) * (1 - sm((x - (tp - 0.6 * tw)) / (2.4 * tw)));
       }
-      v += T * gs(x - tp, x < tp ? tw * 1.25 : tw * 0.85);
+      // m.kb: STEMI kubbesi; T, J noktasından başlayarak ST ile tek yay hâlinde yükselir.
+      v += T * gs(x - tp, x < tp ? tw * (m.kb ? 2.15 : 1.25) : tw * 0.85) * (m.kb && x < tp ? sm(tau / 0.05 + 0.4) : 1);
       if (m.x && m.x[SRC[li]]) for (const [o, s, h] of m.x[SRC[li]]) v += h * gs(x - o, s);
       if (m.u && m.u[SRC[li]]) v += m.u[SRC[li]] * gs(x - (tp + 0.17), 0.036);
       buf[i] += v * scale;
@@ -116,5 +117,20 @@
     if (o.pmark && e.ps) { c.fillStyle = "#1668c7"; const son = o.dar ? 5 : DUR; for (const t of e.ps) { if (t < 0 || t > son) continue; const x = 11 + t * 25; c.beginPath(); c.moveTo(x - 1.1, yS + 9); c.lineTo(x + 1.1, yS + 9); c.lineTo(x, yS + 6.9); c.fill(); } c.font = `700 3.6px ${YAZI}`; c.fillText("P", 6.5, yS + 9.2); }
     c.font = `500 ${Math.max(2.5, 9 / L)}px ${YAZI}`; c.fillStyle = "#8a4b4e"; c.textAlign = "right"; c.fillText("25 mm/sn · 10 mm/mV · sentetik EKG", W - 2, H - 1.6); c.textAlign = "left";
   }
-  g.EKG = { build, kagit, coz, NORMAL, SRC, LEADS, nm, FS, DUR };
+  /** Tek vuruluk patern (kendi çizimimiz). d: {n: [[sn, mV]…], s: [renkli bölümün başı, sonu], j: J noktası oku}; noktalar taşmadan yumuşatılır (Fritsch–Carlson). */
+  function desen(cv, d, o) {
+    const W = 24, H = 22, dpr = Math.min(3, Math.max(2, g.devicePixelRatio || 1)), L = o.en / W, k = Math.ceil(o.en * dpr) / W, n = d.n;
+    cv.width = Math.ceil(o.en * dpr); cv.height = Math.round(H * k); cv.style.width = o.en + "px"; cv.style.height = H * L + "px";
+    const c = cv.getContext("2d"); c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = "#fffafa"; c.fillRect(0, 0, W, H);
+    for (const [step, col, lw] of [[1, "#f5cecf", 0.06], [5, "#eca4a7", 0.11]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let x = 0; x <= W; x += step) { c.moveTo(x, 0); c.lineTo(x, H); } for (let y = 0; y <= H; y += step) { c.moveTo(0, y); c.lineTo(W, y); } c.stroke(); }
+    const e = n.slice(1).map((p, i) => (p[1] - n[i][1]) / (p[0] - n[i][0])), m = n.map((_, i) => (i === 0 ? e[0] : i === n.length - 1 ? e[i - 1] : e[i - 1] * e[i] <= 0 ? 0 : (e[i - 1] + e[i]) / 2));
+    e.forEach((s, i) => { if (!s) { m[i] = m[i + 1] = 0; return; } const a = m[i] / s, b = m[i + 1] / s, h = Math.hypot(a, b); if (h > 3) { m[i] = (3 * a * s) / h; m[i + 1] = (3 * b * s) / h; } });
+    const f = (t) => { let i = 0; while (i < n.length - 2 && t > n[i + 1][0]) i++; const h = n[i + 1][0] - n[i][0], u = Math.max(0, Math.min(1, (t - n[i][0]) / h)), v = u * u, w = v * u; return (2 * w - 3 * v + 1) * n[i][1] + (w - 2 * v + u) * h * m[i] + (3 * v - 2 * w) * n[i + 1][1] + (w - v) * h * m[i + 1]; };
+    const tepe = Math.max(...n.map((p) => p[1])), dip = Math.min(...n.map((p) => p[1])), y0 = (H + (tepe + dip) * 10) / 2;
+    c.lineJoin = c.lineCap = "round"; c.lineWidth = 2.3 / L;
+    const yol = (a, b, renk) => { c.strokeStyle = renk; c.beginPath(); for (let t = a; t <= b + 1e-6; t += 0.002) { const x = t * 25, y = y0 - f(t) * 10; t === a ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); };
+    yol(0.02, 0.94, "#101925"); if (d.s) yol(d.s[0], d.s[1], "#d0213b");
+    if (d.j) { const x = d.j * 25 + 0.25, y = y0 - f(d.j) * 10 + 0.45; c.strokeStyle = c.fillStyle = "#101925"; c.lineWidth = 1.6 / L; c.beginPath(); c.moveTo(x + 1.5, y + 2.3); c.lineTo(x, y); c.moveTo(x + 0.1, y + 1.1); c.lineTo(x, y); c.lineTo(x + 1, y + 0.55); c.stroke(); c.font = `600 ${Math.max(1, 13 / L)}px "Inter Variable", Inter, Arial, sans-serif`; c.fillText("J noktası", x + 1, y + 3.7); }
+  }
+  g.EKG = { build, kagit, desen, coz, NORMAL, SRC, LEADS, nm, FS, DUR };
 })(window);

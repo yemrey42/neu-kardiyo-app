@@ -75,7 +75,7 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
 
 - **Kurulum:** `supabase/ekg-odasi.sql` Supabase → SQL Editor'da bir kez çalıştırılır. Yeni ortam değişkeni gerekmez.
 - **Sayfa:** `public/simulasyon/ekg/` tek sayfa, üç sekme (`index.html`, `oda.css`, `oda.js`). Tasarım, vakalar ve hasta görselleri `NEU-EKG-Odasi.html` dosyasından.
-  `vakalar.js` 36 vaka ve yaklaşım kartları, `sim-ekg.js` bu vakaların EKG'si, `ekg.js` 500 EKG'nin üreteci ve ortak EKG kâğıdı.
+  `vakalar.js` 36 vaka ve yaklaşım kartları, `sim-ekg.js` bu vakaların EKG'si, `ekg.js` 500 EKG'nin üreteci, ortak EKG kâğıdı ve Yaklaşım'daki tek vuruluk patern çizimleri (`desen`).
   Hastalar kurgusaldır.
 - **Örnek EKG bankası:** `tools/ekg-bankasi/` altındaki `uret.js` (1–100), `ek1.js`, `ek2.js`, `ek3.js` (101–500) düzenlenir, `node tools/ekg-bankasi/uret.js` ile `web/lib/ekgBankasi.json` yeniden üretilir.
   Bankayı `/api/ekg-bankasi` yalnızca yetkili kullanıcıya verir; yarışmacı yalnızca o an sorulan EKG'nin çizim verisini alır.

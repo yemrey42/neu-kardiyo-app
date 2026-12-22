@@ -41,7 +41,8 @@
     { id: "tamponade", g: "atlama", foto: 15, yas: 62, c: "E", ad: "Artan nefes darlığı", oyku: "Bilinen perikardiyal efüzyonu var. Boyun venleri dolgun, kalp sesleri derinden geliyor. Ekstremiteleri soğuk.", hr: 116, ta: "82/54", spo: 92, odak: ["II","V3","V4","V5"], ipucu: "Ardışık atımlardaki QRS boylarını karşılaştır. Değişim düzenli mi?", soru: "İlk yatak başı görüntüleme ne olmalı?", sec: ["Koroner BT","Acil ekokardiyografi","Efor testi","Kardiyak MR"], dogru: 1, bulgu: "Düşük voltaj, sinüs taşikardisi ve değişen QRS genliği elektriksel alternansı gösteriyor. Şokla birlikte tamponad düşün.", ilk: "Acil EKO ile hemodinamik etkilenmeyi değerlendir. Tamponad varsa deneyimli ekiple drenajı geciktirme." }
   ];
 
-  // konu: "Örnek EKG'ler" bankasındaki karşılığı; serit: [vaka, derivasyon, etiket]
+  // konu: "Örnek EKG'ler" bankasındaki karşılığı; serit: [vaka, derivasyon, etiket];
+  // desen: tek vuruluk şematik çizim, n: [saniye, mV] noktaları, s: kırmızı çizilen bölüm
   const grup = [
     { id: "gogus", ad: "Göğüs ağrısı", ozet: "STEMI, eşdeğerleri ve taklitçileri", renk: "#ff858d", konu: ["İskemi ve MI"],
       adim: [
@@ -51,7 +52,20 @@
         ["Nerede, ne kadar sürede?", "PKG 120 dakika içinde mümkünse kateter. Değilse tanıdan sonraki 10 dakikada fibrinoliz, ardından sevk. Troponini bekleme."],
       ],
       not: "İlk EKG normal olabilir. Ağrı sürüyorsa 15–30 dakikada bir yinele.",
-      serit: [["ant", "V3", "Anterior STEMI"], ["inf", "III", "İnferior STEMI"], ["post", "V2", "Posterior MI"], ["winter", "V3", "De Winter"], ["wellens", "V3", "Wellens"], ["peri", "V5", "Perikardit"]] },
+      desen: [
+        { ad: "Klasik STEMI", ac: "ST, J noktasından başlayıp T ile birleşen bir kubbe çizer.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.255, -0.06], [0.285, 1.25], [0.318, 0.45], [0.345, 0.46], [0.41, 0.68], [0.47, 0.86], [0.52, 0.9], [0.57, 0.74], [0.62, 0.3], [0.66, 0.05], [0.7, 0], [0.96, 0]], s: [0.32, 0.66], j: 0.322 },
+        { ad: "De Winter", ac: "V1–V6'da J noktası çökük; ST yukarı eğimle sivri, simetrik T'ye çıkar. aVR'de hafif yükselme olabilir.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.285, 0.75], [0.315, -0.55], [0.34, -0.32], [0.39, -0.18], [0.44, 0.12], [0.49, 0.72], [0.54, 1.12], [0.59, 0.74], [0.64, 0.14], [0.68, 0], [0.96, 0]], s: [0.33, 0.66] },
+        { ad: "Posterior STEMI", ac: "V1–V3'te yatay ST çökmesi, yüksek R, dik T. V7–V9'da ≥ 0,5 mm yükselme ara.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.29, 1.2], [0.33, -0.42], [0.37, -0.3], [0.45, -0.32], [0.53, -0.27], [0.58, 0.05], [0.63, 0.32], [0.68, 0.14], [0.73, 0], [0.96, 0]], s: [0.33, 0.57] },
+        { ad: "Hiperakut T", ac: "İlk dakikaların bulgusu: QRS'ye göre dev, geniş tabanlı, çoğu zaman asimetrik T.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.285, 0.5], [0.315, -0.05], [0.35, 0.04], [0.41, 0.32], [0.47, 0.86], [0.53, 1.22], [0.58, 1.0], [0.63, 0.35], [0.68, 0.03], [0.72, 0], [0.96, 0]], s: [0.33, 0.68] },
+        { ad: "Wellens tip A", ac: "Ağrı geçmişken V2–V3'te bifazik T: önce yukarı, sonra aşağı. Kritik LAD darlığı.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.265, 0.25], [0.3, -0.95], [0.335, 0.03], [0.4, 0.13], [0.47, 0.24], [0.51, 0.24], [0.55, 0.02], [0.59, -0.32], [0.62, -0.38], [0.66, -0.16], [0.7, 0], [0.96, 0]], s: [0.4, 0.69] },
+        { ad: "Wellens tip B", ac: "Ağrı geçmişken V2–V4'te derin, simetrik negatif T. Efor testi yaptırma.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.265, 0.25], [0.3, -0.95], [0.335, 0.02], [0.4, 0.03], [0.46, -0.06], [0.52, -0.46], [0.565, -0.78], [0.61, -0.46], [0.66, -0.06], [0.7, 0], [0.96, 0]], s: [0.4, 0.69] },
+        { ad: "Sgarbossa 1 (5 puan)", ac: "LBBB'de QRS yukarı, ST de yukarı: DI, aVL, V4–V6'dan birinde ≥ 1 mm.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.27, 0.85], [0.295, 1.05], [0.32, 0.86], [0.345, 0.8], [0.375, 0.34], [0.4, 0.25], [0.45, 0.29], [0.51, 0.4], [0.56, 0.36], [0.61, 0.12], [0.66, 0], [0.96, 0]], s: [0.385, 0.64] },
+        { ad: "Sgarbossa 2 (3 puan)", ac: "LBBB'de QRS aşağı, ST de aşağı: V1–V3'ten birinde ≥ 1 mm çökme.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.258, 0.08], [0.305, -1.15], [0.345, -0.72], [0.385, -0.36], [0.43, -0.28], [0.5, -0.25], [0.54, 0.02], [0.58, 0.32], [0.62, 0.24], [0.66, 0.04], [0.7, 0], [0.96, 0]], s: [0.385, 0.53] },
+        { ad: "Smith ölçütü (değiştirilmiş 3)", ac: "LBBB'de QRS aşağı, ST yukarı ama fazla: yükselme, S derinliğinin %25'ini aşar.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.258, 0.08], [0.31, -1.0], [0.35, -0.2], [0.375, 0.42], [0.41, 0.62], [0.47, 0.78], [0.53, 0.84], [0.57, 0.74], [0.605, 0.25], [0.64, 0.04], [0.68, 0], [0.96, 0]], s: [0.375, 0.64] },
+        { ad: "Köpek balığı yüzgeci", ac: "QRS, ST ve T tek bir üçgende birleşir. Çok geniş iskemi, VF riski yüksek.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.285, 1.25], [0.31, 1.24], [0.35, 1.02], [0.4, 0.78], [0.45, 0.44], [0.5, 0.12], [0.55, -0.04], [0.61, -0.06], [0.7, 0], [0.96, 0]], s: [0.29, 0.54] },
+        { ad: "LVH'de akut iskemi", ac: "ST yükselmesi QRS'nin %25'ini aşar; üç komşu derivasyonda yükselme ya da anteriorda negatif T eşlik eder.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.262, 0.1], [0.3, -0.85], [0.335, 0.32], [0.37, 0.46], [0.43, 0.68], [0.49, 0.8], [0.53, 0.76], [0.58, 0.44], [0.62, 0.08], [0.66, 0], [0.96, 0]], s: [0.335, 0.64] },
+        { ad: "Taklitçi: akut perikardit", ac: "PR çöker, ST çanak gibi hafif yükselir. Birçok bölgede birden görülür, karşı duvarda çökme yoktur.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, -0.07], [0.24, -0.09], [0.262, -0.09], [0.288, 0.95], [0.32, 0.16], [0.37, 0.15], [0.43, 0.24], [0.49, 0.42], [0.54, 0.45], [0.59, 0.24], [0.64, 0.03], [0.68, 0], [0.96, 0]], s: [0.15, 0.24] },
+      ] },
     { id: "genis", ad: "Geniş QRS taşikardi", ozet: "Aksi kanıtlanana kadar VT", renk: "#f8c078", konu: ["Ventriküler ritimler"],
       adim: [
         ["Nabız var mı, stabil mi?", "Nabız yoksa defibrilasyon ve KPR. Hipotansiyon, bilinç değişikliği, iskemik ağrı ya da akciğer ödemi varsa hemen senkronize kardiyoversiyon."],
@@ -96,15 +110,24 @@
         ["Bir şey atladım mı?", "Sivri T, geniş QRS: potasyum. V1–V2'de çadır ST: Brugada. Taşikardi ve V1–V4'te negatif T: emboli. Boyu değişen QRS: tamponad. aVR'de geç R: trisiklik zehirlenmesi."],
       ],
       not: "Her EKG'yi aynı sırayla oku. Sıra değişmezse bulgu atlanmaz.",
-      serit: [["highk", "V3", "Hiperkalemi"], ["brug", "V1", "Brugada tip 1"], ["pe", "V2", "Pulmoner emboli"], ["qt", "II", "Uzun QT"], ["lowk", "V3", "Hipokalemi (U)"], ["tamponade", "V3", "Alternans"], ["tca", "aVR", "Trisiklik"]] },
+      desen: [
+        { ad: "Hiperkalemi", ac: "Dar tabanlı, sivri, simetrik T; P basıklaşır, QRS genişler.", n: [[0, 0], [0.04, 0], [0.09, 0.05], [0.14, 0], [0.24, 0], [0.255, -0.05], [0.29, 0.75], [0.33, -0.3], [0.37, 0], [0.43, 0.02], [0.47, 0.42], [0.505, 1.15], [0.54, 0.42], [0.58, 0.02], [0.62, 0], [0.96, 0]], s: [0.42, 0.59] },
+        { ad: "Ağır hiperkalemi", ac: "P yok, QRS ile T tek dalgada birleşmiş (sinüs dalgası). Kalsiyumu hemen ver.", n: [[0, -0.35], [0.06, 0.2], [0.14, 0.7], [0.22, 0.45], [0.3, -0.25], [0.38, -0.68], [0.47, -0.35], [0.54, 0.2], [0.62, 0.7], [0.7, 0.45], [0.78, -0.25], [0.86, -0.68], [0.96, -0.3]], s: [0.02, 0.94] },
+        { ad: "Hipokalemi", ac: "T yassı, hemen ardında belirgin U; ST hafif çökük.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.255, -0.05], [0.285, 0.85], [0.315, -0.2], [0.34, -0.07], [0.41, -0.06], [0.47, 0.07], [0.53, 0.02], [0.57, 0.08], [0.64, 0.33], [0.71, 0.1], [0.77, 0], [0.96, 0]], s: [0.55, 0.76] },
+        { ad: "Brugada tip 1", ac: "V1–V2'de ST çadır gibi iner, ardından negatif T gelir. Ateş tetikler.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.268, 0.25], [0.298, -0.4], [0.335, 0.4], [0.37, 0.33], [0.43, 0.14], [0.49, -0.1], [0.55, -0.3], [0.61, -0.14], [0.66, 0], [0.96, 0]], s: [0.335, 0.65] },
+        { ad: "Uzun QT", ac: "T'nin sonu iki R'nin ortasını geçer. İlaçları, K⁺ ve Mg²⁺'yi gözden geçir.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.255, -0.05], [0.285, 0.95], [0.315, -0.18], [0.345, 0], [0.48, 0.03], [0.58, 0.14], [0.68, 0.36], [0.75, 0.24], [0.82, 0.02], [0.86, 0], [0.96, 0]], s: [0.35, 0.84] },
+        { ad: "Hipotermi (Osborn)", ac: "QRS'nin bitiminde ek bir tümsek; hız yavaş, QT uzun.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.255, -0.05], [0.285, 0.95], [0.312, 0.08], [0.345, 0.42], [0.385, 0.03], [0.5, 0.02], [0.6, 0.18], [0.68, 0.3], [0.75, 0.1], [0.81, 0], [0.96, 0]], s: [0.312, 0.385] },
+        { ad: "Trisiklik zehirlenmesi (aVR)", ac: "aVR'de QRS'nin sonunda yüksek R; QRS geniş. Bikarbonat ver.", n: [[0, 0], [0.05, 0], [0.1, -0.09], [0.15, 0], [0.24, 0], [0.285, -0.62], [0.315, -0.1], [0.345, 0.55], [0.39, 0.1], [0.42, 0], [0.5, -0.06], [0.57, -0.2], [0.63, -0.05], [0.67, 0], [0.96, 0]], s: [0.316, 0.42] },
+      ],
+      serit: [["tamponade", "V3", "Tamponad: QRS boyu vurudan vuruya değişir"], ["pe", "III", "Emboli: DIII'te Q ve negatif T, taşikardi"]] },
   ];
 
   const harita = [
-    { ad: "Anterior", d: ["V1", "V2", "V3", "V4"], k: ["II", "III", "aVF"], damar: "LAD", karsi: "DII, DIII, aVF" },
-    { ad: "İnferior", d: ["II", "III", "aVF"], k: ["I", "aVL"], damar: "Çoğunlukla sağ koroner, bazen sirkumfleks", karsi: "DI, aVL" },
-    { ad: "Lateral", d: ["I", "aVL", "V5", "V6"], k: ["III", "aVF"], damar: "Sirkumfleks ya da diagonal", karsi: "DIII, aVF" },
-    { ad: "Posterior", d: ["V1", "V2", "V3"], k: [], damar: "Sirkumfleks ya da sağ koroner", karsi: "Burada ST çöker, R yükselir. V7–V9 çek" },
-    { ad: "Sağ ventrikül", d: ["V1"], k: [], damar: "Proksimal sağ koroner", karsi: "V3R–V4R çek. Nitrat verme" },
+    { ad: "Anterior", d: ["V1", "V2", "V3", "V4"], k: ["II", "III", "aVF"], damar: "LAD", karsi: "DII, DIII, aVF", serit: [["ant", "V3", "V3: ST yüksek"], ["ant", "III", "DIII: karşı çökme"]] },
+    { ad: "İnferior", d: ["II", "III", "aVF"], k: ["I", "aVL"], damar: "Çoğunlukla sağ koroner, bazen sirkumfleks", karsi: "DI, aVL", serit: [["inf", "III", "DIII: ST yüksek"], ["inf", "aVL", "aVL: karşı çökme"]] },
+    { ad: "Lateral", d: ["I", "aVL", "V5", "V6"], k: ["III", "aVF"], damar: "Sirkumfleks ya da diagonal", karsi: "DIII, aVF", serit: [["lat", "aVL", "aVL: ST yüksek"], ["lat", "III", "DIII: karşı çökme"]] },
+    { ad: "Posterior", d: ["V1", "V2", "V3"], k: [], damar: "Sirkumfleks ya da sağ koroner", karsi: "Burada ST çöker, R yükselir. V7–V9 çek", serit: [["post", "V2", "V2: ST çökük, R yüksek"]] },
+    { ad: "Sağ ventrikül", d: ["V1"], k: [], damar: "Proksimal sağ koroner", karsi: "V3R–V4R çek. Nitrat verme", serit: [["inf", "III", "DIII'te yükselme, DII'den fazla"], ["inf", "II", "DII"]] },
   ];
 
   g.VAKA = { liste, grup, harita };
