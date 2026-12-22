@@ -25,8 +25,6 @@ const nextConfig: NextConfig = {
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {
     return [
-      { source: "/ekg-odasi", destination: "https://neu-ekg.yemrey.chatgpt.site/", permanent: false },
-      { source: "/en/ekg-odasi", destination: "https://neu-ekg.yemrey.chatgpt.site/", permanent: false },
       { source: "/eko-odasi/hesaplama", destination: "/eko-odasi/3b-kalp", permanent: false },
       { source: "/en/eko-odasi/hesaplama", destination: "/en/eko-odasi/3b-kalp", permanent: false },
       // Kliniğimizden anılar sayfasının adresi sadeleşti (2026-12-20).
