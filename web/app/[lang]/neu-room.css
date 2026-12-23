@@ -44,6 +44,7 @@
 .neu-room .copy{position:relative;z-index:2;pointer-events:none}
 .neu-room .copy button,.neu-room .copy a{pointer-events:auto}
 .neu-room .eyebrow{gap:12px;color:var(--a);font-size:.884rem;letter-spacing:.16em;font-weight:650;line-height:1.4}
+.neu-room .eyebrow{flex-wrap:wrap;row-gap:4px}.neu-room .eyebrow .audience{letter-spacing:.01em;font-weight:500;font-size:.95rem;color:#d3dced;padding-left:13px;border-left:1px solid rgba(var(--glow),.5)}
 .neu-room .eyebrow svg{width:51px;height:25px;filter:drop-shadow(0 0 6px rgba(var(--glow),.55))}
 .neu-room h1{font-family:var(--cap);font-size:clamp(3.8rem,6.5vw,7.75rem);line-height:1.05;letter-spacing:-.057em;word-spacing:.052em;white-space:nowrap;margin:clamp(18px,2.85vh,33px) 0 18px}
 .neu-room h1 span{background:linear-gradient(110deg,var(--a) 5%,var(--b) 88%);background-clip:text;-webkit-background-clip:text;color:transparent;padding-right:.06em}
@@ -160,6 +161,8 @@
 .neu-room .sky{inset:0 -7%}
 .neu-room .trace{left:-10%;width:120%}
 .neu-room .eyebrow{display:none}
+.neu-room .eyebrow:has(.audience){display:flex;justify-content:center;margin:0 0 6px}
+.neu-room .eyebrow:has(.audience) svg{display:none}
 .neu-room h1,.neu-room[data-lang=en] h1{font-size:clamp(2.5rem,10.2vw,4.6rem);text-align:center;margin:5px 0 10px}
 .neu-room[data-lang=en] h1{font-size:clamp(2.05rem,8.68vw,4rem)}
 .neu-room .lede{font-size:1.045rem;text-align:center;line-height:1.43;text-wrap:balance;max-width:32em;align-self:center}
@@ -234,3 +237,6 @@
 /* Sitede: üst menünün altında, sayfa genişliğinde; marka, dil ve tam ekran düğmeleri sitenin kendi menüsünde. */
 .neu-room .mast{justify-content:center}
 @media(max-width:800px){.neu-room .mast{padding-top:0}.neu-room .rooms{margin-top:0}}
+@media(max-width:379px){
+.neu-room .eyebrow .audience{border:0;padding:0}
+}
