@@ -69,6 +69,8 @@
 .neu-room .trace{width:112%;height:27%;position:absolute;color:var(--v);left:-5%;top:38%;filter:drop-shadow(0 0 6px rgba(var(--glow),.3));mask-image:linear-gradient(90deg,transparent,black 14%,#000b 34%,#000b 68%,black 84%,transparent)}
 .neu-room .sweep{stroke-dasharray:92 1330;animation:scan 5s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
 .neu-room .rotor{transform-origin:350px 270px;animation:rotate 94s linear infinite}
+.neu-room .beam{mix-blend-mode:screen;transform-box:view-box;transform-origin:1265px 38px;animation:neu-demet 6.5s ease-in-out infinite alternate}
+@keyframes neu-demet{from{transform:rotate(-11deg)}to{transform:rotate(12deg)}}
 .neu-room .shelf{position:relative;margin:0 0 clamp(26px,4.1vh,54px)}
 .neu-room .shelf-title{font:700 clamp(1.32rem,1.62vw,1.8rem) var(--cap);letter-spacing:-.043em;gap:21px;margin-bottom:clamp(12px,2.1vh,24px)}
 .neu-room .shelf-title:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#a3b5e237,#8bade509)}
