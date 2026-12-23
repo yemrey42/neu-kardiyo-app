@@ -51,12 +51,21 @@ function artwork(room: Room, src: string) {
   <path d="M51 175h13m-6.5-6v12m533 189h13m-6.5-6v12M217 480h11m-5.5-6v12" stroke-width="1.1" opacity=".65"/>
   </svg><svg class="trace" viewBox="0 0 1020 154" preserveAspectRatio="none" stroke="currentColor" fill="none">
   <path d="${wave}" stroke-width="1.3" opacity=".53" /><path class="sweep" d="${wave}" pathLength="1330" stroke-width="2.2" opacity=".94"/></svg>
- <img class="hologram" draggable="false" alt="" src="${src}"></div>`;
+ ${room==='echo'?echoHologram(src):`<img class="hologram" draggable="false" alt="" src="${src}">`}</div>`;
+}
+// Eko Odası: probun ultrason demeti apeks ile baz arasında gidip gelir. Kalp görseli demetsiz, demet SVG ile çizilir.
+const BEAM = 'M1265 38L368 684L414 722L460 754L506 781L555 805L601 823L647 838L696 848L742 854L788 857L837 855L883 848L929 838L978 821Z';
+function echoHologram(src: string) {
+ return `<svg class="hologram" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet"><defs>
+  <radialGradient id="eko-demet" gradientUnits="userSpaceOnUse" cx="1265" cy="38" r="1150"><stop stop-color="rgb(60,200,225)"/><stop offset=".12" stop-color="rgb(20,112,130)"/><stop offset=".6" stop-color="rgb(2,72,86)"/><stop offset="1" stop-color="rgb(0,58,70)"/></radialGradient>
+  <filter id="eko-parilti" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <image href="${src}" width="1536" height="1024"/>
+  <g class="beam"><path d="${BEAM}" fill="url(#eko-demet)"/><path d="${BEAM}" fill="none" stroke-linejoin="round" stroke="rgb(70,215,240)" stroke-width="16" opacity=".35" filter="url(#eko-parilti)"/><path d="${BEAM}" fill="none" stroke-linejoin="round" stroke="rgb(150,240,255)" stroke-width="2.4" opacity=".75"/></g></svg>`;
 }
 
 type Tile = [id: string, title: string, sub: string, color: string, href?: string, locked?: boolean];
 
-const ART: Record<Room, string> = { echo: "/odalar/eko-kalp.webp", cath: "/odalar/kateter-kalp.webp", ekg: "/odalar/eko-kalp.webp" };
+const ART: Record<Room, string> = { echo: "/odalar/eko-kalp-temiz.webp", cath: "/odalar/kateter-kalp.webp", ekg: "/odalar/eko-kalp.webp" };
 
 // Eko Odası / Kateter Odası giriş sayfası (emre'nin 2026-12-19 tasarımı, NEU-Eko-Kateter-Odalari.html).
 // Tek dosyalık tasarımdaki lobi aynen alındı; araçlar dosyanın içinde değil sitedeki sayfalarında açılır.
