@@ -29,7 +29,10 @@ export default async function Home() {
 
       <ModuleStory />
 
-      <section className="grid gap-8 py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <section className="grid gap-8 py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <Reveal className="h-full">
+          <MemoriesBox />
+        </Reveal>
         <div>
         <Reveal>
           <div className="mb-8 flex items-end justify-between">
@@ -53,9 +56,6 @@ export default async function Home() {
           ))}
         </div>
         </div>
-        <Reveal delay={0.2} className="h-full">
-          <MemoriesBox />
-        </Reveal>
       </section>
 
       <PhotoStrip />
