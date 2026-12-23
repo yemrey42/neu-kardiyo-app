@@ -19,7 +19,10 @@ export default async function NewsPage() {
   return (
     <>
       <PageTitle tone="amber" title={tx(lang, "Klinik Haberleri", "Clinic News")} desc={tx(lang, "Kliniğimizden duyurular ve gelişmeler.", "Announcements and updates from our clinic.")} />
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <aside className="lg:sticky lg:top-24">
+        <MemoriesBox />
+      </aside>
       <div className="space-y-4">
         {news.map((n) => (
           <article key={n.slug} className="flex gap-4 rounded-xl border border-amber-200 bg-gradient-to-br from-white to-amber-100/80 p-5">
@@ -38,9 +41,6 @@ export default async function NewsPage() {
           </article>
         ))}
       </div>
-      <aside className="lg:sticky lg:top-24">
-        <MemoriesBox />
-      </aside>
       </div>
     </>
   );
