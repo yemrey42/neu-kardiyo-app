@@ -127,9 +127,15 @@
     e.forEach((s, i) => { if (!s) { m[i] = m[i + 1] = 0; return; } const a = m[i] / s, b = m[i + 1] / s, h = Math.hypot(a, b); if (h > 3) { m[i] = (3 * a * s) / h; m[i + 1] = (3 * b * s) / h; } });
     const f = (t) => { let i = 0; while (i < n.length - 2 && t > n[i + 1][0]) i++; const h = n[i + 1][0] - n[i][0], u = Math.max(0, Math.min(1, (t - n[i][0]) / h)), v = u * u, w = v * u; return (2 * w - 3 * v + 1) * n[i][1] + (w - 2 * v + u) * h * m[i] + (3 * v - 2 * w) * n[i + 1][1] + (w - v) * h * m[i + 1]; };
     const tepe = Math.max(...n.map((p) => p[1])), dip = Math.min(...n.map((p) => p[1])), y0 = (H + (tepe + dip) * 10) / 2;
+    const vurgu = d.yon === -1 ? "#1458b8" : "#d0213b";
+    if (d.yon) { // harita örneği: izoelektrik çizgi, ST alanı, derivasyon adı ve yön
+      c.fillStyle = d.yon === -1 ? "rgba(20,88,184,.2)" : "rgba(208,33,59,.18)"; c.beginPath(); c.moveTo(d.s[0] * 25, y0); for (let t = d.s[0]; t <= d.s[1]; t += 0.004) c.lineTo(t * 25, y0 - f(t) * 10); c.lineTo(d.s[1] * 25, y0); c.fill();
+      c.strokeStyle = "#56616f"; c.lineWidth = 1.1 / L; c.setLineDash([0.55, 0.45]); c.beginPath(); c.moveTo(0.5, y0); c.lineTo(W - 0.5, y0); c.stroke(); c.setLineDash([]);
+      c.textBaseline = "top"; c.font = `700 ${Math.min(1.9, 17 / L)}px "Inter Variable", Inter, Arial, sans-serif`; c.fillStyle = "#101925"; c.fillText(d.l === "V4R" ? "V4R" : nm(d.l), 0.9, 0.9); c.fillStyle = vurgu; c.textAlign = "right"; c.fillText(d.yon === -1 ? "ST ↓" : "ST ↑", W - 0.9, 0.9); c.textAlign = "left"; c.textBaseline = "alphabetic";
+    }
     c.lineJoin = c.lineCap = "round"; c.lineWidth = 2.3 / L;
     const yol = (a, b, renk) => { c.strokeStyle = renk; c.beginPath(); for (let t = a; t <= b + 1e-6; t += 0.002) { const x = t * 25, y = y0 - f(t) * 10; t === a ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); };
-    yol(0.02, 0.94, "#101925"); if (d.s) yol(d.s[0], d.s[1], "#d0213b");
+    yol(0.02, 0.94, "#101925"); if (d.s) yol(d.s[0], d.s[1], vurgu);
     if (d.j) { const x = d.j * 25 + 0.25, y = y0 - f(d.j) * 10 + 0.45; c.strokeStyle = c.fillStyle = "#101925"; c.lineWidth = 1.6 / L; c.beginPath(); c.moveTo(x + 1.5, y + 2.3); c.lineTo(x, y); c.moveTo(x + 0.1, y + 1.1); c.lineTo(x, y); c.lineTo(x + 1, y + 0.55); c.stroke(); c.font = `600 ${Math.max(1, 13 / L)}px "Inter Variable", Inter, Arial, sans-serif`; c.fillText("J noktası", x + 1, y + 3.7); }
   }
   g.EKG = { build, kagit, desen, coz, NORMAL, SRC, LEADS, nm, FS, DUR };

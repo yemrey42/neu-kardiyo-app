@@ -122,12 +122,30 @@
       serit: [["tamponade", "V3", "Tamponad: QRS boyu vurudan vuruya değişir"], ["pe", "III", "Emboli: DIII'te Q ve negatif T, taşikardi"]] },
   ];
 
+  // Harita: d ST'si yükselen (kırmızı), k ST'si çöken (mavi) derivasyonlar.
+  // ornek: [derivasyon, yön (1 yükselme, -1 çökme), açıklama, QRS'den sonrası [saniye, mV], işaretli bölüm]
+  const o = (l, yon, ac, n, s) => ({ l, yon, ac, s, n: [[0, 0], [0.05, 0], [0.1, 0.12], [0.15, 0], [0.24, 0], ...n, [0.96, 0]] });
+  const cokme = (r, a) => [[0.26, -0.04], [0.285, r], [0.312, -a * 0.7], [0.335, -a * 0.8], [0.41, -a * 0.95], [0.48, -a * 1.25], [0.54, -a * 1.35], [0.6, -a * 0.7], [0.66, -0.02], [0.7, 0]];
+  const kubbe = (q, r, j, t) => [[0.258, -q], [0.285, r], [0.318, j * 0.95], [0.345, j], [0.41, j + (t - j) * 0.5], [0.47, j + (t - j) * 0.9], [0.52, t], [0.57, t * 0.8], [0.62, t * 0.32], [0.66, t * 0.05], [0.7, 0]];
+  const gogusKubbe = (r, S, j, t) => [[0.262, r], [0.298, -S], [0.33, j], [0.355, j * 1.12], [0.41, j + (t - j) * 0.52], [0.47, j + (t - j) * 0.9], [0.52, t], [0.57, t * 0.8], [0.62, t * 0.32], [0.66, t * 0.05], [0.7, 0]];
+  const ayna = (r, c, t) => [[0.29, r], [0.33, -c * 1.15], [0.37, -c], [0.45, -c * 1.05], [0.52, -c * 0.85], [0.575, t * 0.35], [0.63, t], [0.68, t * 0.4], [0.73, 0]];
+  const ST = [0.322, 0.67], COK = [0.312, 0.67], GOGUS = [0.328, 0.67], AYNA = [0.322, 0.553];
   const harita = [
-    { ad: "Anterior", d: ["V1", "V2", "V3", "V4"], k: ["II", "III", "aVF"], damar: "LAD", karsi: "DII, DIII, aVF", serit: [["ant", "V3", "V3: ST yüksek"], ["ant", "III", "DIII: karşı çökme"]] },
-    { ad: "İnferior", d: ["II", "III", "aVF"], k: ["I", "aVL"], damar: "Çoğunlukla sağ koroner, bazen sirkumfleks", karsi: "DI, aVL", serit: [["inf", "III", "DIII: ST yüksek"], ["inf", "aVL", "aVL: karşı çökme"]] },
-    { ad: "Lateral", d: ["I", "aVL", "V5", "V6"], k: ["III", "aVF"], damar: "Sirkumfleks ya da diagonal", karsi: "DIII, aVF", serit: [["lat", "aVL", "aVL: ST yüksek"], ["lat", "III", "DIII: karşı çökme"]] },
-    { ad: "Posterior", d: ["V1", "V2", "V3"], k: [], damar: "Sirkumfleks ya da sağ koroner", karsi: "Burada ST çöker, R yükselir. V7–V9 çek", serit: [["post", "V2", "V2: ST çökük, R yüksek"]] },
-    { ad: "Sağ ventrikül", d: ["V1"], k: [], damar: "Proksimal sağ koroner", karsi: "V3R–V4R çek. Nitrat verme", serit: [["inf", "III", "DIII'te yükselme, DII'den fazla"], ["inf", "II", "DII"]] },
+    { ad: "Anterior", d: ["V1", "V2", "V3", "V4"], k: ["II", "III", "aVF"], damar: "LAD", karsi: "DII, DIII, aVF",
+      ornek: [o("V2", 1, "Derin S'den sonra ST kubbe gibi yükselir.", gogusKubbe(0.18, 0.9, 0.3, 0.85), GOGUS), o("V3", 1, "Yükselme genellikle V2–V3'te en belirgindir.", gogusKubbe(0.3, 0.6, 0.4, 1.05), GOGUS),
+        o("III", -1, "Karşı duvar: ST çizginin altında.", cokme(0.5, 0.2), COK), o("aVF", -1, "Aynı çökme, biraz daha hafif.", cokme(0.55, 0.15), COK)] },
+    { ad: "İnferior", d: ["II", "III", "aVF"], k: ["I", "aVL"], damar: "Çoğunlukla sağ koroner, bazen sirkumfleks", karsi: "DI, aVL",
+      ornek: [o("III", 1, "DII'den fazla yükselmişse sağ koroneri düşündürür.", kubbe(0.12, 0.65, 0.38, 0.85), ST), o("II", 1, "ST yüksek, burada DIII'ten az.", kubbe(0.05, 0.8, 0.22, 0.58), ST),
+        o("aVL", -1, "DIII'ün aynası. Çoğu zaman en erken ipucudur.", cokme(0.4, 0.27), COK), o("I", -1, "Aynı çökme, daha hafif.", cokme(0.5, 0.15), COK)] },
+    { ad: "Lateral", d: ["I", "aVL", "V5", "V6"], k: ["III", "aVF"], damar: "Sirkumfleks ya da diagonal", karsi: "DIII, aVF",
+      ornek: [o("aVL", 1, "Yalnız DI ve aVL yüksekse: yüksek lateral MI.", kubbe(0.08, 0.55, 0.22, 0.52), ST), o("V6", 1, "V5–V6'da yükselme: alt lateral duvar.", kubbe(0.08, 1.0, 0.24, 0.62), ST),
+        o("III", -1, "aVL'nin aynası.", cokme(0.4, 0.24), COK), o("aVF", -1, "Aynı çökme, daha hafif.", cokme(0.5, 0.15), COK)] },
+    { ad: "Posterior", d: [], k: ["V1", "V2", "V3"], damar: "Sirkumfleks ya da sağ koroner", unutma: "Önde yükselme görmezsin, aynasını görürsün. V7–V9 çek",
+      ornek: [o("V2", -1, "Yatay çökme, yüksek R, dik T.", ayna(1.05, 0.27, 0.42), AYNA), o("V3", -1, "V2 ile aynı üçlü.", ayna(1.2, 0.22, 0.46), AYNA),
+        o("V8", 1, "Arka duvarın kendisi: 0,5 mm yeter (40 yaş altı erkekte 1 mm).", kubbe(0.14, 0.45, 0.12, 0.32), ST), o("V9", 1, "Voltaj küçük, yükselme de küçük.", kubbe(0.12, 0.36, 0.1, 0.26), ST)] },
+    { ad: "Sağ ventrikül", d: ["II", "III", "aVF", "V1"], k: ["I", "aVL"], damar: "Proksimal sağ koroner", unutma: "Her inferior MI'da V3R–V4R çek. Nitrat verme",
+      ornek: [o("V4R", 1, "0,5 mm yükselme yeter (30 yaş altı erkekte 1 mm).", gogusKubbe(0.12, 0.3, 0.17, 0.4), GOGUS), o("V1", 1, "İnferior MI'da V1 de yüksekse sağ ventrikülü düşün.", gogusKubbe(0.14, 0.6, 0.15, 0.36), GOGUS),
+        o("III", 1, "DII'den belirgin fazla yüksek.", kubbe(0.12, 0.6, 0.4, 0.9), ST), o("aVL", -1, "Karşı duvarda belirgin çökme.", cokme(0.4, 0.28), COK)] },
   ];
 
   g.VAKA = { liste, grup, harita };

@@ -202,10 +202,11 @@
   function haritaCiz(i) {
     const h = HARITA[i];
     const kap = $(".harita", main);
-    kap.innerHTML = `<div><div class="cips">${HARITA.map((x, n) => `<button class="soft" data-h="${n}" aria-pressed="${n === i}">${x.ad}</button>`).join("")}</div>
+    kap.innerHTML = `<div class="cips">${HARITA.map((x, n) => `<button class="soft" data-h="${n}" aria-pressed="${n === i}">${x.ad}</button>`).join("")}</div>
       <div class="hg">${DUZEN.flat().map((l) => `<span class="${h.d.includes(l) ? "v" : h.k.includes(l) ? "k" : ""}">${EKG.nm(l)}</span>`).join("")}</div>
-      <p><b>Damar:</b> ${h.damar}</p><p><b>${h.k.length ? "Karşı duvarda çökme" : "Unutma"}:</b> ${h.karsi}</p></div><div class="seritler">${seritler(h.serit)}</div>`;
-    seritCiz(kap);
+      <div><p><b>Damar:</b> ${h.damar}</p><p><b>${h.karsi ? "Karşı duvarda çökme" : "Unutma"}:</b> ${h.karsi || h.unutma}</p><p class="renkler"><span class="v">ST yükselir</span><span class="k">ST çöker</span></p></div>
+      <div class="desenler">${h.ornek.map((x, n) => `<figure><div data-ornek="${n}"></div><figcaption>${bolunmez(x.ac)}</figcaption></figure>`).join("")}</div>`;
+    $$("[data-ornek]", kap).forEach((k) => tuval(k, (cv, en) => EKG.desen(cv, h.ornek[+k.dataset.ornek], { en })));
   }
 
   // ---------- 3. Örnek EKG'ler (500)
