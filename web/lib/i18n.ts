@@ -19,6 +19,8 @@ export function localHref(lang: Lang, path: string): string {
 // Tarayıcıdaki yoldan dili bulur ve öneki atar.
 export function splitPath(pathname: string): { lang: Lang; rest: string } {
   if (pathname === "/en" || pathname.startsWith("/en/")) return { lang: "en", rest: pathname.slice(3) || "/" };
+  // Önceden üretilen Türkçe sayfalarda yol içerideki hâliyle (/tr/...) gelir (bkz. proxy.ts).
+  if (pathname === "/tr" || pathname.startsWith("/tr/")) return { lang: "tr", rest: pathname.slice(3) || "/" };
   return { lang: "tr", rest: pathname };
 }
 
