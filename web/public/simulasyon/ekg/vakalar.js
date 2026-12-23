@@ -47,7 +47,7 @@
     { id: "gogus", ad: "Göğüs ağrısı", ozet: "STEMI, eşdeğerleri ve taklitçileri", renk: "#ff858d", konu: ["İskemi ve MI"],
       adim: [
         ["ST yükselmesi var mı?", "J noktasından, en az iki komşu derivasyonda ölç. V2–V3: kadın ≥ 1,5 mm; erkek 40 yaş altı ≥ 2,5 mm, 40 yaş ve üstü ≥ 2 mm. Diğerleri ≥ 1 mm. Eşikler sol dal bloku ve LVH yokken geçerli."],
-        ["Hangi bölge?", "Haritadan bul. Karşı duvarda ST çökmesi STEMI'yi destekler. İnferiorda V3R–V4R, V1–V3 çökmesinde V7–V9 çek."],
+        ["Hangi bölge?", "Haritadan bul. Karşı duvarda ST çökmesi STEMI'yi destekler; olmaması dışlamaz. İnferiorda V3R–V4R, V1–V3 çökmesinde V7–V9 çek."],
         ["ST yükselmemişse eşdeğeri var mı?", "Posterior MI, De Winter, LBBB'de QRS ile aynı yönde ST. Ağrısı geçmiş hastada Wellens. Yaygın çökme ve aVR'de yükselme: ciddi iskemi."],
         ["Nerede, ne kadar sürede?", "PKG 120 dakika içinde mümkünse kateter. Değilse tanıdan sonraki 10 dakikada fibrinoliz, ardından sevk. Troponini bekleme."],
       ],
@@ -64,7 +64,7 @@
         { ad: "Smith ölçütü (değiştirilmiş 3)", ac: "LBBB'de QRS aşağı, ST yukarı ama fazla: yükselme, S derinliğinin %25'ini aşar.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.258, 0.08], [0.31, -1.0], [0.35, -0.2], [0.375, 0.42], [0.41, 0.62], [0.47, 0.78], [0.53, 0.84], [0.57, 0.74], [0.605, 0.25], [0.64, 0.04], [0.68, 0], [0.96, 0]], s: [0.375, 0.64] },
         { ad: "Köpek balığı yüzgeci", ac: "QRS, ST ve T tek bir üçgende birleşir. Çok geniş iskemi, VF riski yüksek.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.285, 1.25], [0.31, 1.24], [0.35, 1.02], [0.4, 0.78], [0.45, 0.44], [0.5, 0.12], [0.55, -0.04], [0.61, -0.06], [0.7, 0], [0.96, 0]], s: [0.29, 0.54] },
         { ad: "LVH'de akut iskemi", ac: "ST yükselmesi QRS'nin %25'ini aşar; üç komşu derivasyonda yükselme ya da anteriorda negatif T eşlik eder.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, 0], [0.24, 0], [0.262, 0.1], [0.3, -0.85], [0.335, 0.32], [0.37, 0.46], [0.43, 0.68], [0.49, 0.8], [0.53, 0.76], [0.58, 0.44], [0.62, 0.08], [0.66, 0], [0.96, 0]], s: [0.335, 0.64] },
-        { ad: "Taklitçi: akut perikardit", ac: "PR çöker, ST çanak gibi hafif yükselir. Birçok bölgede birden görülür, karşı duvarda çökme yoktur.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, -0.07], [0.24, -0.09], [0.262, -0.09], [0.288, 0.95], [0.32, 0.16], [0.37, 0.15], [0.43, 0.24], [0.49, 0.42], [0.54, 0.45], [0.59, 0.24], [0.64, 0.03], [0.68, 0], [0.96, 0]], s: [0.15, 0.24] },
+        { ad: "Taklitçi: akut perikardit", ac: "PR çöker, ST çanak gibi hafif yükselir. Birçok bölgede birden görülür; aVR ve V1 dışında ST çökmesi beklenmez.", n: [[0, 0], [0.05, 0], [0.1, 0.13], [0.15, -0.07], [0.24, -0.09], [0.262, -0.09], [0.288, 0.95], [0.32, 0.16], [0.37, 0.15], [0.43, 0.24], [0.49, 0.42], [0.54, 0.45], [0.59, 0.24], [0.64, 0.03], [0.68, 0], [0.96, 0]], s: [0.15, 0.24] },
       ] },
     { id: "genis", ad: "Geniş QRS taşikardi", ozet: "Aksi kanıtlanana kadar VT", renk: "#f8c078", konu: ["Ventriküler ritimler"],
       adim: [
@@ -132,18 +132,22 @@
   const ST = [0.322, 0.67], COK = [0.312, 0.67], GOGUS = [0.328, 0.67], AYNA = [0.322, 0.553];
   const harita = [
     { ad: "Anterior", d: ["V1", "V2", "V3", "V4"], k: ["II", "III", "aVF"], damar: "LAD", karsi: "DII, DIII, aVF",
+      not: "Karşı çökme her zaman olmaz. Anteriorda, özellikle orta ve distal LAD tıkanıklığında sıklıkla görülmez. Yokluğu STEMI'yi dışlamaz.",
       ornek: [o("V2", 1, "Derin S'den sonra ST kubbe gibi yükselir.", gogusKubbe(0.18, 0.9, 0.3, 0.85), GOGUS), o("V3", 1, "Yükselme genellikle V2–V3'te en belirgindir.", gogusKubbe(0.3, 0.6, 0.4, 1.05), GOGUS),
         o("III", -1, "Karşı duvar: ST çizginin altında.", cokme(0.5, 0.2), COK), o("aVF", -1, "Aynı çökme, biraz daha hafif.", cokme(0.55, 0.15), COK)] },
     { ad: "İnferior", d: ["II", "III", "aVF"], k: ["I", "aVL"], damar: "Çoğunlukla sağ koroner, bazen sirkumfleks", karsi: "DI, aVL",
+      not: "İnferiorda karşı çökme sıktır, önce aVL'ye bak. Yine de çok hafif olabilir ya da hiç olmayabilir. Yokluğu STEMI'yi dışlamaz.",
       ornek: [o("III", 1, "DII'den fazla yükselmişse sağ koroneri düşündürür.", kubbe(0.12, 0.65, 0.38, 0.85), ST), o("II", 1, "ST yüksek, burada DIII'ten az.", kubbe(0.05, 0.8, 0.22, 0.58), ST),
         o("aVL", -1, "DIII'ün aynası. Çoğu zaman en erken ipucudur.", cokme(0.4, 0.27), COK), o("I", -1, "Aynı çökme, daha hafif.", cokme(0.5, 0.15), COK)] },
     { ad: "Lateral", d: ["I", "aVL", "V5", "V6"], k: ["III", "aVF"], damar: "Sirkumfleks ya da diagonal", karsi: "DIII, aVF",
+      not: "Karşı çökme her zaman olmaz. Yükselme yalnız V5–V6'daysa ya da inferior duvar da tutulmuşsa görülmeyebilir. Yokluğu STEMI'yi dışlamaz.",
       ornek: [o("aVL", 1, "Yalnız DI ve aVL yüksekse: yüksek lateral MI.", kubbe(0.08, 0.55, 0.22, 0.52), ST), o("V6", 1, "V5–V6'da yükselme: alt lateral duvar.", kubbe(0.08, 1.0, 0.24, 0.62), ST),
         o("III", -1, "aVL'nin aynası.", cokme(0.4, 0.24), COK), o("aVF", -1, "Aynı çökme, daha hafif.", cokme(0.5, 0.15), COK)] },
     { ad: "Posterior", d: [], k: ["V1", "V2", "V3"], damar: "Sirkumfleks ya da sağ koroner", unutma: "Önde yükselme görmezsin, aynasını görürsün. V7–V9 çek",
       ornek: [o("V2", -1, "Yatay çökme, yüksek R, dik T.", ayna(1.05, 0.27, 0.42), AYNA), o("V3", -1, "V2 ile aynı üçlü.", ayna(1.2, 0.22, 0.46), AYNA),
         o("V8", 1, "Arka duvarın kendisi: 0,5 mm yeter (40 yaş altı erkekte 1 mm).", kubbe(0.14, 0.45, 0.12, 0.32), ST), o("V9", 1, "Voltaj küçük, yükselme de küçük.", kubbe(0.12, 0.36, 0.1, 0.26), ST)] },
     { ad: "Sağ ventrikül", d: ["II", "III", "aVF", "V1"], k: ["I", "aVL"], damar: "Proksimal sağ koroner", unutma: "Her inferior MI'da V3R–V4R çek. Nitrat verme",
+      not: "aVL ve DI'deki karşı çökme her zaman olmaz. Yokluğu sağ ventrikül tutulumunu dışlamaz, V4R'ye bak.",
       ornek: [o("V4R", 1, "0,5 mm yükselme yeter (30 yaş altı erkekte 1 mm).", gogusKubbe(0.12, 0.3, 0.17, 0.4), GOGUS), o("V1", 1, "İnferior MI'da V1 de yüksekse sağ ventrikülü düşün.", gogusKubbe(0.14, 0.6, 0.15, 0.36), GOGUS),
         o("III", 1, "DII'den belirgin fazla yüksek.", kubbe(0.12, 0.6, 0.4, 0.9), ST), o("aVL", -1, "Karşı duvarda belirgin çökme.", cokme(0.4, 0.28), COK)] },
   ];
