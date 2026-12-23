@@ -240,3 +240,11 @@
 @media(max-width:379px){
 .neu-room .eyebrow .audience{border:0;padding:0}
 }
+/* EKG Odası: yazı monitör taraması gibi soldan sağa yazılır, sona gelince başa döner. */
+.neu-room .audience .scan{position:relative;display:inline-block;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+.neu-room .audience .scan>span{display:inline-block;--tara:repeating-linear-gradient(90deg,transparent 0 6%,rgba(0,0,0,.4) 10%,rgba(0,0,0,.62) 32%,#000 50%);-webkit-mask:var(--tara) 100% 0/200% 100%;mask:var(--tara) 100% 0/200% 100%;animation:neu-tara 4.2s linear infinite}
+.neu-room .audience .scan:after{content:"";position:absolute;top:8%;bottom:8%;left:0;width:2px;border-radius:2px;background:#eafff2;box-shadow:0 0 5px 1px var(--a),0 0 13px 3px rgba(var(--glow),.75);animation:neu-imlec 4.2s linear infinite}
+}
+@keyframes neu-tara{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes neu-imlec{from{left:0}to{left:100%}}

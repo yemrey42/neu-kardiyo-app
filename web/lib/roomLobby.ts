@@ -106,7 +106,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     ? [url("/eko-odasi/3b-kalp"), "cube", t("3B kalbi aç", "Open 3D heart"), url("/eko-odasi/3b-kalp?tur"), "play", t("Anatomi turu", "Anatomy tour")]
     : [url("/kateter-odasi/kateterizasyon"), "cath", t("Kateteri ilerlet", "Move catheter"), url("/kateter-odasi/kateterizasyon"), "pulse", t("Basınç dalgaları", "Waveforms")];
   return `<div class="neu-room-main"><div class="scene"><div class="copy">
- <div class="eyebrow"><svg viewBox="0 0 56 25" fill="none" aria-hidden="true"><path d="M0 13h12l3-5 4 10 6-16 5 21 5-10h6l4-4 4 4h7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span>${roomName.toLocaleUpperCase(lang)}</span>${ekg ? `<span class="audience">${t("Tıp fakültesi öğrencileri için", "For medical students")}</span>` : ""}</div>
+ <div class="eyebrow"><svg viewBox="0 0 56 25" fill="none" aria-hidden="true"><path d="M0 13h12l3-5 4 10 6-16 5 21 5-10h6l4-4 4 4h7" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg><span>${roomName.toLocaleUpperCase(lang)}</span>${ekg ? `<span class="audience"><span class="scan"><span>${t("Tıp fakültesi öğrencileri için", "For medical students")}</span></span></span>` : ""}</div>
  <h1>${heading}</h1><p class="lede">${sub}</p>
  <div class="act"><a class="bigbtn" href="${launch[0]}">${icon(launch[1], 23)}${launch[2]}</a><a class="secondary" href="${launch[3]}">${icon(launch[4], 22)}${launch[5]}</a></div></div>${artwork(room, ART[room])}</div>
  <section class="shelf"><h2 class="shelf-title">${ekg ? t("Çalış ve yarış", "Practise and compete") : echo ? t("Araçlar ve eğitim", "Tools and learning") : t("Simülasyon ve hesaplamalar", "Simulation and calculations")}</h2>
