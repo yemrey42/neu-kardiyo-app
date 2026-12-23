@@ -5,6 +5,7 @@ import { googleAccessToken } from "./sheets";
 // Alt klasör adı sorunun hangi bölüme ait olduğunu belirler:
 //   "doppler hemodinami" → Doppler Hemodinami soruları (kitaptan alıntı)
 //   "Neu vakalar"        → Kliniğimizden vakalar
+//   "EKG"                → EKG Odası, gerçek EKG'ler (şifreli)
 
 export const MEDIA_FOLDER_ID = process.env.QUESTION_MEDIA_FOLDER_ID || "1PkQu5DBmYKKNrLBHQtnLJwCyNgM6f2OQ";
 const DRIVE = "https://www.googleapis.com/drive/v3/files";

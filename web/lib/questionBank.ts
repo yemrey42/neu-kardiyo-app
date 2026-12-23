@@ -239,7 +239,9 @@ async function assignSections(questions: BankQuestion[], useDrive: boolean, note
       q.media = { type: q.kind === "photo" ? "image" : "video", src: `/api/soru-medya?id=${file.id}` };
     } else if (index && q.mediaFile) missing++;
     const folder = fold(file?.folder ?? "");
-    q.section = folder.includes("doppler") ? "doppler" : folder.includes("neu") || folder.includes("vaka") ? "neu" : BOOK.test(q.source ?? "") ? "doppler" : "neu";
+    // EKG Odası (şifreli): klasörü "EKG" olan ya da Kategori'si "EKG" ile başlayan satırlar. Drive listelenemese bile herkese açık vakalara düşmez.
+    if (folder.includes("ekg") || fold(q.category).trim().startsWith("ekg")) q.section = "ekg";
+    else q.section = folder.includes("doppler") ? "doppler" : folder.includes("neu") || folder.includes("vaka") ? "neu" : BOOK.test(q.source ?? "") ? "doppler" : "neu";
   }
   if (missing) notes.push(`${missing} görselli sorunun dosyası Drive klasöründe bulunamadı (dosya adını kontrol edin).`);
 }

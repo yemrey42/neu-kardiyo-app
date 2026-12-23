@@ -10,8 +10,8 @@ export type QuestionMedia =
   | { type: "video"; src: string }
   | { type: "iframe"; src: string };
 
-/** theory: SoruBankasi sekmesi · doppler: "doppler hemodinami" klasörü · neu: "Neu vakalar" klasörü */
-export type QuestionSection = "theory" | "doppler" | "neu";
+/** theory: SoruBankasi sekmesi · doppler: "doppler hemodinami" klasörü · neu: "Neu vakalar" klasörü · ekg: "EKG" klasörü */
+export type QuestionSection = "theory" | "doppler" | "neu" | "ekg";
 
 export type BankQuestion = {
   /** Sekme önekiyle benzersiz kimlik (M-12, F-3, V-1). */
