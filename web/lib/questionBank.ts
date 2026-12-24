@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { googleAccessToken, googleConfigured } from "./sheets";
 import { sampleQuestions } from "./sampleQuestions";
 import { atlasRegions, fold } from "./atlasTopics";
+import { categoryEn, sourceEn } from "./soruBankasiEn";
 import { driveIndex, nameKey } from "./driveMedia";
 import { LETTERS, type BankQuestion, type QuestionSection, type Letter, type QuestionBankData, type QuestionKind, type QuestionMedia } from "./questionTypes";
 
@@ -250,7 +251,18 @@ async function assignSections(questions: BankQuestion[], useDrive: boolean, note
 export function localizeQuestions(questions: BankQuestion[], lang: "tr" | "en"): BankQuestion[] {
   if (lang !== "en") return questions.map(({ en: _en, ...q }) => q);
   return questions.map(({ en, ...q }) =>
-    en ? { ...q, text: en.text, options: en.options, explanation: en.explanation || q.explanation, category: en.category || q.category } : q,
+    en
+      ? {
+          ...q,
+          text: en.text,
+          options: en.options,
+          explanation: en.explanation || q.explanation,
+          category: en.category || categoryEn(q.category),
+          source: q.source && sourceEn(q.source),
+        }
+      : q.kind === "text"
+        ? { ...q, category: categoryEn(q.category) }
+        : q,
   );
 }
 

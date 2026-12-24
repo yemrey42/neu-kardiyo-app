@@ -60,11 +60,11 @@ function NumberField({ def, value, onChange }: { def: FieldDef; value?: number; 
           {def.hint && <span className="ml-1 text-xs font-normal text-slate-400">{pick(lang, def.hint, def.hintEn)}</span>}
         </label>
         {empty ? (
-          <button type="button" className="text-xs text-brand" onClick={() => onChange(Math.round(((def.min + def.max) / 2) / def.step) * def.step)}>
+          <button type="button" className="shrink-0 whitespace-nowrap text-xs text-brand" onClick={() => onChange(Math.round(((def.min + def.max) / 2) / def.step) * def.step)}>
             {t("+ ekle", "+ add")}
           </button>
         ) : (
-          <button type="button" className="text-xs text-slate-400 hover:text-slate-600" onClick={() => onChange(undefined)} title={t("Ölçülmedi", "Not measured")}>
+          <button type="button" className="shrink-0 whitespace-nowrap text-xs text-slate-400 hover:text-slate-600" onClick={() => onChange(undefined)} title={t("Ölçülmedi", "Not measured")}>
             {t("ölçülmedi", "not measured")}
           </button>
         )}
