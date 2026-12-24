@@ -13,7 +13,7 @@
 create table if not exists public.haberler (
   id uuid primary key default gen_random_uuid(),
   kategori text not null default 'haber'
-    check (kategori in ('haber', 'anjiyo', 'servis', 'yogun-bakim', 'ekokardiyografi', 'egitim')),
+    check (kategori in ('haber', 'anjiyo', 'servis', 'yogun-bakim', 'ekokardiyografi', 'aritmi', 'egitim')),
   title text not null check (char_length(title) between 2 and 200),
   summary text not null default '' check (char_length(summary) <= 400),
   body text not null default '' check (char_length(body) <= 10000),
@@ -23,6 +23,11 @@ create table if not exists public.haberler (
   author_email text default (auth.jwt() ->> 'email'),
   updated_at timestamptz not null default now()
 );
+
+-- Tablo daha önce kurulduysa izin verilen kategorileri günceller (2026-12-24: 'aritmi' eklendi).
+alter table public.haberler drop constraint if exists haberler_kategori_check;
+alter table public.haberler add constraint haberler_kategori_check
+  check (kategori in ('haber', 'anjiyo', 'servis', 'yogun-bakim', 'ekokardiyografi', 'aritmi', 'egitim'));
 
 alter table public.haberler enable row level security;
 
