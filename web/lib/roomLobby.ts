@@ -51,7 +51,7 @@ function artwork(room: Room, src: string) {
   <path d="M51 175h13m-6.5-6v12m533 189h13m-6.5-6v12M217 480h11m-5.5-6v12" stroke-width="1.1" opacity=".65"/>
   </svg><svg class="trace" viewBox="0 0 1020 154" preserveAspectRatio="none" stroke="currentColor" fill="none">
   <path d="${wave}" stroke-width="1.3" opacity=".53" /><path class="sweep" d="${wave}" pathLength="1330" stroke-width="2.2" opacity=".94"/></svg>
- ${room==='echo'?echoHologram(src):`<img class="hologram" draggable="false" alt="" src="${src}">`}</div>`;
+ ${room==='echo'?echoHologram(src):room==='ekg'?ekgHologram(src):`<img class="hologram" draggable="false" alt="" src="${src}">`}</div>`;
 }
 // Eko Odası: probun ultrason demeti apeks ile baz arasında gidip gelir. Kalp görseli demetsiz, demet SVG ile çizilir.
 const BEAM = 'M1265 38L368 684L414 722L460 754L506 781L555 805L601 823L647 838L696 848L742 854L788 857L837 855L883 848L929 838L978 821Z';
@@ -63,9 +63,39 @@ function echoHologram(src: string) {
   <g class="beam"><path d="${BEAM}" fill="url(#eko-demet)"/><path d="${BEAM}" fill="none" stroke-linejoin="round" stroke="rgb(70,215,240)" stroke-width="16" opacity=".35" filter="url(#eko-parilti)"/><path d="${BEAM}" fill="none" stroke-linejoin="round" stroke="rgb(150,240,255)" stroke-width="2.4" opacity=".75"/></g></svg>`;
 }
 
+// EKG Odası: SA noddan çıkan uyarı atriyumlardan AV noda, His demetine, dal bloklarına ve Purkinje liflerine ilerler.
+const CONDUCTION: [stage: string, d: string][] = [
+ ['a', 'M545 292C585 330 640 400 692 466'],
+ ['a', 'M545 292C548 360 590 430 692 470'],
+ ['a', 'M545 292C540 380 520 480 470 560'],
+ ['a', 'M545 292C640 300 760 320 950 392'],
+ ['v', 'M692 468C712 488 728 506 748 526C760 540 772 556 784 572'],
+ ['v', 'M784 572C770 640 748 720 718 800C700 845 660 860 600 832'],
+ ['v', 'M784 572C826 620 868 690 900 780C920 850 935 920 940 975'],
+ ['v', 'M830 625C890 610 960 620 1030 680'],
+ ['v', 'M870 700C930 740 990 790 1050 830'],
+ ['p', 'M940 975C990 940 1040 890 1066 830C1082 760 1080 690 1068 620'],
+ ['p', 'M940 975C880 950 800 910 720 875C640 840 540 760 480 650'],
+ ['p', 'M1030 680C1060 640 1072 600 1070 560'],
+ ['p', 'M600 832C540 790 500 720 470 640'],
+];
+function ekgHologram(src: string) {
+ const paths = (cls: string) => CONDUCTION.map(([st, d]) => `<path class="${cls} il-${st}" d="${d}" pathLength="100"/>`).join('');
+ return `<svg class="hologram" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet"><defs>
+  <filter id="ekg-parilti" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  <radialGradient id="ekg-nod"><stop stop-color="#fffbe0"/><stop offset=".35" stop-color="rgb(150,255,190)" stop-opacity=".75"/><stop offset="1" stop-color="rgb(60,220,140)" stop-opacity="0"/></radialGradient><radialGradient id="ekg-dalga"><stop stop-color="rgb(120,255,170)" stop-opacity=".55"/><stop offset="1" stop-color="rgb(60,220,140)" stop-opacity="0"/></radialGradient></defs>
+  <image class="kalp" href="${src}" width="1536" height="1024"/>
+  <g class="iletim" fill="none" stroke-linecap="round">
+   <g class="yol" stroke="rgb(150,255,195)" stroke-width="3" opacity=".3">${paths('')}</g>
+   <g stroke="rgb(120,255,170)" stroke-width="26" filter="url(#ekg-parilti)">${paths('isik')}</g>
+   <g stroke="#f7ffe6" stroke-width="6.5">${paths('isik')}</g>
+   <ellipse class="dalga dalga-a" cx="560" cy="400" rx="190" ry="170" fill="url(#ekg-dalga)"/><ellipse class="dalga dalga-v" cx="860" cy="730" rx="300" ry="250" fill="url(#ekg-dalga)"/><circle class="nod nod-sa" cx="545" cy="292" r="46" fill="url(#ekg-nod)"/><circle class="nod nod-av" cx="692" cy="468" r="40" fill="url(#ekg-nod)"/>
+  </g></svg>`;
+}
+
 type Tile = [id: string, title: string, sub: string, color: string, href?: string, locked?: boolean];
 
-const ART: Record<Room, string> = { echo: "/odalar/eko-kalp-temiz.webp", cath: "/odalar/kateter-kalp.webp", ekg: "/odalar/eko-kalp.webp" };
+const ART: Record<Room, string> = { echo: "/odalar/eko-kalp-temiz.webp", cath: "/odalar/kateter-kalp.webp", ekg: "/odalar/eko-kalp-temiz.webp" };
 
 // Eko Odası / Kateter Odası giriş sayfası (emre'nin 2026-12-19 tasarımı, NEU-Eko-Kateter-Odalari.html).
 // Tek dosyalık tasarımdaki lobi aynen alındı; araçlar dosyanın içinde değil sitedeki sayfalarında açılır.

@@ -9,7 +9,7 @@
 }
 .neu-room[data-room=cath]{--a:#ff9f6a;--b:#ff4c76;--v:#ff8077;--glow:255,94,96;--ink:#250b11;--halo:#af446024;--paper:#0c0c1d}
 .neu-room[data-room=ekg]{--a:#8df5a6;--b:#2fd39a;--v:#63eaa0;--glow:60,220,140;--ink:#04210f;--halo:#2fa56a22;--paper:#07130f}
-.neu-room[data-room=ekg] .hologram{filter:hue-rotate(-42deg) saturate(1.05)}
+.neu-room[data-room=ekg] .hologram .kalp{filter:hue-rotate(-42deg) saturate(1.05)}
 .neu-room *{box-sizing:border-box}
 .neu-room{overflow-x:hidden}
 .neu-room button,.neu-room a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -70,6 +70,20 @@
 .neu-room .sweep{stroke-dasharray:92 1330;animation:scan 5s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
 .neu-room .rotor{transform-origin:350px 270px;animation:rotate 94s linear infinite}
 .neu-room .beam{mix-blend-mode:screen;transform-box:view-box;transform-origin:1265px 38px;animation:neu-demet 6.5s ease-in-out infinite alternate}
+/* EKG Odası: ileti sistemi, 2,8 sn'lik döngü (SA → atriyumlar → AV gecikmesi → His/dallar → Purkinje). */
+.neu-room .iletim{mix-blend-mode:screen}
+.neu-room .iletim .isik{stroke-dasharray:30 140;stroke-dashoffset:30;opacity:0}
+.neu-room .iletim .dalga{opacity:0}.neu-room .iletim .dalga-a{animation:dalga-a 2.8s ease-out infinite}.neu-room .iletim .dalga-v{animation:dalga-v 2.8s ease-out infinite}
+.neu-room .iletim .isik.il-a{animation:il-a 2.8s linear infinite}.neu-room .iletim .isik.il-v{animation:il-v 2.8s linear infinite}.neu-room .iletim .isik.il-p{animation:il-p 2.8s linear infinite}
+.neu-room .iletim .nod{opacity:.25;transform-box:fill-box;transform-origin:center}
+.neu-room .iletim .nod-sa{animation:nod-sa 2.8s ease-out infinite}.neu-room .iletim .nod-av{animation:nod-av 2.8s ease-out infinite}
+@keyframes il-a{0%,3%{stroke-dashoffset:30;opacity:0}5%{opacity:1}24%{stroke-dashoffset:-100;opacity:1}26%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes il-v{0%,36%{stroke-dashoffset:30;opacity:0}38%{opacity:1}54%{stroke-dashoffset:-100;opacity:1}56%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes il-p{0%,52%{stroke-dashoffset:30;opacity:0}54%{opacity:1}70%{stroke-dashoffset:-100;opacity:1}72%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes nod-sa{0%{opacity:.25;transform:scale(.8)}4%{opacity:1;transform:scale(1.25)}18%,100%{opacity:.25;transform:scale(.8)}}
+@keyframes nod-av{0%,20%{opacity:.25;transform:scale(.8)}26%{opacity:1;transform:scale(1.15)}38%{opacity:.9;transform:scale(1.05)}46%,100%{opacity:.25;transform:scale(.8)}}
+@keyframes dalga-a{0%,6%{opacity:0}16%{opacity:.5}30%,100%{opacity:0}}
+@keyframes dalga-v{0%,52%{opacity:0}64%{opacity:.6}82%,100%{opacity:0}}
 @keyframes neu-demet{from{transform:rotate(-11deg)}to{transform:rotate(12deg)}}
 .neu-room .shelf{position:relative;margin:0 0 clamp(26px,4.1vh,54px)}
 .neu-room .shelf-title{font:700 clamp(1.32rem,1.62vw,1.8rem) var(--cap);letter-spacing:-.043em;gap:21px;margin-bottom:clamp(12px,2.1vh,24px)}
