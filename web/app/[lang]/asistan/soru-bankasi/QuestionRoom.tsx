@@ -55,7 +55,7 @@ export function QuestionRoom({ questions, lang, home }: { questions: BankQuestio
       home,
       name,
       start,
-      trNote: "Questions are in Turkish unless an English version has been added.",
+      trNote: "Some newly added questions may still be in Turkish.",
       history: () => Object.fromEntries(Object.entries(progress.q).map(([id, s]) => [id, s.last])),
       best: () => progress.bestStreak,
       record: (id, ok) => store((p) => recordAnswer(p, id, ok)),
