@@ -4,7 +4,7 @@ import { ToolFrame } from "@/components/ToolFrame";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
-const FILE = "/simulasyon/ekg/index.html";
+const FILE = { tr: "/simulasyon/ekg/index.html", en: "/simulasyon/ekg/index-en.html" };
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "EKG Odası: simülasyon ve yaklaşım", "ECG Room: simulation and approach") };
@@ -17,12 +17,11 @@ export default async function EkgSimPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/ekg" className="text-sm text-brand">{tx(lang, "← EKG Odası", "← ECG Room")}</Link>
-        {lang === "en" && <span className="text-sm text-slate-500">The cases are in Turkish.</span>}
-        <a href={FILE} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">
+        <a href={FILE[lang]} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
       </div>
-      <ToolFrame src={FILE} title={tx(lang, "Acil EKG Simülasyonu", "Emergency ECG Simulation")} bg="#090f1c" />
+      <ToolFrame src={FILE[lang]} title={tx(lang, "Acil EKG Simülasyonu", "Emergency ECG Simulation")} bg="#090f1c" />
     </div>
   );
 }

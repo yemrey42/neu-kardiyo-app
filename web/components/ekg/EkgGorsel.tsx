@@ -2,25 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { OyunKimlik } from "@/lib/ekgOyun";
+import { useT } from "@/lib/useLang";
 
 // Yarışma görseli. "banka:12" → EKG okuma bankasındaki 12. EKG (çizim verisi izin kontrollü /api/ekg-bankasi'ndan);
 // "sim:ant" → simülasyondaki vakanın EKG'si tarayıcıda çizilir;
 // "drive:<id>" → kliniğin gerçek EKG'si, izin kontrollü /api/soru-medya üzerinden gelir.
 
 type SimVaka = { id: string; g: string; yas: number; c: string; ad: string; oyku: string; soru: string; sec: string[]; dogru: number; bulgu: string };
+type SimVakalar = { liste: SimVaka[]; grup: { id: string; ad: string }[] };
 type EkgApi = { build: (spec: unknown, seed: number) => unknown; coz: (b: unknown) => unknown; kagit: (cv: HTMLCanvasElement, e: unknown, o: { en: number; dar?: boolean }) => void };
 declare global {
-  interface Window { EKG?: EkgApi; SIM?: { sinyal: (v: SimVaka) => unknown }; VAKA?: { liste: SimVaka[]; grup: { id: string; ad: string }[] } }
+  interface Window { EKG?: EkgApi; SIM?: { sinyal: (v: SimVaka) => unknown }; VAKA?: SimVakalar; VAKA_EN?: SimVakalar }
 }
 
 let loading: Promise<void> | null = null;
 export function simYukle(): Promise<void> {
-  loading ??= ["/simulasyon/ekg/ekg.js", "/simulasyon/ekg/sim-ekg.js", "/simulasyon/ekg/vakalar.js"].reduce(
+  loading ??= ["/simulasyon/ekg/ekg.js", "/simulasyon/ekg/sim-ekg.js", "/simulasyon/ekg/vakalar.js", "/simulasyon/ekg/vakalar-en.js"].reduce(
     (p, src) => p.then(() => new Promise<void>((ok, fail) => {
       const s = document.createElement("script");
       s.src = src;
       s.onload = () => ok();
-      s.onerror = () => { loading = null; fail(new Error("EKG yüklenemedi.")); };
+      s.onerror = () => { loading = null; fail(new Error(document.documentElement.lang === "en" ? "The ECG could not be loaded." : "EKG yüklenemedi.")); };
       document.head.append(s);
     })),
     Promise.resolve(),
@@ -31,6 +33,7 @@ export function simYukle(): Promise<void> {
 const baslik = (k?: OyunKimlik): Record<string, string> => (k ? { "x-ekg-oyuncu": k.oyuncu, "x-ekg-jeton": k.jeton } : {});
 
 function SentetikEkg({ gorsel, kimlik, minMm }: { gorsel: string; kimlik?: OyunKimlik; minMm: number }) {
+  const t = useT();
   const [hata, setHata] = useState(false);
   const cv = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -55,16 +58,17 @@ function SentetikEkg({ gorsel, kimlik, minMm }: { gorsel: string; kimlik?: OyunK
     }).catch(() => { if (!off) setHata(true); });
     return () => { off = true; ro?.disconnect(); };
   }, [gorsel, kimlik, minMm]);
-  if (hata) return <p className="rounded-xl bg-white/10 p-6 text-center">EKG yüklenemedi. Ekrandaki EKG&apos;ye bakarak cevaplayabilirsin.</p>;
+  if (hata) return <p className="rounded-xl bg-white/10 p-6 text-center">{t("EKG yüklenemedi. Ekrandaki EKG'ye bakarak cevaplayabilirsin.", "The ECG could not be loaded. You can answer from the ECG on the screen.")}</p>;
   return (
     <div ref={box} className="overflow-x-auto rounded-xl bg-[#fffafa]">
-      <canvas ref={cv} role="img" aria-label="12 derivasyonlu EKG" className="block" />
+      <canvas ref={cv} role="img" aria-label={t("12 derivasyonlu EKG", "12-lead ECG")} className="block" />
     </div>
   );
 }
 
 function DriveEkg({ id, kimlik, zoom }: { id: string; kimlik?: OyunKimlik; zoom: boolean }) {
   const [src, setSrc] = useState<string | null>(null);
+  const t = useT();
   const [hata, setHata] = useState(false);
   useEffect(() => {
     let url = "";
@@ -81,10 +85,10 @@ function DriveEkg({ id, kimlik, zoom }: { id: string; kimlik?: OyunKimlik; zoom:
       .catch(() => !off && setHata(true));
     return () => { off = true; if (url) URL.revokeObjectURL(url); };
   }, [id, kimlik]);
-  if (hata) return <p className="rounded-xl bg-white/10 p-6 text-center">EKG yüklenemedi. Ekrandaki EKG&apos;ye bakarak cevaplayabilirsin.</p>;
+  if (hata) return <p className="rounded-xl bg-white/10 p-6 text-center">{t("EKG yüklenemedi. Ekrandaki EKG'ye bakarak cevaplayabilirsin.", "The ECG could not be loaded. You can answer from the ECG on the screen.")}</p>;
   if (!src) return <div className="aspect-[2/1] animate-pulse rounded-xl bg-white/10" />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <div className="overflow-auto rounded-xl bg-white"><img src={src} alt="EKG" className={zoom ? "w-[1100px] max-w-none" : "max-h-[62vh] w-full object-contain"} /></div>;
+  return <div className="overflow-auto rounded-xl bg-white"><img src={src} alt={t("EKG", "ECG")} className={zoom ? "w-[1100px] max-w-none" : "max-h-[62vh] w-full object-contain"} /></div>;
 }
 
 export function EkgGorsel({ gorsel, kimlik, minMm = 0, zoom = false }: { gorsel: string; kimlik?: OyunKimlik; minMm?: number; zoom?: boolean }) {

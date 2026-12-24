@@ -86,7 +86,9 @@
   }
 
   const ROWS = [["I", "aVR", "V1", "V4"], ["II", "aVL", "V2", "V5"], ["III", "aVF", "V3", "V6"]];
-  const nm = (l) => (l === "I" ? "DI" : l === "II" ? "DII" : l === "III" ? "DIII" : l);
+  // Sayfa dili İngilizceyse (html lang) derivasyon adları ve kâğıt yazıları İngilizce
+  const ing = () => g.document?.documentElement.lang === "en";
+  const nm = (l) => (ing() ? l : l === "I" ? "DI" : l === "II" ? "DII" : l === "III" ? "DIII" : l);
   /** Kâğıda çizer: 25 mm/sn, 10 mm/mV. mm: piksel/mm. mark: {lead: {c:'renk', t:'etiket'}} */
   /** Kâğıda çizer. o: {en: genişlik px, dar: telefon düzeni, mark: {derivasyon: {c, t}}, pmark: P işaretleri, tek: tek derivasyon, sure, t0} */
   function kagit(cv, e, o) {
@@ -115,7 +117,7 @@
     if (o.dar) { for (let r = 0; r < 6; r++) for (let q = 0; q < 2; q++) parca(LEADS[r + q * 6], 11 + 62.5 * q, 20 + 25.5 * r, q * 5 + Math.floor(r / 3) * 2.5, 2.5, !q); yS = 175; parca("II", 11, yS, 0, 5, true, true); }
     else { ROWS.forEach((r, i) => r.forEach((l, q) => parca(l, 11 + q * 62.5, 21 + 27 * i, q * 2.5, 2.5, !q))); parca("II", 11, yS, 0, DUR, true, true); }
     if (o.pmark && e.ps) { c.fillStyle = "#1668c7"; const son = o.dar ? 5 : DUR; for (const t of e.ps) { if (t < 0 || t > son) continue; const x = 11 + t * 25; c.beginPath(); c.moveTo(x - 1.1, yS + 9); c.lineTo(x + 1.1, yS + 9); c.lineTo(x, yS + 6.9); c.fill(); } c.font = `700 3.6px ${YAZI}`; c.fillText("P", 6.5, yS + 9.2); }
-    c.font = `500 ${Math.max(2.5, 9 / L)}px ${YAZI}`; c.fillStyle = "#8a4b4e"; c.textAlign = "right"; c.fillText("25 mm/sn · 10 mm/mV · sentetik EKG", W - 2, H - 1.6); c.textAlign = "left";
+    c.font = `500 ${Math.max(2.5, 9 / L)}px ${YAZI}`; c.fillStyle = "#8a4b4e"; c.textAlign = "right"; c.fillText(ing() ? "25 mm/s · 10 mm/mV · synthetic ECG" : "25 mm/sn · 10 mm/mV · sentetik EKG", W - 2, H - 1.6); c.textAlign = "left";
   }
   /** Tek vuruluk patern (kendi çizimimiz). d: {n: [[sn, mV]…], s: [renkli bölümün başı, sonu], j: J noktası oku}; noktalar taşmadan yumuşatılır (Fritsch–Carlson). */
   function desen(cv, d, o) {
@@ -136,7 +138,7 @@
     c.lineJoin = c.lineCap = "round"; c.lineWidth = 2.3 / L;
     const yol = (a, b, renk) => { c.strokeStyle = renk; c.beginPath(); for (let t = a; t <= b + 1e-6; t += 0.002) { const x = t * 25, y = y0 - f(t) * 10; t === a ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); };
     yol(0.02, 0.94, "#101925"); if (d.s) yol(d.s[0], d.s[1], vurgu);
-    if (d.j) { const x = d.j * 25 + 0.25, y = y0 - f(d.j) * 10 + 0.45; c.strokeStyle = c.fillStyle = "#101925"; c.lineWidth = 1.6 / L; c.beginPath(); c.moveTo(x + 1.5, y + 2.3); c.lineTo(x, y); c.moveTo(x + 0.1, y + 1.1); c.lineTo(x, y); c.lineTo(x + 1, y + 0.55); c.stroke(); c.font = `600 ${Math.max(1, 13 / L)}px "Inter Variable", Inter, Arial, sans-serif`; c.fillText("J noktası", x + 1, y + 3.7); }
+    if (d.j) { const x = d.j * 25 + 0.25, y = y0 - f(d.j) * 10 + 0.45; c.strokeStyle = c.fillStyle = "#101925"; c.lineWidth = 1.6 / L; c.beginPath(); c.moveTo(x + 1.5, y + 2.3); c.lineTo(x, y); c.moveTo(x + 0.1, y + 1.1); c.lineTo(x, y); c.lineTo(x + 1, y + 0.55); c.stroke(); c.font = `600 ${Math.max(1, 13 / L)}px "Inter Variable", Inter, Arial, sans-serif`; c.fillText(ing() ? "J point" : "J noktası", x + 1, y + 3.7); }
   }
   g.EKG = { build, kagit, desen, coz, NORMAL, SRC, LEADS, nm, FS, DUR };
 })(window);

@@ -6,7 +6,7 @@ import { bySection, loadQuestionBank } from "@/lib/questionBank";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
 
-const FILE = "/simulasyon/ekg/index.html#ornek";
+const FILE = { tr: "/simulasyon/ekg/index.html#ornek", en: "/simulasyon/ekg/index-en.html#ornek" };
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "Örnek EKG'ler", "Practice ECGs"), robots: { index: false } };
@@ -25,9 +25,9 @@ export default async function EcgReadingPage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link href="/ekg" className="text-sm text-brand">{tx(lang, "← EKG Odası", "← ECG Room")}</Link>
         {gercek > 0 && <Link href="/ekg/gercek" className="text-sm font-medium text-brand">{tx(lang, `Gerçek EKG'ler (${gercek})`, `Real ECGs (${gercek})`)}</Link>}
-        <a href={FILE} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">{tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}</a>
+        <a href={FILE[lang]} target="_blank" rel="noopener" className="text-sm text-slate-500 hover:text-brand">{tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}</a>
       </div>
-      <ToolFrame src={FILE} title={tx(lang, "Örnek EKG'ler", "Practice ECGs")} bg="#090f1c" />
+      <ToolFrame src={FILE[lang]} title={tx(lang, "Örnek EKG'ler", "Practice ECGs")} bg="#090f1c" />
     </div>
   );
 }
