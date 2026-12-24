@@ -79,6 +79,8 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
   Hastalar kurgusaldır.
 - **Örnek EKG bankası:** `tools/ekg-bankasi/` altındaki `uret.js` (1–100), `ek1.js`, `ek2.js`, `ek3.js` (101–500) düzenlenir, `node tools/ekg-bankasi/uret.js` ile `web/lib/ekgBankasi.json` yeniden üretilir.
   Bankayı `/api/ekg-bankasi` yalnızca yetkili kullanıcıya verir; yarışmacı yalnızca o an sorulan EKG'nin çizim verisini alır.
+- **İngilizcesi:** `/en/ekg` altında aynı sayfalar. `index-en.html` + `vakalar-en.js` (36 vaka, yaklaşım kartları), `lib/ekgBankasiEn.json` (500 EKG, Türkçe metne göre eşlenir).
+  Türkçe metin değişirse İngilizcesi de güncellenir; banka için `node tools/ekg-bankasi/en-kontrol.js` eksikleri listeler. Yarışma, açıldığı sayfanın dilinde kaydedilir (`/en/ekg/yarisma` → İngilizce sorular).
 - **Gerçek EKG ekleme:** görsel Drive'da soru görselleri klasörünün altındaki **EKG** klasörüne, satır soru tablosunun `Fotograflar`
   sekmesine eklenir (Kategori `EKG - …`, dosya adı `GorselURL`). Depo herkese açık olduğu için gerçek EKG'ler **asla** depoya konmaz.
   Ad, TC, protokol no ve tarih yüklemeden önce görselden silinmelidir.
