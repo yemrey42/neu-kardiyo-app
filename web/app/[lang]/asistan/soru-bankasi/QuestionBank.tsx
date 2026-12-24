@@ -470,7 +470,7 @@ function HeartAtlas({ questions, onAnswer }: { questions: BankQuestion[]; onAnsw
   return (
     <iframe
       ref={ref}
-      src={`/simulasyon/kalp-atlasi.html?embed=1${lang === "en" ? "&lang=en" : ""}`}
+      src={`/simulasyon/kalp-atlasi${lang === "en" ? "-en" : ""}.html?embed=1`}
       title={t("Kalp atlası: yapıya dokun, sorularını çöz", "Heart atlas: tap a structure and answer its questions")}
       className="block w-full rounded-2xl border border-slate-200"
       style={{ height }}

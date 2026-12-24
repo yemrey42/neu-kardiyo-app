@@ -157,6 +157,7 @@ export const imagingModules: EducationTool[] = [
     kind: "Teorik modül",
     desc: "ASE 2025'e göre standart eko raporu (algoritmalar, terimler, aciliyet, örnek raporlar) ve ASE 2026 artefakt tanıma/azaltma rehberi.",
     file: "/moduller/eko-raporlama-artefakt.html",
+    fileEn: "/moduller/eko-raporlama-artefakt-en.html",
     titleEn: "Echo Reporting and Artefact Training",
     kindEn: "Theory module",
     descEn: "Standard echo report per ASE 2025 (algorithms, terminology, urgency, sample reports) and the ASE 2026 guide to recognising and reducing artefacts.",
