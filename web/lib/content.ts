@@ -63,11 +63,11 @@ export const news: NewsItem[] = [
     slug: "anilar",
     title: "Kliniğimizden anılar",
     date: "2026-11-20",
-    summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi ve eğitimlerimizden kareler.",
-    body: "Kliniğimizin anjiyo laboratuvarından, servisinden, koroner yoğun bakımından, ekokardiyografi laboratuvarından ve haftalık eğitim toplantılarından kareler.",
+    summary: "Anjiyo, servis, koroner yoğun bakım, ekokardiyografi, aritmi ve eğitimlerimizden kareler.",
+    body: "Kliniğimizin anjiyo laboratuvarından, servisinden, koroner yoğun bakımından, ekokardiyografi ve aritmi laboratuvarlarından ve haftalık eğitim toplantılarından kareler.",
     titleEn: "Memories from our clinic",
-    summaryEn: "Photos from our cath lab, ward, coronary care unit, echocardiography lab and training sessions.",
-    bodyEn: "Photos from our clinic's cath lab, ward, coronary care unit, echocardiography lab and weekly training meetings.",
+    summaryEn: "Photos from our cath lab, ward, coronary care unit, echocardiography lab, arrhythmia lab and training sessions.",
+    bodyEn: "Photos from our clinic's cath lab, ward, coronary care unit, echocardiography lab, arrhythmia lab and weekly training meetings.",
   },
 ];
 

@@ -2,7 +2,7 @@ import { SUPABASE_URL } from "./supabaseConfig";
 
 // Haber Yönetimi paylaşım türleri (istemci ve sunucu ortak).
 export type PostImage = { path: string; w?: number; h?: number };
-export type PostKategori = "haber" | "anjiyo" | "servis" | "yogun-bakim" | "ekokardiyografi" | "egitim";
+export type PostKategori = "haber" | "anjiyo" | "servis" | "yogun-bakim" | "ekokardiyografi" | "aritmi" | "egitim";
 export type NewsPost = {
   id: string;
   kategori: PostKategori;
@@ -19,6 +19,7 @@ export const POST_SECTIONS: { key: PostKategori; label: string; labelEn: string 
   { key: "servis", label: "Servis", labelEn: "Ward" },
   { key: "yogun-bakim", label: "Koroner Yoğun Bakım", labelEn: "Coronary care unit" },
   { key: "ekokardiyografi", label: "Ekokardiyografi", labelEn: "Echocardiography" },
+  { key: "aritmi", label: "Aritmi", labelEn: "Arrhythmia" },
   { key: "egitim", label: "Eğitimler", labelEn: "Training" },
 ];
 

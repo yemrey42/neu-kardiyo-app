@@ -10,7 +10,7 @@ import { pick } from "@/lib/i18n";
 export const postPhotos = (p: NewsPost) =>
   p.images.map((i) => ({ src: photoUrl(i.path), title: p.title, ratio: i.w && i.h ? i.w / i.h : undefined }));
 
-// "Kliniğimizden anılar": Haber Yönetimi'nden bölümlere (anjiyo, servis, KYB, eko, eğitim) eklenen
+// "Kliniğimizden anılar": Haber Yönetimi'nden bölümlere (anjiyo, servis, KYB, eko, aritmi, eğitim) eklenen
 // paylaşımlar + eğitim arşivi klasöründeki sunum ve fotoğraflar. Boş bölüm gösterilmez.
 export async function ClinicMemories({ only }: { only?: PostKategori } = {}) {
   const [posts, training, lang] = await Promise.all([allPosts(), trainingMedia(), getLang()]);
