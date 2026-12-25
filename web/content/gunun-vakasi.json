@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-25",
+      "title": "Acil kardiyak BT ile tanı alan akut sol ventrikül serbest duvar rüptürü",
+      "summary": "Akut göğüs ağrısı ve latero-apikal ST yükselmesiyle başvuran 67 yaşındaki diyabetik erkek hastada TTE geniş hemoperikardiyum gösterdi. EKG senkronize acil BT'de aortta intramural hematom izlenmedi; sol ventrikül serbest duvarından perikard boşluğuna aktif kontrast ekstravazasyonu, lateral-apikal ve anterolateral segmentlerde miyokardiyal kontrastlanma azalması ve sorumlu damar olarak birinci diyagonal dalda oklüzyon saptandı. İnvaziv anjiyografi beklenmeden rüptür onarımı ve birinci diyagonale safen ven baypası yapıldı; hasta yaklaşık %40 LVEF ile kardiyak rehabilitasyona devredildi.",
+      "modality": "Kardiyak BT",
+      "source": "Oxford Medical Case Reports · 20 Aralık 2026",
+      "url": "https://doi.org/10.1093/omcr/omag246",
+      "titleEn": "Acute left ventricular free-wall rupture diagnosed by emergency cardiac CT",
+      "summaryEn": "In a 67-year-old man with diabetes who presented with acute chest pain and latero-apical ST-segment elevation, transthoracic echocardiography showed a large haemopericardium. Emergency ECG-synchronised CT showed no aortic intramural haematoma; it demonstrated active contrast extravasation from the left ventricular free wall into the pericardial space, myocardial hypoenhancement of the lateral-apical and anterolateral segments, and occlusion of the first diagonal branch as the culprit vessel. The rupture was repaired without waiting for invasive angiography, with saphenous vein bypass grafting to the first diagonal branch; the patient was transferred to cardiac rehabilitation with an LVEF of approximately 40%.",
+      "modalityEn": "Cardiac CT",
+      "sourceEn": "Oxford Medical Case Reports · 20 December 2026"
+    },
+    {
       "date": "2026-12-24",
       "title": "Çift mekanik kapak replasmanı sonrası protez kapak endokarditine bağlı sol atriyum–LVOT şantı",
       "summary": "Romatizmal kalp hastalığı nedeniyle 4 ay önce mekanik mitral ve aort kapak replasmanı yapılan 57 yaşındaki kadın hasta, bir aydır süren ateş, halsizlik ve ilerleyen nefes darlığıyla başvurdu; kan kültüründe Staphylococcus lugdunensis üredi. TTE'de aorto-mitral fibröz bileşkede devamsızlık ve bu bölgede çift yönlü şant akımı izlendi, akım hızları mitral protezde 3,1 m/sn, aort protezinde 3,9 m/sn idi; BT anjiyografi sol atriyum–sol ventrikül çıkış yolu şantını ve paravalvüler kaçağı doğruladı. Hastaya enfekte doku debridmanı, mitral anulus ve aort kökü genişletilmesi ile her iki kapağın yeniden replasmanı yapıldı; histopatoloji infektif endokardit tanısını kesinleştirdi.",
