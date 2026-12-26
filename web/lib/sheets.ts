@@ -30,6 +30,9 @@ function cleanKey(raw: string) {
   return raw.trim().replace(/^["']|["'],?$/g, "").replace(/\\n/g, "\n").replace(/\r/g, "");
 }
 
+/** Servis hesabının özel anahtarı (PEM); gizli modül dosyalarını açmak için. */
+export const servicePrivateKey = () => cleanKey(config().creds.private_key);
+
 /** Servis hesabı ortam değişkenleri girilmiş mi? (Hata fırlatmadan kontrol.) */
 export function googleConfigured() {
   try {
