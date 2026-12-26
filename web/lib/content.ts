@@ -111,6 +111,7 @@ export type EducationTool = {
   kindEn?: string;
   descEn?: string;
   fileEn?: string; // İngilizce kopyası varsa
+  fullHeight?: boolean; // Ekran yüksekliğine göre yerleşen araç (ToolFrame)
 };
 
 export const educationTools: EducationTool[] = [
@@ -149,7 +150,7 @@ export const educationTools: EducationTool[] = [
   },
 ];
 
-// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html).
+// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp şifreli, bkz. lib/gizliModul.ts).
 export const imagingModules: EducationTool[] = [
   {
     slug: "eko-raporlama-artefakt",
@@ -161,6 +162,18 @@ export const imagingModules: EducationTool[] = [
     titleEn: "Echo Reporting and Artefact Training",
     kindEn: "Theory module",
     descEn: "Standard echo report per ASE 2025 (algorithms, terminology, urgency, sample reports) and the ASE 2026 guide to recognising and reducing artefacts.",
+  },
+  {
+    slug: "genetik-kmp",
+    title: "Genetik Kardiyomiyopatiler",
+    kind: "Teorik modül",
+    desc: "ASE 2026 kılavuzuna göre hastalık atlası, karşılaştırma, izlem ve aile taraması, HKM'de SCD riski, çekim rehberi ve vaka pratiği.",
+    file: "/api/genetik-kmp",
+    fileEn: "/api/genetik-kmp?d=en",
+    titleEn: "Genetic Cardiomyopathies",
+    kindEn: "Theory module",
+    descEn: "Disease atlas per the ASE 2026 guideline, comparison, follow-up and family screening, SCD risk in HCM, acquisition guide and case practice.",
+    fullHeight: true,
   },
 ];
 

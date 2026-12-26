@@ -3,6 +3,7 @@ import Link from "@/components/LocalLink";
 import { notFound } from "next/navigation";
 import { imagingModules } from "@/lib/content";
 import { SimFrame } from "@/app/[lang]/kateter-odasi/[slug]/SimFrame";
+import { ToolFrame } from "@/components/ToolFrame";
 import { currentUserEmail } from "@/lib/supabaseServer";
 import { AssistantGate } from "@/components/TeamGate";
 import { getLang } from "@/lib/lang";
@@ -33,7 +34,7 @@ export default async function ImagingModulePage({ params }: { params: Promise<{ 
           {tx(lang, "Tam ekran aç ↗", "Open full screen ↗")}
         </a>
       </div>
-      <SimFrame src={file} title={title} />
+      {mod.fullHeight ? <ToolFrame src={file} title={title} /> : <SimFrame src={file} title={title} />}
     </div>
   );
 }

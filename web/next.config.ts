@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   // Fonksiyonların hiç okumadığı dosyalar pakete girmesin: public/ altında yalnızca klasör listesi okunan
   // galeri, egitim-arsivi ve kongre-kareleri kalır (bkz. PhotoStrip, lib/trainingMedia); sharp'ın Vercel'de
   // kullanılmayan musl ve wasm sürümleri de çıkarılır (Vercel linux-x64 glibc çalıştırır).
+  outputFileTracingIncludes: { "/api/genetik-kmp": ["./gizli/genetik-kmp/*"] },
   outputFileTracingExcludes: {
     "/**": [
       "./public/araclar/**/*",
