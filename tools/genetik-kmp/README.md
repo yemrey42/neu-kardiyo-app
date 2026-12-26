@@ -10,9 +10,9 @@ Yeni sürüm gelince (acorn gerekir):
     python3 tools/genetik-kmp/ayir.py NEU-Genetik-KMP.html /tmp/kmp
     node tools/eko-3b/apply.js ceviri-tr-en.json /tmp/kmp/modul.html /tmp/kmp/modul-en.html
     python3 tools/genetik-kmp/en-duzelt.py /tmp/kmp/modul-en.html
-    node tools/genetik-kmp/sifrele.mjs /tmp/kmp
+    node tools/genetik-kmp/sifrele.mjs genetik-kmp /tmp/kmp
 
 Yeni Türkçe metinleri `tools/eko-3b/extract.js` ile bulup sözlüğe ekleyin.
 
-**Google servis hesabı anahtarı değişirse** aynı adımları yeniden çalıştırıp yayınlayın; yoksa modül 503 verir.
+**Google servis hesabı anahtarı değişirse** aynı adımları **iki girişli modül için de** (bu ve `tools/artefakt-atlasi`) yeniden çalıştırıp yayınlayın; yoksa modüller 503 verir.
 Yayın sonrası denetim: girişsiz `GET /api/genetik-kmp` 401 dönmeli (503 ise anahtar eşleşmiyor).
