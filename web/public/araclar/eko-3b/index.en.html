@@ -1043,8 +1043,8 @@ body[data-valve=tricuspid] #measureHelp::before{
       </svg><span>NEU Cardiology</span></div>
  <span class="division">Echo Room</span>
  <div id="families" class="switch" role="group" aria-label="Calculation group">
-   <button id="genMode" aria-pressed="true"><i data-i="wave"></i>General echo</button>
-   <button id="valveMode" aria-pressed="false"><i data-i="heart"></i>Valves and shunts</button>
+   <button id="valveMode" aria-pressed="true"><i data-i="heart"></i>Valves and shunts</button>
+   <button id="genMode" aria-pressed="false"><i data-i="wave"></i>General echo</button>
  </div>
  <nav aria-label="Display tools">
  <button id="tour" aria-label="Anatomy tour" class="tool"><i data-i="video"></i><span>Anatomy tour</span></button>
@@ -4009,7 +4009,7 @@ function route(){
   if(part==='hesap'&&!regions[id].file){try{history.replaceState({eko:true},'','#'+path)}catch{}}
   navigate(id,part==='hesap'&&regions[id].file?'calc':'local',false)
  }
- else homeFamily(path!=='kalp',false)
+ else homeFamily(path==='genel',false)
 }
 window.addEventListener('popstate',route);
 window.addEventListener('keydown',e=>{
@@ -4050,7 +4050,7 @@ document.addEventListener('fullscreenchange',()=>{
  $('full').innerHTML=icon(on?'shrink':'full');$('full').title=on?'Exit full screen':'Full screen';$('full').setAttribute('aria-label',$('full').title);
 });
 async function init(){
- applyFamily(!location.hash||location.hash==='#genel'||generalKeys.some(k=>location.hash.slice(1).split('/')[0]===generalModules[k].slug));
+ applyFamily(location.hash==='#genel'||generalKeys.some(k=>location.hash.slice(1).split('/')[0]===generalModules[k].slug));
  setPlay(playing);header();positionChange();requestAnimationFrame(animate);
  if(await waitFor(['whole'])){
   if(mode==='home'){labels();requestDraw();route();}

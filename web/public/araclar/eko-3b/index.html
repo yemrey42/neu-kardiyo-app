@@ -1043,8 +1043,8 @@ body[data-valve=tricuspid] #measureHelp::before{
       </svg><span>NEÜ Kardiyoloji</span></div>
  <span class="division">Eko Odası</span>
  <div id="families" class="switch" role="group" aria-label="Hesaplama grubu">
-   <button id="genMode" aria-pressed="true"><i data-i="wave"></i>Genel EKO</button>
-   <button id="valveMode" aria-pressed="false"><i data-i="heart"></i>Kapak ve şant</button>
+   <button id="valveMode" aria-pressed="true"><i data-i="heart"></i>Kapak ve şant</button>
+   <button id="genMode" aria-pressed="false"><i data-i="wave"></i>Genel EKO</button>
  </div>
  <nav aria-label="Görüntüleme araçları">
  <button id="tour" aria-label="Anatomi turu" class="tool"><i data-i="video"></i><span>Anatomi turu</span></button>
@@ -4009,7 +4009,7 @@ function route(){
   if(part==='hesap'&&!regions[id].file){try{history.replaceState({eko:true},'','#'+path)}catch{}}
   navigate(id,part==='hesap'&&regions[id].file?'calc':'local',false)
  }
- else homeFamily(path!=='kalp',false)
+ else homeFamily(path==='genel',false)
 }
 window.addEventListener('popstate',route);
 window.addEventListener('keydown',e=>{
@@ -4050,7 +4050,7 @@ document.addEventListener('fullscreenchange',()=>{
  $('full').innerHTML=icon(on?'shrink':'full');$('full').title=on?'Tam ekrandan çık':'Tam ekran';$('full').setAttribute('aria-label',$('full').title);
 });
 async function init(){
- applyFamily(!location.hash||location.hash==='#genel'||generalKeys.some(k=>location.hash.slice(1).split('/')[0]===generalModules[k].slug));
+ applyFamily(location.hash==='#genel'||generalKeys.some(k=>location.hash.slice(1).split('/')[0]===generalModules[k].slug));
  setPlay(playing);header();positionChange();requestAnimationFrame(animate);
  if(await waitFor(['whole'])){
   if(mode==='home'){labels();requestDraw();route();}

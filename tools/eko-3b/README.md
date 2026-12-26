@@ -14,3 +14,9 @@ emre'nin tek dosyalık `NEU-Eko-3D.html` sürümünü siteye koymak için:
    `apply.js` `acorn` paketini ister (`ACORN=/yol/acorn` ile verilebilir). Kalan Türkçe metinleri bulmak için
    `node tools/eko-3b/extract.js out.json index.en.html apps/en/*.html` çalıştırıp Türkçe karakter içerenlere bakın,
    yenilerini `ceviri-tr-en.json`'a ekleyin. Elle yapılan küçük düzeltmeler: Sant'ta `chip3d` "3D" ve 3B etiket listesinde `'Aorta'`.
+
+## Site ayarı: açılışta "Kapak ve şant" (emre, 2026-12-26)
+Yeni bir sürüm bölündükten sonra `index.html` ve `index.en.html` içinde şunlar elle uygulanır:
+- `#families` içinde `valveMode` düğmesi önce gelir ve `aria-pressed="true"`, `genMode` ikinci ve `"false"`.
+- `init()` içinde `applyFamily(!location.hash||location.hash==='#genel'||…)` → `!location.hash||` kaldırılır.
+- `route()` sonunda `homeFamily(path!=='kalp',false)` → `homeFamily(path==='genel',false)`.
