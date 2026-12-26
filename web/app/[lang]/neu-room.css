@@ -264,3 +264,12 @@
 }
 @keyframes neu-tara{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes neu-imlec{from{left:0}to{left:100%}}
+/* Altı kart: dar ekranlarda üçerli iki sıra (telefonda liste düzeni sürer). */
+@media(min-width:661px) and (max-width:1600px){
+.neu-room .tiles[style*="--columns:6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.neu-room .tiles[style*="--columns:6"] .tile:nth-child(n){grid-column:auto;flex-direction:row;align-items:center;justify-content:flex-start;min-height:104px;padding-right:36px;gap:15px}
+.neu-room .tiles[style*="--columns:6"] .tile .artwork{height:50px;flex-shrink:0}
+}
+@media(min-width:661px) and (max-width:1030px){
+.neu-room .tiles[style*="--columns:6"] .tile:nth-child(n){flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:141px;padding-right:15px;gap:10px}
+}

@@ -150,7 +150,7 @@ export const educationTools: EducationTool[] = [
   },
 ];
 
-// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp şifreli, bkz. lib/gizliModul.ts).
+// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp ve artefakt-atlasi şifreli, bkz. lib/gizliModul.ts).
 export const imagingModules: EducationTool[] = [
   {
     slug: "eko-raporlama-artefakt",
@@ -173,6 +173,18 @@ export const imagingModules: EducationTool[] = [
     titleEn: "Genetic Cardiomyopathies",
     kindEn: "Theory module",
     descEn: "Disease atlas per the ASE 2026 guideline, comparison, follow-up and family screening, SCD risk in HCM, acquisition guide and case practice.",
+    fullHeight: true,
+  },
+  {
+    slug: "artefakt-atlasi",
+    title: "Eko Artefakt Atlası",
+    kind: "Görüntü atlası",
+    desc: "ASE 2026 artefakt kılavuzunun 45 şekli: her görüntüde ne görülür, klinik tuzak nedir, nasıl doğrulanır. Faydalı artefaktlar ve 16 soruluk vaka testi.",
+    file: "/api/artefakt-atlasi",
+    fileEn: "/api/artefakt-atlasi?d=en",
+    titleEn: "Echo Artefact Atlas",
+    kindEn: "Image atlas",
+    descEn: "The 45 figures of the ASE 2026 artefact guideline: what each image shows, the clinical pitfall and how to confirm. Useful artefacts and a 16-question case test.",
     fullHeight: true,
   },
 ];

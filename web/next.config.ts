@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
   // Fonksiyonların hiç okumadığı dosyalar pakete girmesin: public/ altında yalnızca klasör listesi okunan
   // galeri, egitim-arsivi ve kongre-kareleri kalır (bkz. PhotoStrip, lib/trainingMedia); sharp'ın Vercel'de
   // kullanılmayan musl ve wasm sürümleri de çıkarılır (Vercel linux-x64 glibc çalıştırır).
-  outputFileTracingIncludes: { "/api/genetik-kmp": ["./gizli/genetik-kmp/*"] },
+  outputFileTracingIncludes: {
+    "/api/genetik-kmp": ["./gizli/genetik-kmp/*"],
+    "/api/artefakt-atlasi": ["./gizli/artefakt-atlasi/*"],
+  },
   outputFileTracingExcludes: {
     "/**": [
       "./public/araclar/**/*",
@@ -22,6 +25,9 @@ const nextConfig: NextConfig = {
       "./node_modules/@img/sharp-linuxmusl-*/**/*",
       "./node_modules/@img/sharp-wasm32/**/*",
     ],
+    // Her girişli modülün fonksiyonuna yalnızca kendi dosyaları girsin.
+    "/api/genetik-kmp": ["./gizli/artefakt-atlasi/**/*"],
+    "/api/artefakt-atlasi": ["./gizli/genetik-kmp/**/*"],
   },
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {

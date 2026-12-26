@@ -1,16 +1,18 @@
-// Modül dosyalarını şifreleyip web/gizli/genetik-kmp/ içine yazar (depo herkese açık olduğu için düz hâlleri eklenmez).
+// Girişli modül dosyalarını şifreleyip web/gizli/<MODUL>/ içine yazar (depo herkese açık olduğu için düz hâlleri eklenmez).
 // Her dosya rastgele bir AES-256 anahtarıyla şifrelenir; bu anahtar da servis hesabının Google'da yayımlanan
 // AÇIK anahtar(lar)ıyla sarılır. Yalnızca Vercel'deki GOOGLE_PRIVATE_KEY açabilir; yeni bir sır gerekmez.
-// Kullanım: node tools/genetik-kmp/sifrele.mjs KLASOR [HEDEF] [ACIK_ANAHTAR.pem]
-//   KLASOR içinde modul.html, modul-en.html ve gorseller.js bulunur. ACIK_ANAHTAR yalnızca yerel deneme içindir.
+// Kullanım: node tools/genetik-kmp/sifrele.mjs MODUL KLASOR [ACIK_ANAHTAR.pem]
+//   MODUL: genetik-kmp veya artefakt-atlasi. KLASOR'deki bütün dosyalar şifrelenir, hedefteki eskiler silinir. ACIK_ANAHTAR yalnızca yerel deneme içindir.
 import { createCipheriv, createPublicKey, constants, publicEncrypt, randomBytes, X509Certificate } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const HESAP = "veri-giris-robotu@kardiyo42.iam.gserviceaccount.com";
-const [src, dst = join(dirname(fileURLToPath(import.meta.url)), "../../web/gizli/genetik-kmp"), pem] = process.argv.slice(2);
+const [modul, src, pem] = process.argv.slice(2);
+if (!["genetik-kmp", "artefakt-atlasi"].includes(modul) || !src) throw new Error("Kullanım: sifrele.mjs MODUL KLASOR [ACIK_ANAHTAR.pem]");
+const dst = join(dirname(fileURLToPath(import.meta.url)), "../../web/gizli", modul);
 
 let keys;
 if (pem) keys = [createPublicKey(readFileSync(pem))];
@@ -21,8 +23,9 @@ else {
 }
 
 const aes = randomBytes(32);
+rmSync(dst, { recursive: true, force: true });
 mkdirSync(dst, { recursive: true });
-for (const f of ["modul.html", "modul-en.html", "gorseller.js"]) {
+for (const f of readdirSync(src)) {
   const iv = randomBytes(12);
   const c = createCipheriv("aes-256-gcm", aes, iv);
   const body = Buffer.concat([c.update(gzipSync(readFileSync(join(src, f)), { level: 9 })), c.final()]);
