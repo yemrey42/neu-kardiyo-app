@@ -19,5 +19,5 @@ Kalp atlası ve eko raporlama modülü aynı yolla üretilir:
     node tools/eko-3b/apply.js tools/simulasyon/ceviri-kalp-atlasi-tr-en.json \
       web/public/simulasyon/kalp-atlasi.html web/public/simulasyon/kalp-atlasi-en.html
     node tools/eko-3b/apply.js tools/simulasyon/ceviri-eko-raporlama-tr-en.json \
-      web/public/moduller/eko-raporlama-artefakt.html web/public/moduller/eko-raporlama-artefakt-en.html
-    python3 tools/simulasyon/post.py web/public/moduller/eko-raporlama-artefakt-en.html
+      web/public/moduller/eko-raporlama.html web/public/moduller/eko-raporlama-en.html
+    python3 tools/simulasyon/post.py web/public/moduller/eko-raporlama-en.html

@@ -153,15 +153,15 @@ export const educationTools: EducationTool[] = [
 // Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp ve artefakt-atlasi şifreli, bkz. lib/gizliModul.ts).
 export const imagingModules: EducationTool[] = [
   {
-    slug: "eko-raporlama-artefakt",
-    title: "Eko Raporlama ve Artefakt Eğitimi",
+    slug: "eko-raporlama",
+    title: "Eko Raporlama Eğitimi",
     kind: "Teorik modül",
-    desc: "ASE 2025'e göre standart eko raporu (algoritmalar, terimler, aciliyet, örnek raporlar) ve ASE 2026 artefakt tanıma/azaltma rehberi.",
-    file: "/moduller/eko-raporlama-artefakt.html",
-    fileEn: "/moduller/eko-raporlama-artefakt-en.html",
-    titleEn: "Echo Reporting and Artefact Training",
+    desc: "ASE 2025'e göre standart eko raporu: algoritmalar, terimler, aciliyet ve örnek raporlar.",
+    file: "/moduller/eko-raporlama.html",
+    fileEn: "/moduller/eko-raporlama-en.html",
+    titleEn: "Echo Reporting Training",
     kindEn: "Theory module",
-    descEn: "Standard echo report per ASE 2025 (algorithms, terminology, urgency, sample reports) and the ASE 2026 guide to recognising and reducing artefacts.",
+    descEn: "Standard echo report per ASE 2025: algorithms, terminology, urgency and sample reports.",
   },
   {
     slug: "genetik-kmp",
