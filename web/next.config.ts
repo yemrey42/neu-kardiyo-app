@@ -32,6 +32,9 @@ const nextConfig: NextConfig = {
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {
     return [
+      // Metin tabanlı artefakt eğitimi kaldırıldı (2026-12-26, yerine Artefakt Atlası); modülde raporlama kaldı.
+      { source: "/eko-odasi/eko-raporlama-artefakt", destination: "/eko-odasi/eko-raporlama", permanent: false },
+      { source: "/en/eko-odasi/eko-raporlama-artefakt", destination: "/en/eko-odasi/eko-raporlama", permanent: false },
       { source: "/eko-odasi/hesaplama", destination: "/eko-odasi/3b-kalp", permanent: false },
       { source: "/en/eko-odasi/hesaplama", destination: "/en/eko-odasi/3b-kalp", permanent: false },
       // Kliniğimizden anılar sayfasının adresi sadeleşti (2026-12-20).
