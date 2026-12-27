@@ -1,7 +1,7 @@
 # Spot kartlar (Asistan Odası, herkese açık)
 
 Asistan Odası'nın üst sağındaki beyaz tahta. Kaynak: emre'nin gönderdiği `NEU-Spot-Kartlar.html` (proje dosyaları `spot-kartlar/`).
-Türkçesi olduğu gibi kullanılır; İngilizcesi `en.json` sözlüğüyle üretilir (kart kimliği → [soru, cevap]).
+Betik tahtayı çerçeve boyutuna göre ölçekler (sitede 396×306, tasarımın 1,5 katı); Türkçe metinler olduğu gibi kalır, İngilizcesi `en.json` sözlüğüyle üretilir (kart kimliği → [soru, cevap]).
 
 Yeni sürüm gelince `en.json`a eklenen/değişen kartların İngilizcesini yazın, sonra:
 
