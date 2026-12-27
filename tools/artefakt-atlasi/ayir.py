@@ -39,4 +39,11 @@ s = s[: i - len("const THUMB=")] + s[j:].removeprefix(";")
 assert s.count("<script>") == 1
 s = s.replace("<script>", '<script src="/api/artefakt-atlasi?d=kucuk"></script>\n<script>')
 assert "base64," not in s
+
+# Kılavuz penceresindeki izin/gizlilik yazıları sitede gösterilmez (emre, 2026-12-27); tek satır kaynak kalır.
+s, n = re.subn(r" <p>\$\{PRIVATE\?'Bu kişisel inceleme[^\n]*</p>\n <p>© 2026\.[^\n]*</p>\n",
+    " <p>Görseller: © 2026 Elsevier Inc. / ASE. Şekil 40A: Bertrand ve ark.</p>\n", s)
+assert n == 1, "izin yazısı bulunamadı"
+assert s.count("${PRIVATE?'Kişisel inceleme · ':''}") == 1
+s = s.replace("${PRIVATE?'Kişisel inceleme · ':''}", "")
 (out / "modul.html").write_text(s, encoding="utf8")

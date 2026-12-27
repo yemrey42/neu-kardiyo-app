@@ -36,6 +36,12 @@ for k, v in enumerate(gorseller):
 s = s[:i] + json.dumps([f"/api/sag-kalp?d=sekil-{k}" for k in range(44)], separators=(",", ":")) + s[i + uz:]
 (out / "kucuk.js").write_text("const THUMB=" + json.dumps(kucuk, separators=(",", ":")) + ";\n", encoding="utf8")
 
+# Kılavuz penceresindeki izin/gizlilik yazıları sitede gösterilmez (emre, 2026-12-27); tek satır kaynak kalır.
+i = s.index("<h3>Görüntüler ve gizlilik</h3>")
+j = s.index("yerini tutmaz.</p>'", i) + len("yerini tutmaz.</p>'")
+assert j - i < 1200
+s = s[:i] + "<p class=\"fine\">Görseller: © 2025 Elsevier Inc. / ASE. Şekil 1: Lanqi Hua, RCDS.</p>'" + s[j:]
+
 for a, b in [
     ("(photos?photos[a.id]:sketch(a))", "(photos?(mini?THUMB:photos)[a.id]:sketch(a))"),
     ("<script>", '<script src="/api/sag-kalp?d=kucuk"></script>\n<script>'),
