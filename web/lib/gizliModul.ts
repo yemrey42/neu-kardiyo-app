@@ -8,7 +8,7 @@ import { currentUserEmail } from "./supabaseServer";
 
 // Yalnızca ekibe açık modül dosyaları (web/gizli/<modül>/). Depo herkese açık olduğu için içerik şifreli tutulur
 // (tools/genetik-kmp/sifrele.mjs) ve sunucuda servis hesabının özel anahtarıyla açılır.
-export type GizliModul = "genetik-kmp" | "artefakt-atlasi";
+export type GizliModul = "genetik-kmp" | "artefakt-atlasi" | "sag-kalp";
 export type ModulDosyasi = { file: string; type: string; cache?: boolean };
 
 const yol = (modul: GizliModul, file: string) => join(process.cwd(), "gizli", modul, file);

@@ -14,5 +14,5 @@ Yeni sürüm gelince (acorn gerekir):
 
 Yeni Türkçe metinleri `tools/eko-3b/extract.js` ile bulup sözlüğe ekleyin.
 
-**Google servis hesabı anahtarı değişirse** aynı adımları **iki girişli modül için de** (bu ve `tools/artefakt-atlasi`) yeniden çalıştırıp yayınlayın; yoksa modüller 503 verir.
+**Google servis hesabı anahtarı değişirse** aynı adımları **üç girişli modül için de** (bu, `tools/artefakt-atlasi` ve `tools/sag-kalp`) yeniden çalıştırıp yayınlayın; yoksa modüller 503 verir.
 Yayın sonrası denetim: girişsiz `GET /api/genetik-kmp` 401 dönmeli (503 ise anahtar eşleşmiyor).

@@ -2,7 +2,7 @@
 // Her dosya rastgele bir AES-256 anahtarıyla şifrelenir; bu anahtar da servis hesabının Google'da yayımlanan
 // AÇIK anahtar(lar)ıyla sarılır. Yalnızca Vercel'deki GOOGLE_PRIVATE_KEY açabilir; yeni bir sır gerekmez.
 // Kullanım: node tools/genetik-kmp/sifrele.mjs MODUL KLASOR [ACIK_ANAHTAR.pem]
-//   MODUL: genetik-kmp veya artefakt-atlasi. KLASOR'deki bütün dosyalar şifrelenir, hedefteki eskiler silinir. ACIK_ANAHTAR yalnızca yerel deneme içindir.
+//   MODUL: genetik-kmp, artefakt-atlasi veya sag-kalp. KLASOR'deki bütün dosyalar şifrelenir, hedefteki eskiler silinir. ACIK_ANAHTAR yalnızca yerel deneme içindir.
 import { createCipheriv, createPublicKey, constants, publicEncrypt, randomBytes, X509Certificate } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -11,7 +11,7 @@ import { gzipSync } from "node:zlib";
 
 const HESAP = "veri-giris-robotu@kardiyo42.iam.gserviceaccount.com";
 const [modul, src, pem] = process.argv.slice(2);
-if (!["genetik-kmp", "artefakt-atlasi"].includes(modul) || !src) throw new Error("Kullanım: sifrele.mjs MODUL KLASOR [ACIK_ANAHTAR.pem]");
+if (!["genetik-kmp", "artefakt-atlasi", "sag-kalp"].includes(modul) || !src) throw new Error("Kullanım: sifrele.mjs MODUL KLASOR [ACIK_ANAHTAR.pem]");
 const dst = join(dirname(fileURLToPath(import.meta.url)), "../../web/gizli", modul);
 
 let keys;
