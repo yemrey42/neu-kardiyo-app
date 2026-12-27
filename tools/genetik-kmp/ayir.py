@@ -21,6 +21,11 @@ assert s.count("<script>") == 1
 s = s.replace("<script>", '<script src="/api/genetik-kmp?d=gorseller"></script>\n<script>')
 assert "base64," not in s
 
+# Kılavuz penceresindeki izin/gizlilik yazıları sitede gösterilmez (emre, 2026-12-27); tek satır kaynak kalır.
+s, n = re.subn(r"<h3>Görüntüler</h3><p>EKO ve KMR görüntüleri[^\n]*</p>\n",
+    "<p>Görüntüler: © 2026 Elsevier Inc. / ASE. Renkli odak işaretleri eğitim için eklenmiştir.</p>\n", s)
+assert n == 1, "Görüntüler bölümü bulunamadı"
+
 out.mkdir(parents=True, exist_ok=True)
 (out / "modul.html").write_text(s, encoding="utf8")
 (out / "gorseller.js").write_text("const raw=" + m[1] + ";\n", encoding="utf8")
