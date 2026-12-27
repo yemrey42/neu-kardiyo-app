@@ -150,7 +150,7 @@ export const educationTools: EducationTool[] = [
   },
 ];
 
-// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp ve artefakt-atlasi şifreli, bkz. lib/gizliModul.ts).
+// Eko Odası (üst menüde ayrı başlık): teorik görüntüleme modülleri (public/moduller/*.html; genetik-kmp, artefakt-atlasi ve sag-kalp şifreli, bkz. lib/gizliModul.ts).
 export const imagingModules: EducationTool[] = [
   {
     slug: "eko-raporlama",
@@ -185,6 +185,18 @@ export const imagingModules: EducationTool[] = [
     titleEn: "Echo Artefact Atlas",
     kindEn: "Image atlas",
     descEn: "The 45 figures of the ASE 2026 artefact guideline: what each image shows, the clinical pitfall and how to confirm. Useful artefacts and a 16-question case test.",
+    fullHeight: true,
+  },
+  {
+    slug: "sag-kalp",
+    title: "Sağ Kalp ve Pulmoner Hipertansiyon",
+    kind: "Görüntü atlası",
+    desc: "ASE 2025 sağ kalp kılavuzuna göre 44 görselli ölçüm atlası, referans değerler, hesaplayıcı, PH taraması ve 12 soruluk vaka testi.",
+    file: "/api/sag-kalp",
+    fileEn: "/api/sag-kalp?d=en",
+    titleEn: "Right Heart and Pulmonary Hypertension",
+    kindEn: "Image atlas",
+    descEn: "Measurement atlas with 44 images per the ASE 2025 right heart guideline, reference values, calculator, PH screening and a 12-question case test.",
     fullHeight: true,
   },
 ];

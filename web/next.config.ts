@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/genetik-kmp": ["./gizli/genetik-kmp/*"],
     "/api/artefakt-atlasi": ["./gizli/artefakt-atlasi/*"],
+    "/api/sag-kalp": ["./gizli/sag-kalp/*"],
   },
   outputFileTracingExcludes: {
     "/**": [
@@ -26,8 +27,9 @@ const nextConfig: NextConfig = {
       "./node_modules/@img/sharp-wasm32/**/*",
     ],
     // Her girişli modülün fonksiyonuna yalnızca kendi dosyaları girsin.
-    "/api/genetik-kmp": ["./gizli/artefakt-atlasi/**/*"],
-    "/api/artefakt-atlasi": ["./gizli/genetik-kmp/**/*"],
+    "/api/genetik-kmp": ["./gizli/artefakt-atlasi/**/*", "./gizli/sag-kalp/**/*"],
+    "/api/artefakt-atlasi": ["./gizli/genetik-kmp/**/*", "./gizli/sag-kalp/**/*"],
+    "/api/sag-kalp": ["./gizli/genetik-kmp/**/*", "./gizli/artefakt-atlasi/**/*"],
   },
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {
