@@ -48,17 +48,17 @@ export default async function AssistantsPage() {
   const [signedIn, leaders, lang] = await Promise.all([currentUserEmail().then(Boolean), topStreaks(3), getLang()]);
   return (
     <>
-      <div className="mb-8 grid gap-5 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="mb-8 grid gap-5 lg:grid-cols-[1fr_396px]">
+        <div>
           <PageTitle flush tone="violet" title={tx(lang, "Asistan Odası", "Residents' Room")} desc={tx(lang, "Kardiyoloji asistanlarımız için çalışma ve vaka tartışma alanı.", "A study and case discussion space for our cardiology residents.")} />
         </div>
         {/* Spot kartlar: tek dosyalık beyaz tahta (tools/spot-kartlar), herkese açık */}
         <iframe
           title={tx(lang, "Kardiyoloji spot kartları", "Cardiology spot cards")}
           src={`/araclar/spot-kartlar/${lang === "en" ? "en" : "index"}.html`}
-          width={264}
-          height={204}
-          className="mx-auto block max-w-full border-0 lg:mr-0"
+          width={396}
+          height={306}
+          className="mx-auto block aspect-[396/306] h-auto max-w-full border-0"
         />
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

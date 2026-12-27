@@ -15,6 +15,16 @@ const swap = (from, to) => {
   html = html.replace(from, () => to);
 };
 
+// Tahta 264×204 tasarlandı; çerçeve ne kadar büyükse o oranda büyür (site 1,5 kat gösterir).
+swap("main{width:min(264px,100%);height:min(204px,100%);", "main{width:264px;height:204px;transform:scale(var(--k,1));");
+swap("ratio=Math.max(2,Math.min(window.devicePixelRatio||1,3));", "ratio=Math.max(2,Math.min((window.devicePixelRatio||1)*1.5,4));");
+swap("<body>", `<body>
+<script>
+const fit=()=>document.documentElement.style.setProperty('--k',Math.min(innerWidth/264,innerHeight/204)||1);
+fit();addEventListener('resize',fit);
+</script>`);
+const tr = html;
+
 // Kartlar: kaynakta her kart tek satır, [kimlik, soru, cevap, kaynaklar]
 const seen = new Set();
 html = html.replace(/^ {2}(\["[a-z]{3}\d+",.*\])(,?)$/gm, (_, row, comma) => {
@@ -47,6 +57,6 @@ swap("(ve|veya|ile|de|ya|≈", "(and|or|with|of|the|a|an|in|to|≈");
 swap("(WU|mmHg|m\\/s|L\\/dk)", "(WU|mmHg|m\\/s|L\\/min)");
 
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "index.html"), src);
+writeFileSync(join(out, "index.html"), tr);
 writeFileSync(join(out, "en.html"), html);
 console.log(`${seen.size} kart yazıldı: ${out}`);
