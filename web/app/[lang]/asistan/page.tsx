@@ -52,15 +52,14 @@ export default async function AssistantsPage() {
         <div className="lg:col-span-2">
           <PageTitle flush tone="violet" title={tx(lang, "Asistan Odası", "Residents' Room")} desc={tx(lang, "Kardiyoloji asistanlarımız için çalışma ve vaka tartışma alanı.", "A study and case discussion space for our cardiology residents.")} />
         </div>
-        <section className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-semibold text-slate-900">🏆 {tx(lang, "Seri liderleri", "Streak leaders")}</h2>
-            <Link href="/asistan/soru-bankasi?seri=1" className="text-sm font-medium text-brand">
-              {tx(lang, "Seriye başla →", "Start a streak →")}
-            </Link>
-          </div>
-          <StreakLeaders top={leaders} />
-        </section>
+        {/* Spot kartlar: tek dosyalık beyaz tahta (tools/spot-kartlar), herkese açık */}
+        <iframe
+          title={tx(lang, "Kardiyoloji spot kartları", "Cardiology spot cards")}
+          src={`/araclar/spot-kartlar/${lang === "en" ? "en" : "index"}.html`}
+          width={264}
+          height={204}
+          className="mx-auto block max-w-full border-0 lg:mr-0"
+        />
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (
@@ -79,6 +78,15 @@ export default async function AssistantsPage() {
           </Link>
         ))}
       </div>
+      <section className="mt-8 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="font-semibold text-slate-900">🏆 {tx(lang, "Seri liderleri", "Streak leaders")}</h2>
+          <Link href="/asistan/soru-bankasi?seri=1" className="text-sm font-medium text-brand">
+            {tx(lang, "Seriye başla →", "Start a streak →")}
+          </Link>
+        </div>
+        <StreakLeaders top={leaders} />
+      </section>
     </>
   );
 }
