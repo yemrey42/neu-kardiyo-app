@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-28",
+      "title": "Pembrolizumab sonrası miyokardit ve tam AV blok: kardiyak MR ile desteklenen tanı",
+      "summary": "Metastatik endometrium karsinomu nedeniyle altı kür pembrolizumab alan 64 yaşındaki kadın hasta akut göğüs ağrısı ve presenkopla başvurdu; EKG'de tam AV blok, belirgin yüksek troponin I ve TTE'de korunmuş sol ventrikül sistolik fonksiyonu saptandı. Koroner anjiyografide obstrüktif koroner arter hastalığı dışlandı; kardiyak MR'da miyokardiyal ödem ve nonspesifik geç gadolinyum tutulumu izlenmesi, immün kontrol noktası inhibitörü ilişkili miyokardit tanısını destekledi. Geçici pacemaker ve kortikosteroid tedavisiyle AV ileti hızla düzeldi; kalıcı pacemaker gerekmedi ve hasta izlemde asemptomatik kaldı.",
+      "modality": "Kardiyak MR",
+      "source": "Türk Kardiyoloji Derneği Arşivi · 21 Aralık 2026",
+      "url": "https://doi.org/10.5543/tkda.2026.02920",
+      "titleEn": "Myocarditis and complete AV block after pembrolizumab: diagnosis supported by cardiac MRI",
+      "summaryEn": "A 64-year-old woman who had received six cycles of pembrolizumab for metastatic endometrial carcinoma presented with acute chest pain and presyncope; ECG showed complete AV block, troponin I was markedly elevated and transthoracic echocardiography demonstrated preserved left ventricular systolic function. Coronary angiography excluded obstructive coronary artery disease, and myocardial oedema with nonspecific late gadolinium enhancement on cardiac MRI supported the diagnosis of immune checkpoint inhibitor-associated myocarditis. With temporary pacing and corticosteroid therapy AV conduction recovered rapidly; no permanent pacemaker was needed and the patient remained asymptomatic during follow-up.",
+      "modalityEn": "Cardiac MRI",
+      "sourceEn": "Archives of the Turkish Society of Cardiology · 21 December 2026"
+    },
+    {
       "date": "2026-12-27",
       "title": "Senkopla başvuran hastada trombüs sanılan sağ kalp kitlesi: uterin leiomyosarkom",
       "summary": "Üç aydır tekrarlayan senkopları olan 41 yaşındaki kadın hastada TTE, sağ atriyum ile sağ ventrikül arasında hareket eden 10 cm'lik bir kitle gösterdi; BT pulmoner anjiyografide sağ ana pulmoner arterde izlenen dolum defekti pulmoner emboli olarak yorumlandı. Acil cerrahide kitlenin trombüs değil, infrarenal vena kava inferiordan sağ kalp boşluklarına ve her iki pulmoner artere uzanan solid bir tümör olduğu anlaşıldı ve tümör bütün olarak çıkarıldı. İleri incelemede kaynağın uterin leiomyosarkom olduğu saptandı; histerektomi, kemoterapi ve radyoterapi sonrası yaklaşık 27,5 aylık izlemde nüks görülmedi.",
