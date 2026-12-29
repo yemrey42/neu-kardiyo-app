@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2026-12-29",
+      "title": "Epigastrik ağrıyla başvuran hastada tamponad ve çoklu kalp içi kitle: diffüz büyük B hücreli lenfoma",
+      "summary": "Altı haftadır dispepsi ve epigastrik ağrısı olan 71 yaşındaki kadın hastada TTE, tamponad fizyolojisine yol açan geniş çepeçevre perikardiyal efüzyon ve çok sayıda kalp içi kitle gösterdi. PET/BT'de yoğun FDG tutulumu ve sistemik ekstranodal hastalık izlendi; retroperitoneal kitleden ultrason eşliğinde alınan biyopsi diffüz büyük B hücreli lenfoma tanısını doğruladı. Acil perikardiyosentez ve ardından verilen R-CHOP tedavisinin ilk küründen sonra kitlelerin çoğu ekokardiyografide artık izlenmedi; PET/BT'de 3. kürde görülen tam metabolik yanıt 6 kürlük tedavi sonunda da doğrulandı.",
+      "modality": "Multimodalite",
+      "source": "Medicine (Baltimore) · 28 Aralık 2026",
+      "url": "https://doi.org/10.1097/MD.0000000000052073",
+      "titleEn": "Tamponade and multiple intracardiac masses in a patient with epigastric pain: diffuse large B-cell lymphoma",
+      "summaryEn": "In a 71-year-old woman with a 6-week history of dyspepsia and epigastric pain, transthoracic echocardiography showed a large circumferential pericardial effusion with tamponade physiology and multiple intracardiac masses. PET/CT demonstrated intense FDG uptake with systemic extranodal disease, and ultrasound-guided biopsy of a retroperitoneal mass confirmed diffuse large B-cell lymphoma. After emergency pericardiocentesis and the first cycle of R-CHOP, most of the masses were no longer visible on echocardiography; the complete metabolic response seen on PET/CT after 3 cycles was confirmed at the end of treatment after 6 cycles.",
+      "modalityEn": "Multimodality",
+      "sourceEn": "Medicine (Baltimore) · 28 December 2026"
+    },
+    {
       "date": "2026-12-28",
       "title": "Pembrolizumab sonrası miyokardit ve tam AV blok: kardiyak MR ile desteklenen tanı",
       "summary": "Metastatik endometrium karsinomu nedeniyle altı kür pembrolizumab alan 64 yaşındaki kadın hasta akut göğüs ağrısı ve presenkopla başvurdu; EKG'de tam AV blok, belirgin yüksek troponin I ve TTE'de korunmuş sol ventrikül sistolik fonksiyonu saptandı. Koroner anjiyografide obstrüktif koroner arter hastalığı dışlandı; kardiyak MR'da miyokardiyal ödem ve nonspesifik geç gadolinyum tutulumu izlenmesi, immün kontrol noktası inhibitörü ilişkili miyokardit tanısını destekledi. Geçici pacemaker ve kortikosteroid tedavisiyle AV ileti hızla düzeldi; kalıcı pacemaker gerekmedi ve hasta izlemde asemptomatik kaldı.",
