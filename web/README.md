@@ -71,7 +71,7 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
 | Örnek EKG'ler (500 sentetik EKG) | `/ekg/okuma` | Ekip girişi ya da stajyer şifresi |
 | Gerçek EKG'ler (eklenince görünür) | `/ekg/gercek` | Ekip girişi ya da stajyer şifresi |
 | Vizite katıl | `/ekg/katil?kod=…` | Herkese açık (6 haneli kod / karekod) |
-| Yarışma aç, sonuçlar, stajyer şifresi | `/ekg/yarisma` | Ekip girişi |
+| Vizit aç, sonuçlar, stajyer şifresi | `/ekg/yarisma` | Ekip girişi |
 
 - **Kurulum:** `supabase/ekg-odasi.sql` Supabase → SQL Editor'da bir kez çalıştırılır. Yeni ortam değişkeni gerekmez.
 - **Sayfa:** `public/simulasyon/ekg/` tek sayfa, üç sekme (`index.html`, `oda.css`, `oda.js`). Tasarım, vakalar ve hasta görselleri `NEU-EKG-Odasi.html` dosyasından.

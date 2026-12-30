@@ -114,7 +114,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
         ["ecg12", t("Simülasyon", "Simulation"), t("36 hasta ve kaba yaklaşım", "36 patients and approach"), "#6ff0a4", "/ekg/simulasyon"],
         ["cases", t("Örnek EKG'ler", "Practice ECGs"), t("500 EKG, stajyer şifresiyle", "500 ECGs, class password"), "#ff9aa5", "/ekg/okuma", true],
         ["quiz", t("Vizite katıl", "Join the rounds"), t("Karekodu okut, kodu gir", "Scan the code, enter the PIN"), "#7cc7ff", "/ekg/katil"],
-        ["podium", t("Yarışma aç", "Host a quiz"), t("Öğretim üyeleri için", "For teaching staff"), "#ffc680", "/ekg/yarisma"],
+        ["podium", t("Vizit aç", "Host the rounds"), t("Öğretim üyeleri için", "For teaching staff"), "#ffc680", "/ekg/yarisma"],
       ]
     : echo
     ? [
