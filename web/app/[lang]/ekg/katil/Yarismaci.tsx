@@ -133,7 +133,7 @@ export function Yarismaci({ ilkKod }: { ilkKod: string }) {
       <div className="mt-8 text-center"><p className="text-lg text-white/75">{t("Yarışma bitti", "The quiz is over")}</p><p className="mt-1 text-7xl font-bold">{t(`${g.yer}.`, `#${g.yer}`)}</p><p className="mt-1 text-lg text-white/75">{t(`${g.kisi} kişi arasında`, `out of ${g.kisi}`)}</p>
         <p className="mt-6 text-2xl"><b>{g.dogruSayi}</b> / {Math.min(g.toplam, g.sira + 1)} {t("doğru", "correct")}, <b>{g.puan}</b> {t("puan", "points")}</p></div>
       <Link href="/ekg/simulasyon" className="mt-8 rounded-xl bg-[#6ff0a4] px-4 py-4 text-center text-lg font-bold text-[#04210f]">{t("Acil hastalarla çalış", "Practise with emergency patients")}</Link>
-      <button onClick={() => { yaz(null); setKimlik(null); setG(null); setKod(""); }} className="rounded-xl border border-white/25 px-4 py-3">{t("Başka yarışmaya katıl", "Join another quiz")}</button></>);
+      <button onClick={() => { yaz(null); setKimlik(null); setG(null); setKod(""); }} className="rounded-xl border border-white/25 px-4 py-3">{t("Başka vizite katıl", "Join another round")}</button></>);
   }
 
   const gecen = (performance.now() - basla.current) / 1000;

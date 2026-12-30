@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export default async function HostPage() {
   const lang = await getLang();
   if (!(await currentUserEmail())) {
-    return <TeamGate next="/ekg/yarisma" title={tx(lang, "Canlı EKG yarışması", "Live ECG quiz")} text={tx(lang, "Yarışmayı ekip üyeleri açar. E-posta ve şifrenizle giriş yapın.", "Quizzes are hosted by team members. Sign in with your email and password.")} note={tx(lang, "Yarışmaya katılmak için girişe gerek yok: karekodu okutun ya da EKG Odası'ndan kodu girin.", "No sign-in is needed to join a quiz: scan the QR code or enter the code from the ECG Room.")} />;
+    return <TeamGate next="/ekg/yarisma" title={tx(lang, "Canlı EKG yarışması", "Live ECG quiz")} text={tx(lang, "Yarışmayı ekip üyeleri açar. E-posta ve şifrenizle giriş yapın.", "Quizzes are hosted by team members. Sign in with your email and password.")} note={tx(lang, "Vizite katılmak için girişe gerek yok: karekodu okutun ya da EKG Odası'ndan kodu girin.", "No sign-in is needed to join the rounds: scan the QR code or enter the code from the ECG Room.")} />;
   }
   const { questions, origin } = await loadQuestionBank();
   const gercek = (origin === "google" ? localizeQuestions(bySection(questions, "ekg"), lang) : []).flatMap((q) => {
