@@ -113,7 +113,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     ? [
         ["ecg12", t("Simülasyon", "Simulation"), t("36 hasta ve kaba yaklaşım", "36 patients and approach"), "#6ff0a4", "/ekg/simulasyon"],
         ["cases", t("Örnek EKG'ler", "Practice ECGs"), t("500 EKG, stajyer şifresiyle", "500 ECGs, class password"), "#ff9aa5", "/ekg/okuma", true],
-        ["quiz", t("Yarışmaya katıl", "Join a quiz"), t("Karekodu okut, kodu gir", "Scan the code, enter the PIN"), "#7cc7ff", "/ekg/katil"],
+        ["quiz", t("Vizite katıl", "Join the rounds"), t("Karekodu okut, kodu gir", "Scan the code, enter the PIN"), "#7cc7ff", "/ekg/katil"],
         ["podium", t("Yarışma aç", "Host a quiz"), t("Öğretim üyeleri için", "For teaching staff"), "#ffc680", "/ekg/yarisma"],
       ]
     : echo
@@ -146,7 +146,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     ? t("Atan kalbi üç boyutlu incele. Kapaklara ve şantlara yakından bak, ölçüm rehberine ve hesaplamalara geç.", "Explore a beating heart in 3D. Inspect the valves and shunts, then open measurement guides and calculators.")
     : t("Kateteri kalp boşluklarında ilerlet. Basınç dalgalarının her konumda nasıl değiştiğini EKG ile birlikte izle.", "Advance the catheter through the heart. Follow the pressure waveform alongside the ECG at each position.");
   const launch = ekg
-    ? [url("/ekg/simulasyon"), "pulse", t("Hastalara başla", "Start with a patient"), url("/ekg/katil"), "grid", t("Yarışmaya katıl", "Join a quiz")]
+    ? [url("/ekg/simulasyon"), "pulse", t("Hastalara başla", "Start with a patient"), url("/ekg/katil"), "grid", t("Vizite katıl", "Join the rounds")]
     : echo
     ? [url("/eko-odasi/3b-kalp"), "cube", t("3B kalbi aç", "Open 3D heart"), url("/eko-odasi/3b-kalp?tur"), "play", t("Anatomi turu", "Anatomy tour")]
     : [url("/kateter-odasi/kateterizasyon"), "cath", t("Kateteri ilerlet", "Move catheter"), url("/kateter-odasi/kateterizasyon"), "pulse", t("Basınç dalgaları", "Waveforms")];

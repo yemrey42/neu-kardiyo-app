@@ -70,7 +70,7 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
 | Simülasyon (36 vaka) ve Yaklaşım | `/ekg/simulasyon` | Herkese açık |
 | Örnek EKG'ler (500 sentetik EKG) | `/ekg/okuma` | Ekip girişi ya da stajyer şifresi |
 | Gerçek EKG'ler (eklenince görünür) | `/ekg/gercek` | Ekip girişi ya da stajyer şifresi |
-| Yarışmaya katıl | `/ekg/katil?kod=…` | Herkese açık (6 haneli kod / karekod) |
+| Vizite katıl | `/ekg/katil?kod=…` | Herkese açık (6 haneli kod / karekod) |
 | Yarışma aç, sonuçlar, stajyer şifresi | `/ekg/yarisma` | Ekip girişi |
 
 - **Kurulum:** `supabase/ekg-odasi.sql` Supabase → SQL Editor'da bir kez çalıştırılır. Yeni ortam değişkeni gerekmez.
