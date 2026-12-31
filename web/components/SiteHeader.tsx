@@ -11,7 +11,6 @@ const nav: { href: string; tr: string; en: string; tone?: string }[] = [
   { href: "/ekg", tr: "EKG Odası", en: "ECG Room", tone: "bg-gradient-to-r from-[#12a150] to-[#0c8f8a] bg-clip-text font-semibold text-transparent" },
   { href: "/asistan", tr: "Asistan Odası", en: "Residents' Room" },
   { href: "/calismalar", tr: "Çalışma Alanı", en: "Workspace" },
-  { href: "/klinigimiz", tr: "Kliniğimiz", en: "Our Clinic" },
   { href: "/haberler", tr: "Haberler", en: "News" },
 ];
 
