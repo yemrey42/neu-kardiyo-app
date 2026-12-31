@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "@/components/LocalLink";
 import { allNews } from "@/lib/newsPosts";
 import { formatDate } from "@/lib/format";
@@ -10,12 +9,9 @@ import { MemoriesBox } from "@/components/news/MemoriesBox";
 import { getLang } from "@/lib/lang";
 import { pick, tx } from "@/lib/i18n";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { title: tx(await getLang(), "Kliniğimiz", "Our Clinic") };
-}
 export const revalidate = 300;
 
-// Videolu tanıtım sayfası (2026-12-31'e kadar ana sayfaydı).
+// Videolu eski ana sayfa. Menüde yok; yalnızca üstteki "NEÜ Kardiyoloji" logosundan açılır (emre, 2026-12-31).
 export default async function ClinicPage() {
   const [lang, news] = await Promise.all([getLang(), allNews()]);
   return (
