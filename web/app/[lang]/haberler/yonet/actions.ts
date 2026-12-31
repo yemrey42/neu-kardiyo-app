@@ -8,7 +8,7 @@ import { NEWS_TAG } from "@/lib/newsPosts";
 export async function refreshNews() {
   if (!canEditNews(await currentUser())) return;
   updateTag(NEWS_TAG);
-  revalidatePath("/[lang]", "page");
+  revalidatePath("/[lang]/klinigimiz", "page");
   revalidatePath("/[lang]/haberler", "page");
   revalidatePath("/[lang]/haberler/[slug]", "page");
 }

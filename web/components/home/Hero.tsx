@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { tx } from "@/lib/i18n";
 import { useLang } from "@/lib/useLang";
 
-// Ana sayfa girişi: tanıtım videosu (dünya → Türkiye → Meram Tıp Fakültesi → klinik ekibimiz).
+// Kliniğimiz sayfasının girişi: tanıtım videosu (dünya → Türkiye → Meram Tıp Fakültesi → klinik ekibimiz).
 // Video bir kez oynar ve ekip karesinde durur; başlık ve düğmeler ondan sonra belirir.
 // Video kırpılmadan tam genişlikte gösterilir (kendi yazıları kesilmesin).
 // Hareket azaltma tercihi olanlarda video oynamaz, doğrudan son kare (ekip) gösterilir.
