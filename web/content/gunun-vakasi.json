@@ -2,15 +2,16 @@
   "cases": [
     {
       "date": "2026-12-31",
-      "title": "Miyokard hasarı olan hastada kardiyak MR ile ortaya çıkan gizli feokromositoma",
-      "summary": "Göğüs ağrısı ve yükselen troponin T ile başvuran 30'lu yaşlardaki erkek hastada koroner arterler açık bulundu; ekokardiyografide sol ventrikül sistolik fonksiyonu hafif bozulmuştu. Yaklaşık 5 ay sonra yapılan kardiyak MR'da ventrikül fonksiyonunun düzeldiği, küçük bir alanda özgül olmayan mid-wall geç gadolinyum tutulumu ve rastlantısal bir sağ adrenal kitle görüldü. Metanefrinler belirgin yüksekti; laparoskopik adrenalektomi sonrası histoloji feokromositomayı doğruladı ve yakınmalar düzeldi, ancak yazarlar miyokard hasarıyla kesin nedensel ilişkinin kanıtlanamadığını belirtiyor.",
-      "modality": "Kardiyak MR",
-      "source": "Cureus · 29 Aralık 2026",
-      "url": "https://doi.org/10.7759/cureus.121888",
-      "titleEn": "Occult phaeochromocytoma revealed by cardiac MRI in a patient with myocardial injury",
-      "summaryEn": "A man in his 30s presented with chest pain and rising troponin T; the coronary arteries were unobstructed and echocardiography showed mildly impaired left ventricular systolic function. Cardiac MRI about 5 months later showed recovered ventricular function, a small area of nonspecific mid-wall late gadolinium enhancement and an incidental right adrenal mass. Metanephrines were markedly elevated; histology after laparoscopic adrenalectomy confirmed phaeochromocytoma and symptoms resolved, although the authors note that a definitive causal link with the myocardial injury could not be confirmed.",
-      "modalityEn": "Cardiac MRI",
-      "sourceEn": "Cureus · 29 December 2026"
+      "title": "Atriyal flutter, taşikardiye bağlı kardiyomiyopati ve kardiyoemboli ile seyreden dev sağ atriyal lipom",
+      "summary": "Dört haftadır ilerleyen efor dispnesi ve geçici sol kol güçsüzlüğüyle başvuran 60 yaşındaki erkek hastada tipik atriyal flutter saptandı; TTE'de LVEF %20-25 idi ve sağ atriyumun %80'inden fazlasını dolduran hiperekoik bir kitle izlendi. TEE'de 6,3 × 5,6 × 4,5 cm ölçülen kitle, BT'de yağ dansitesinde (−100 HU) ve kontrast tutmayan yapıdaydı; PET/BT'de metabolik aktivite yoktu, MR'da yağ baskılı sekanslarda sinyal kaybı izlendi ve geç gadolinyum tutulumu saptanmadı. Kitle cerrahi olarak çıkarıldı ve histopatoloji lipom ile uyumluydu; kavotriküspit istmus ablasyonu da yapılan hastada 14 aylık izlemde kardiyak veya serebrovasküler olay tekrarlamadı.",
+      "modality": "Multimodalite",
+      "source": "CASE: Cardiovascular Imaging Case Reports · Aralık 2026",
+      "url": "https://doi.org/10.1016/j.case.2026.08.007",
+      "titleEn": "Massive right atrial lipoma complicated by atrial flutter, tachycardia-induced cardiomyopathy and cardioembolism",
+      "summaryEn": "A 60-year-old man presenting with 4 weeks of progressive exertional dyspnoea and transient left arm weakness was found to have typical atrial flutter; transthoracic echocardiography showed an LVEF of 20-25% and a hyperechoic mass occupying more than 80% of the right atrium. The mass measured 6.3 × 5.6 × 4.5 cm on transoesophageal echocardiography and was non-enhancing with fat attenuation (−100 HU) on CT; it showed no metabolic activity on PET/CT, and MRI demonstrated signal loss on fat-saturated sequences without late gadolinium enhancement. The mass was surgically excised and histopathology was consistent with lipoma; after additional cavotricuspid isthmus ablation, the patient had no recurrent cardiac or cerebrovascular events at 14 months.",
+      "modalityEn": "Multimodality",
+      "sourceEn": "CASE: Cardiovascular Imaging Case Reports · December 2026",
+      "video": true
     },
     {
       "date": "2026-12-30",
