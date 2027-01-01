@@ -280,3 +280,9 @@
 .neu-room .tiles[style*="--columns:7"] .tile:nth-child(n+5){grid-column:span 4}
 .neu-room .tiles[style*="--columns:7"] .tile .artwork{height:clamp(42px,3.6vw,62px);flex-shrink:0}
 }
+/* Klinikten vakalar: arka planda saydam 3B aort kapak görüntüsü */
+.neu-room .tile.photo{border-color:color-mix(in srgb,var(--tone) 42%,transparent)}
+.neu-room .tile .tile-photo{position:absolute;z-index:-1;right:-4%;top:50%;height:150%;width:auto;max-width:none;translate:0 -50%;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#0005,#000 55%);mask-image:linear-gradient(90deg,#0005,#000 55%);transition:opacity .32s,scale .32s}
+.neu-room .tile.photo:hover .tile-photo{opacity:.68;scale:1.04}
+.neu-room .tile.photo .title,.neu-room .tile.photo small{text-shadow:0 1px 3px #060b18,0 0 12px #060b18}
+.neu-room .tile.photo small{color:#d5def0}
