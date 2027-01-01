@@ -129,6 +129,7 @@ export function parseQuestionRows(kind: QuestionKind, values: string[][], tabLab
       kind,
       section: kind === "text" ? "theory" : "neu",
       mediaFile: mediaFile || undefined,
+      caseKey: kind === "text" ? undefined : col(row, "Vaka", "VakaNo") || undefined,
       category,
       regions: regions.length ? regions : undefined,
       text,
