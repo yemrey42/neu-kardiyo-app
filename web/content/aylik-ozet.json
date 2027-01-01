@@ -3,7 +3,7 @@
     {
       "month": "2026-12",
       "title": "Aralık 2026",
-      "intro": "EACVI 2026 (Milano, 3-5 Aralık) kongresinden öne çıkanlar ve ayın önemli yayınları.",
+      "intro": "EACVI 2026 (Milano, 3-5 Aralık) kongresinden öne çıkanlar, yeni ACC/AHA primer koruma kılavuzu ve ayın önemli yayın ve ilaç haberleri.",
       "items": [
         {
           "category": "Kongre",
@@ -81,10 +81,98 @@
           "titleEn": "Pharmacologic management of myocardial infarction: 2026 ACC scientific statement",
           "summaryEn": "Under the 2026 ACC Scientific Statement on Pharmacologic Management of Myocardial Infarction, beta-blockers are recommended for stable post-MI patients with EF <50%, whereas routine use is not supported when EF is ≥50% without another indication. Routine early use of colchicine and ARNI is not recommended; SGLT2 inhibitors and GLP-1 agonists are considered according to comorbidities. Early, intensive lipid-lowering therapy targets LDL <55 mg/dL in very-high-risk patients. Standard DAPT duration is 12 months, but selected patients may switch to ticagrelor monotherapy after the first month; in patients on oral anticoagulation, triple therapy is generally limited to one week. After a large anterior MI with early discharge, echo is recommended within 1–2 weeks to look for LV thrombus, with cardiac MRI when needed, and DOACs are accepted as an alternative to warfarin for thrombus treatment. In anaemic ACS patients, maintaining Hb ≥8 g/dL and, in suitable patients, a more liberal transfusion strategy targeting 10 g/dL is supported.",
           "sourceEn": "Kontos MC et al. · J Am Coll Cardiol 2026 (17 December)"
+        },
+        {
+          "category": "Kılavuz",
+          "title": "2026 ACC/AHA primer koruma kılavuzu: risk PREVENT ile, koruma çocukluktan itibaren",
+          "summary": "10 Aralık'ta yayımlanan kılavuz 2019 sürümünün yerini alıyor; 30-79 yaşta risk tahmini için PREVENT denklemlerini öneriyor ve ilk kez çocuk ve ergenlere yönelik önerilere yer veriyor (9-11 yaşta rutin lipid taraması dahil). Düşük doz aspirin yalnızca beklenen yararın kanama riskini aştığı, seçilmiş >40 yaş erişkinlerde düşünülebilir (Sınıf 2b); 70 yaş üzerinde rutin kullanımı zararlı (Sınıf 3). Alkol kalp koruyucu kabul edilmiyor; 75 yaş üzerinde kırılganlık ve çoklu ilaç kullanımını gözeten ortak karar öneriliyor.",
+          "source": "Khera A ve ark. · J Am Coll Cardiol / Circulation 2026 (10 Aralık)",
+          "url": "https://doi.org/10.1016/j.jacc.2026.08.038",
+          "categoryEn": "Guideline",
+          "titleEn": "2026 ACC/AHA primary prevention guideline: risk by PREVENT, prevention from childhood",
+          "summaryEn": "Published on 10 December, the guideline replaces the 2019 version; it recommends the PREVENT equations for risk estimation at ages 30–79 and for the first time includes guidance for children and adolescents (including routine lipid screening at ages 9–11). Low-dose aspirin may be considered only in selected adults over 40 when expected benefit exceeds bleeding risk (Class 2b); routine use after age 70 is harmful (Class 3). Alcohol is not regarded as heart-protective; over age 75, shared decision-making that accounts for frailty and polypharmacy is advised.",
+          "sourceEn": "Khera A et al. · J Am Coll Cardiol / Circulation 2026 (10 December)"
+        },
+        {
+          "category": "Çalışma",
+          "title": "PEITHO-3: orta riskli pulmoner embolide azaltılmış doz alteplaz üstün bulunmadı",
+          "summary": "RV/LV oranı >1,0, troponini yüksek ve en az bir klinik ciddiyet ölçütü olan 798 hastada antikoagülasyona eklenen azaltılmış doz alteplaz (0,6 mg/kg, en fazla 50 mg), 30 günlük ölüm, hemodinamik dekompansasyon veya semptomatik tekrarlayan PE birleşik sonlanımını plaseboya göre anlamlı azaltmadı (%4 vs %5; OR 0,69; p=0,29). Fatal, ciddi veya yaşamı tehdit eden kanama alteplaz kolunda 6 hastada görüldü, plaseboda hiç görülmedi. Olay sayısı her iki kolda da beklenenden azdı.",
+          "source": "PEITHO-3 · Lancet 2026 (14 Aralık)",
+          "url": "https://doi.org/10.1016/S0140-6736(26)02412-8",
+          "categoryEn": "Study",
+          "titleEn": "PEITHO-3: reduced-dose alteplase not superior in intermediate-risk pulmonary embolism",
+          "summaryEn": "In 798 patients with an RV/LV ratio >1.0, raised troponin and at least one clinical severity criterion, reduced-dose alteplase (0.6 mg/kg, maximum 50 mg) added to anticoagulation did not significantly reduce the 30-day composite of death, haemodynamic decompensation or symptomatic recurrent PE compared with placebo (4% vs 5%; OR 0.69; p=0.29). Fatal, severe or life-threatening bleeding occurred in 6 patients with alteplase and none with placebo. There were fewer events than expected in both arms.",
+          "sourceEn": "PEITHO-3 · Lancet 2026 (14 December)"
+        },
+        {
+          "category": "Değişiklik",
+          "title": "FDA, aldosteron sentaz inhibitörü lorundrostatı hipertansiyonda onayladı",
+          "summary": "Lorundrostat (Lohypto), diğer ilaçlarla yeterince kontrol edilemeyen erişkin hipertansiyonunda ek tedavi olarak onaylandı; baxdrostattan sonra ABD'de onaylanan ikinci aldosteron sentaz inhibitörü. Launch-HTN'de (n=1.083) 50 mg/gün, 6. haftada sistolik basıncı plaseboya göre 9,1 mmHg daha fazla düşürdü. Hiperkalemi ve hiponatremi uyarısı var; potasyum ve sodyum tedavi öncesinde ve izlemde kontrol edilmeli.",
+          "source": "FDA · TCTMD",
+          "url": "https://www.tctmd.com/news/lorundrostat-gains-fda-approval-hypertension-treatment",
+          "categoryEn": "Update",
+          "titleEn": "FDA approves the aldosterone synthase inhibitor lorundrostat for hypertension",
+          "summaryEn": "Lorundrostat (Lohypto) was approved as add-on therapy for adults with hypertension not adequately controlled on other drugs; it is the second aldosterone synthase inhibitor approved in the US, after baxdrostat. In Launch-HTN (n=1,083), 50 mg/day lowered systolic pressure by 9.1 mmHg more than placebo at week 6. The label warns of hyperkalaemia and hyponatraemia; potassium and sodium should be checked before and during treatment.",
+          "sourceEn": "FDA · TCTMD"
+        },
+        {
+          "category": "Değişiklik",
+          "title": "LIBREXIA-STROKE: FXIa inhibitörü milvexian birincil sonlanıma ulaşamadı",
+          "summary": "14 Aralık'ta açıklanan ilk sonuçlara göre antiplatelet tedaviye eklenen milvexian (günde iki kez 25 mg), nonkardiyoembolik iskemik inme veya yüksek riskli TİA sonrasında tekrarlayan inmeyi plaseboya göre anlamlı azaltmadı; majör kanamada artış görülmedi. Ayrıntılı veriler henüz yayımlanmadı. AF'de apiksabanla karşılaştırıldığı LIBREXIA-AF sürüyor, ilk sonuçlar 2027'nin ilk çeyreğinde bekleniyor.",
+          "source": "BMS / J&J basın bülteni · TCTMD",
+          "url": "https://www.tctmd.com/news/milvexian-misses-primary-endpoint-librexia-stroke-trial",
+          "categoryEn": "Update",
+          "titleEn": "LIBREXIA-STROKE: FXIa inhibitor milvexian misses its primary endpoint",
+          "summaryEn": "According to top-line results announced on 14 December, milvexian (25 mg twice daily) added to antiplatelet therapy did not significantly reduce recurrent stroke compared with placebo after non-cardioembolic ischaemic stroke or high-risk TIA; major bleeding was not increased. Detailed data have not yet been published. LIBREXIA-AF, comparing it with apixaban in AF, is ongoing, with top-line results expected in the first quarter of 2027.",
+          "sourceEn": "BMS / J&J press release · TCTMD"
+        },
+        {
+          "category": "Konsensüs",
+          "title": "AHA bilimsel bildirisi: immün aracılı miyokard inflamasyonunda multimodalite görüntüleme",
+          "summary": "Bildiri, miyokard inflamasyonunda tek bir yöntemin yeterli olmadığını vurguluyor; yapı, fonksiyon, doku özellikleri ve inflamatuvar aktivitenin farklı görüntüleme yöntemleriyle birlikte değerlendirildiği, fenotipe dayalı bir tanı ve yönetim çerçevesi sunuyor. Görüntüleme bulguları miyokard hasarı, duvar gerilimi ve sistemik inflamasyon biyobelirteçleriyle birlikte yorumlanmalı. Seçilmiş hastalarda kesin tanı için endomiyokardiyal biyopsi hâlâ gerekli.",
+          "source": "Mukherjee M ve ark. · Circulation 2026 (7 Aralık)",
+          "url": "https://doi.org/10.1161/CIR.0000000000001487",
+          "categoryEn": "Consensus",
+          "titleEn": "AHA scientific statement: multimodality imaging in immune-mediated myocardial inflammation",
+          "summaryEn": "The statement stresses that no single modality is sufficient in myocardial inflammation and offers a phenotype-based framework for diagnosis and management in which structure, function, tissue characteristics and inflammatory activity are assessed together across imaging modalities. Imaging findings should be interpreted alongside biomarkers of myocardial injury, wall stress and systemic inflammation. In selected patients, endomyocardial biopsy is still needed for a definitive diagnosis.",
+          "sourceEn": "Mukherjee M et al. · Circulation 2026 (7 December)"
+        },
+        {
+          "category": "Değişiklik",
+          "title": "EMA komitesinden oral PCSK9 inhibitörü enlisitid ve PSVT için etripamile olumlu görüş",
+          "summary": "CHMP, 7-10 Aralık toplantısında enlisitidi (Lipfendra) erişkinlerde primer hiperkolesterolemi ve mikst dislipidemi için, etripamili (Tachymist) ise paroksismal supraventriküler taşikardi ataklarının sinüs ritmine döndürülmesi için önerdi. Nihai karar Avrupa Komisyonu'nun. Aynı toplantıda, verisiguatın kronik kalp yetersizliğindeki kullanımını değiştirmeye yönelik başvurunun geri çekildiği de bildirildi.",
+          "source": "EMA · CHMP toplantı özeti",
+          "url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-7-10-december-2026",
+          "categoryEn": "Update",
+          "titleEn": "EMA committee backs the oral PCSK9 inhibitor enlicitide and etripamil for PSVT",
+          "summaryEn": "At its 7–10 December meeting the CHMP recommended enlicitide (Lipfendra) for adults with primary hypercholesterolaemia or mixed dyslipidaemia, and etripamil (Tachymist) for converting episodes of paroxysmal supraventricular tachycardia to sinus rhythm in adults. The final decision rests with the European Commission. The meeting report also noted that the application to change the use of vericiguat in chronic heart failure was withdrawn.",
+          "sourceEn": "EMA · CHMP meeting highlights"
+        },
+        {
+          "category": "Değişiklik",
+          "title": "2026 HKMP kılavuzu için dergilerden “Expression of Concern” bildirimi",
+          "summary": "Circulation ve JACC, 23 Aralık'ta 2026 AHA/ACC hipertrofik kardiyomiyopati kılavuzu için “Expression of Concern” (endişe bildirimi) yayımladı. Bu bildirim kılavuzun geri çekildiği anlamına gelmez; kılavuz kullanılırken dergilerdeki güncel bildirim izlenmeli.",
+          "source": "Circulation · J Am Coll Cardiol 2026 (23 Aralık)",
+          "url": "https://doi.org/10.1161/CIR.0000000000001517",
+          "categoryEn": "Update",
+          "titleEn": "Journals issue an Expression of Concern for the 2026 HCM guideline",
+          "summaryEn": "On 23 December, Circulation and JACC published an Expression of Concern for the 2026 AHA/ACC hypertrophic cardiomyopathy guideline. This notice does not mean the guideline has been retracted; readers using the guideline should follow the current notice in the journals.",
+          "sourceEn": "Circulation · J Am Coll Cardiol 2026 (23 December)"
+        },
+        {
+          "category": "Derleme",
+          "title": "NEJM perikardit derlemesi: tanıda multimodalite görüntüleme, tedavide anti-IL-1 öne çıkıyor",
+          "summary": "Güncel derleme, kılavuza dayalı yeni tanı ölçütlerini ve ekokardiyografi, kardiyak MR ve BT'nin tanı, risk sınıflaması ve izlemdeki tamamlayıcı rolünü özetliyor. Kolşisin ve NSAİİ ilk basamak olmayı sürdürüyor; anti-IL-1 ajanlar ABD'de ikinci, Avrupa'da üçüncü basamağa yerleşti. Glukokortikoidler ara basamakta, perikardiyektomi son seçenek.",
+          "source": "Wang TKM, Imazio M, Klein AL · N Engl J Med 2026 (31 Aralık)",
+          "url": "https://doi.org/10.1056/NEJMra2604654",
+          "categoryEn": "Review",
+          "titleEn": "NEJM pericarditis review: multimodality imaging in diagnosis, anti-IL-1 agents in treatment",
+          "summaryEn": "This review summarises the new guideline-based diagnostic criteria and the complementary roles of echocardiography, cardiac MRI and CT in diagnosis, risk stratification and surveillance. Colchicine with NSAIDs remains first-line; anti-IL-1 agents are now second-line in the US and third-line in Europe. Glucocorticoids are an intermediate option and pericardiectomy the last.",
+          "sourceEn": "Wang TKM, Imazio M, Klein AL · N Engl J Med 2026 (31 December)"
         }
       ],
       "titleEn": "December 2026",
-      "introEn": "Highlights from EACVI 2026 (Milan, 3–5 December) and the month's key publications."
+      "introEn": "Highlights from EACVI 2026 (Milan, 3–5 December), the new ACC/AHA primary prevention guideline, and the month's key publications and drug news."
     },
     {
       "month": "2026-11",
