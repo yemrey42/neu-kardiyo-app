@@ -4,6 +4,7 @@ import { PageTitle } from "@/components/PageTitle";
 import { clinicPublications, type Article } from "@/lib/pubmed";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
+import { retrySoon } from "@/lib/retrySoon";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "Kliniğimizin Yer Aldığı Yayınlar", "Publications from Our Clinic") };
@@ -19,6 +20,7 @@ export default async function ClinicPublicationsPage() {
   } catch (e) {
     console.error(e);
     error = true;
+    await retrySoon();
   }
   return (
     <>

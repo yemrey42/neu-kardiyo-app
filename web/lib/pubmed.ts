@@ -85,11 +85,24 @@ function params(extra: Record<string, string>) {
   return p.toString();
 }
 
-async function getJson(url: string) {
-  const res = await fetch(url, { next: { revalidate: REVALIDATE } });
-  if (!res.ok) throw new Error(`PubMed ${res.status}`);
-  return res.json();
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// PubMed anahtarsız saniyede 3 istek kabul eder; derlemede birkaç sayfa aynı anda sorunca 429 dönebiliyor.
+// Sayfalar önbelleğe alındığı için hata ekranı kalıcı olmasın diye kısa aralıklarla yeniden denenir.
+async function getPubMed(url: string): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    // signal: React aynı istekleri tek yanıta bağlar; signal verilince her deneme gerçekten yeniden gider.
+    const res = await fetch(url, { next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(15_000) }).catch((e) => {
+      if (attempt >= 4) throw e;
+      return null;
+    });
+    if (res?.ok) return res;
+    if (res && (attempt >= 4 || (res.status !== 429 && res.status < 500))) throw new Error(`PubMed ${res.status}`);
+    await wait(700 * 1.7 ** attempt + Math.random() * 800);
+  }
 }
+
+const getJson = async (url: string) => (await getPubMed(url)).json();
 
 const stripTags = (s: string) =>
   s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
@@ -185,10 +198,7 @@ export async function clinicPublications(max = 20): Promise<Article[]> {
   const search = await getJson(`${BASE}/esearch.fcgi?${params({ term: CLINIC_TERM, retmax: "150", sort: "pub_date" })}`);
   const ids: string[] = search?.esearchresult?.idlist ?? [];
   if (ids.length === 0) return [];
-  const res = await fetch(`${BASE}/efetch.fcgi?${params({ id: ids.join(","), retmode: "xml" })}`, {
-    next: { revalidate: REVALIDATE },
-  });
-  if (!res.ok) throw new Error(`PubMed ${res.status}`);
+  const res = await getPubMed(`${BASE}/efetch.fcgi?${params({ id: ids.join(","), retmode: "xml" })}`);
   const xml = await res.text();
   const keep = new Set<string>();
   for (const art of xml.split("<PubmedArticle>").slice(1)) {
