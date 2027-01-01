@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ShareButton } from "@/components/ShareButton";
 import type { CaseMedia, ClinicalCase, Letter } from "@/lib/questionTypes";
 import { useT } from "@/lib/useLang";
+import { isOwnMedia, mediaUrl, useCaseVideo } from "./useCaseVideo";
 
 const SEEN_KEY = "neu-vakalar-v1";
 
@@ -133,16 +134,18 @@ function Signature({ small = false }: { small?: boolean }) {
   );
 }
 
-/** Kartta küçük önizleme: video ise ilk kare, değilse görsel. */
+/** Kartta küçük önizleme: video ise sunucudan gelen kapak karesi (video indirilmez), değilse görsel. */
 function Thumb({ m }: { m: CaseMedia }) {
   const t = useT();
   const [asVideo, setAsVideo] = useState(m.type === "video");
   const [failed, setFailed] = useState(false);
+  const [noCover, setNoCover] = useState(!isOwnMedia(m.src));
   if (failed) return <span className="absolute inset-0 grid place-items-center text-sm text-slate-400">{t("Önizleme yok", "No preview")}</span>;
   return asVideo ? (
     <>
-      <video {...guard} src={`${m.src}#t=0.1`} muted playsInline preload="metadata" disablePictureInPicture className={`h-full w-full object-cover ${noSave}`} onError={() => setFailed(true)} />
-      <Signature small />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {!noCover && <img {...guard} src={mediaUrl(m.src, "kapak")} alt="" loading="lazy" className={`h-full w-full object-cover ${noSave}`} onError={() => setNoCover(true)} />}
+      {noCover && <Signature small />}
       <span className="absolute inset-0 grid place-items-center">
         <span className="grid h-12 w-12 place-items-center rounded-full bg-black/55 text-white">▶</span>
       </span>
@@ -159,7 +162,8 @@ function Viewer({ m }: { m: CaseMedia }) {
   const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  if (failed) return <div className="grid aspect-video place-items-center rounded-xl bg-slate-900 text-sm text-slate-400">{t("Görüntü yüklenemedi.", "The image could not be loaded.")}</div>;
+  const video = useCaseVideo(asVideo ? m.src : null);
+  if (failed || video.failed) return <div className="grid aspect-video place-items-center rounded-xl bg-slate-900 text-sm text-slate-400">{t("Görüntü yüklenemedi.", "The image could not be loaded.")}</div>;
   if (asVideo) {
     // Tarayıcının kendi tam ekranı imzayı gizleyeceği için tam ekran, imzayla birlikte kutunun kendisine uygulanır.
     const full = () => (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen?.())?.catch?.(() => {});
@@ -168,7 +172,7 @@ function Viewer({ m }: { m: CaseMedia }) {
         <video
           key={m.src}
           {...guard}
-          src={m.src}
+          src={video.url}
           controls
           controlsList="nodownload nofullscreen noremoteplayback"
           disablePictureInPicture
@@ -177,10 +181,15 @@ function Viewer({ m }: { m: CaseMedia }) {
           muted
           loop
           playsInline
-          className="mx-auto max-h-[70vh] w-full [:fullscreen_&]:max-h-screen [:fullscreen_&]:h-full"
+          className="mx-auto max-h-[70vh] min-h-48 w-full [:fullscreen_&]:max-h-screen [:fullscreen_&]:h-full"
           onError={() => setFailed(true)}
         />
         <Signature />
+        {!video.url && (
+          <span role="status" className="absolute inset-0 grid place-items-center text-sm text-white/80">
+            {t(`Yükleniyor… %${video.percent}`, `Loading… ${video.percent}%`)}
+          </span>
+        )}
         <button type="button" onClick={full} className="absolute left-3 top-3 rounded-md bg-black/55 px-2 py-1 text-xs text-white hover:bg-black/75" aria-label={t("Tam ekran", "Full screen")}>
           ⛶ {t("Tam ekran", "Full screen")}
         </button>

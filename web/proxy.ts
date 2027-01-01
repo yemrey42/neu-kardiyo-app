@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { TOPIC_SLUGS } from "@/lib/topicSlugs";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "@/lib/supabaseConfig";
 
 // Oturum gerektiren (veya oturum çerezini yenilemesi gereken) yollar.
@@ -24,6 +25,14 @@ export async function proxy(request: NextRequest) {
   const rest = isEn ? pathname.slice(3) || "/" : pathname;
 
   const makeResponse = () => {
+    // /literatur?konu=x → önbelleğe alınabilen /literatur/konu/x (adres çubuğu değişmez).
+    const konu = rest === "/literatur" ? request.nextUrl.searchParams.get("konu") : null;
+    if (konu && TOPIC_SLUGS.includes(konu)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${isEn ? "en" : "tr"}/literatur/konu/${konu}`;
+      url.searchParams.delete("konu");
+      return NextResponse.rewrite(url, { request });
+    }
     if (isFile || isEn) return NextResponse.next({ request });
     const url = request.nextUrl.clone();
     url.pathname = `/tr${pathname === "/" ? "" : pathname}`;

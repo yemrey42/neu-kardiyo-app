@@ -25,7 +25,7 @@ export const QUESTION_REVALIDATE = 300;
 const READONLY = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 const ACTIVE = new Set(["true", "1", "evet", "yes", "aktif", "doğru", "dogru"]);
 
-type Deps = { token?: string; fetch?: typeof fetch };
+type Deps = { token?: string; fetch?: typeof fetch; revalidate?: number };
 
 const norm = (s: string) =>
   s.trim().toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i").replace(/\s+/g, "");
@@ -144,10 +144,10 @@ export function parseQuestionRows(kind: QuestionKind, values: string[][], tabLab
   return out;
 }
 
-async function getJson(url: string, token: string, f: typeof fetch) {
+async function getJson(url: string, token: string, f: typeof fetch, revalidate: number) {
   const res = await f(url, {
     headers: { Authorization: `Bearer ${token}` },
-    next: { revalidate: QUESTION_REVALIDATE },
+    next: { revalidate },
   } as RequestInit);
   if (!res.ok) throw new Error(`Google Sheets ${res.status}: ${(await res.text()).slice(0, 200)}`);
   return res.json();
@@ -169,17 +169,18 @@ export async function loadQuestionBank(deps: Deps = {}): Promise<QuestionBankDat
       ranges = tabs.map((t) => ({ values: data.values[t.title] ?? [] }));
     } else {
       const f = deps.fetch ?? fetch;
+      const every = deps.revalidate ?? QUESTION_REVALIDATE;
       const token = deps.token ?? (await googleAccessToken(READONLY));
       const id = process.env.QUESTION_SHEET_ID || DEFAULT_QUESTION_SHEET_ID;
-      const meta = await getJson(`${SHEETS_API}/${id}?fields=sheets.properties(title,index)`, token, f);
+      const meta = await getJson(`${SHEETS_API}/${id}?fields=sheets.properties(title,index)`, token, f, every);
       tabs = pickTabs((meta.sheets ?? []).map((s: { properties: { title: string; index: number } }) => s.properties), notes);
       if (!tabs.length) throw new Error("Soru sekmesi bulunamadı.");
       const qs = tabs.map((t) => `ranges=${encodeURIComponent(`'${t.title.replace(/'/g, "''")}'`)}`).join("&");
-      const data = await getJson(`${SHEETS_API}/${id}/values:batchGet?${qs}&majorDimension=ROWS`, token, f);
+      const data = await getJson(`${SHEETS_API}/${id}/values:batchGet?${qs}&majorDimension=ROWS`, token, f, every);
       ranges = data.valueRanges ?? [];
     }
     const questions = tabs.flatMap((t, i) => parseQuestionRows(t.kind, ranges[i]?.values ?? [], t.label, notes));
-    await assignSections(questions, !fixture, notes);
+    await assignSections(questions, !fixture, notes, deps.revalidate);
     if (!questions.length) {
       notes.push("Tabloda aktif soru bulunamadı.");
       return { questions: sampleQuestions, origin: "sample", notes };
@@ -220,13 +221,13 @@ function explain(e: unknown): string {
 const BOOK = /echo doppler haemodynamics|echo doppler hemodynamics/i;
 
 /** Görselli soruları Drive alt klasörüne göre bölümlere ayırır; klasör bulunamazsa Kaynak'a bakar. */
-async function assignSections(questions: BankQuestion[], useDrive: boolean, notes: string[]) {
+async function assignSections(questions: BankQuestion[], useDrive: boolean, notes: string[], revalidate?: number) {
   const media = questions.filter((q) => q.kind !== "text");
   if (!media.length) return;
   let index: Awaited<ReturnType<typeof driveIndex>> | null = null;
   if (useDrive) {
     try {
-      index = await driveIndex();
+      index = await driveIndex(false, revalidate);
     } catch (e) {
       console.error("[soru-bankasi] drive", e);
       notes.push("Drive klasörü listelenemedi; görselli sorular Kaynak kolonuna göre ayrıldı.");

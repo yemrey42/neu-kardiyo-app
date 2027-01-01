@@ -3,16 +3,19 @@ import { QuestionRoom } from "./QuestionRoom";
 import { bySection, loadQuestionBank, localizeQuestions } from "@/lib/questionBank";
 import { getLang } from "@/lib/lang";
 import { tx } from "@/lib/i18n";
+import { retrySoon } from "@/lib/retrySoon";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: tx(await getLang(), "Teorik Soru Bankası", "Theory Question Bank") };
 }
-// Herkese açık; sorular Google tablosundan en fazla 5 dakikada bir yenilenir.
-export const revalidate = 300;
+// Herkese açık. Sayfa 1,6 MB (1.100+ soru) ve her yenilenişi Vercel'in "Fast Origin Transfer" kotasına yazılır;
+// bu yüzden tablo 5 dakikada değil saatte bir okunur.
+export const revalidate = 3600;
 
 export default async function QuestionBankPage() {
-  const [bank, lang] = await Promise.all([loadQuestionBank(), getLang()]);
+  const [bank, lang] = await Promise.all([loadQuestionBank({ revalidate }), getLang()]);
   const { origin, notes } = bank;
+  if (origin === "sample") await retrySoon();
   const questions = localizeQuestions(bySection(bank.questions, "theory"), lang);
   return (
     <>
