@@ -5,6 +5,7 @@ import { sampleQuestions } from "./sampleQuestions";
 import { atlasRegions, fold } from "./atlasTopics";
 import { categoryEn, sourceEn } from "./soruBankasiEn";
 import { driveIndex, nameKey } from "./driveMedia";
+import caseVideos from "./vakaVideolari.json";
 import { LETTERS, type BankQuestion, type QuestionSection, type Letter, type QuestionBankData, type QuestionKind, type QuestionMedia } from "./questionTypes";
 
 // Soru bankası Streamlit ile aynı Google tablosundan okunur (web_app.py: MEDIA_SHEET_ID).
@@ -245,6 +246,9 @@ async function assignSections(questions: BankQuestion[], useDrive: boolean, note
     // EKG Odası (şifreli): klasörü "EKG" olan ya da Kategori'si "EKG" ile başlayan satırlar. Drive listelenemese bile herkese açık vakalara düşmez.
     if (folder.includes("ekg") || fold(q.category).trim().startsWith("ekg")) q.section = "ekg";
     else q.section = folder.includes("doppler") ? "doppler" : folder.includes("neu") || folder.includes("vaka") ? "neu" : BOOK.test(q.source ?? "") ? "doppler" : "neu";
+    // Dosya Drive'da değiştiyse (md5 farklı) eski statik kopya kullanılmaz.
+    const copy = file && (caseVideos as Record<string, { md5: string; file: string }>)[file.id];
+    if (copy && q.section === "neu" && q.media?.type === "video" && copy.md5 === file.md5Checksum) q.media.direct = `/vaka-video/${copy.file}`;
   }
   if (missing) notes.push(`${missing} görselli sorunun dosyası Drive klasöründe bulunamadı (dosya adını kontrol edin).`);
 }

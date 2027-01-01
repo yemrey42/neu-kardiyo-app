@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       "./public/ekip/**/*",
       "./public/moduller/**/*",
       "./public/simulasyon/**/*",
+      "./public/vaka-video/**/*",
       "./node_modules/@img/sharp-libvips-linuxmusl-*/**/*",
       "./node_modules/@img/sharp-linuxmusl-*/**/*",
       "./node_modules/@img/sharp-wasm32/**/*",
@@ -30,6 +31,10 @@ const nextConfig: NextConfig = {
     "/api/genetik-kmp": ["./gizli/artefakt-atlasi/**/*", "./gizli/sag-kalp/**/*"],
     "/api/artefakt-atlasi": ["./gizli/genetik-kmp/**/*", "./gizli/sag-kalp/**/*"],
     "/api/sag-kalp": ["./gizli/genetik-kmp/**/*", "./gizli/artefakt-atlasi/**/*"],
+  },
+  // Vaka videolarının adı içeriğinden (md5) gelir, değişince adresi de değişir: tarayıcıda uzun süre kalabilir.
+  async headers() {
+    return [{ source: "/vaka-video/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }, { key: "X-Robots-Tag", value: "noindex" }] }];
   },
   // Soru bankası "Asistanlar İçin" bölümüne taşındı; eski bağlantılar çalışmaya devam etsin.
   async redirects() {

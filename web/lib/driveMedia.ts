@@ -13,7 +13,7 @@ const FOLDER_MIME = "application/vnd.google-apps.folder";
 const SCOPES = ["https://www.googleapis.com/auth/drive.readonly"];
 const TTL = 10 * 60 * 1000;
 
-export type DriveFile = { id: string; name: string; mimeType: string; size?: string; folder: string };
+export type DriveFile = { id: string; name: string; mimeType: string; size?: string; md5Checksum?: string; folder: string };
 export type DriveIndex = { at: number; byName: Map<string, DriveFile[]>; byId: Map<string, DriveFile> };
 
 let cache: DriveIndex | null = null;
@@ -24,7 +24,7 @@ async function listFolder(token: string, folderId: string, fresh = false, revali
   do {
     const params = new URLSearchParams({
       q: `'${folderId}' in parents and trashed = false`,
-      fields: "nextPageToken,files(id,name,mimeType,size)",
+      fields: "nextPageToken,files(id,name,mimeType,size,md5Checksum)",
       pageSize: "1000",
       supportsAllDrives: "true",
       includeItemsFromAllDrives: "true",

@@ -17,6 +17,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
+  // Vaka videolarının adresi sekmede açılıp kaydedilemesin; yalnızca sayfadaki oynatıcı ister.
+  if (pathname.startsWith("/vaka-video/")) {
+    return request.headers.get("sec-fetch-dest") === "document"
+      ? new NextResponse("Bu görüntü yalnızca site içinde görüntülenebilir.", { status: 403, headers: { "Content-Type": "text/plain; charset=utf-8" } })
+      : NextResponse.next();
+  }
+
   // KVKK metni yalnızca Türkçe.
   if (pathname === "/en/kvkk") return NextResponse.redirect(new URL("/kvkk", request.url));
 
@@ -72,6 +79,7 @@ export const config = {
     // Tüm sayfalar (uzantılı statik dosyalar ve Next iç yolları hariç) + korumalı dosyalar.
     "/((?!_next/|_vercel/|api/|favicon\\.ico|.*\\.[a-zA-Z0-9]{2,5}$).*)",
     "/moduller/:path*",
+    "/vaka-video/:path*",
     "/egitim-arsivi/sunumlar/:path*",
     "/api/soru-medya",
     "/api/eko-rapor",
