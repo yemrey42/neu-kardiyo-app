@@ -137,7 +137,9 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     }
     const lock = locked && !signedIn;
     const badge = lock ? `<span class="badge" title="${t("Giriş yaparak kullanılır", "Sign in to use")}">${icon("lock", 17)}</span>` : "";
-    return `<a class="tile" style="--tone:${color}" href="${url(href)}">${badge}${badgeArt(id, color)}<span><span class="title">${title}</span><small>${sub}</small></span></a>`;
+    // Klinikten vakalar öne çıksın diye arka planında kliniğin kendi 3B TEE aort kapak görüntüsü var (emre).
+    const photo = echo && id === "cases";
+    return `<a class="tile${photo ? " photo" : ""}" style="--tone:${color}" href="${url(href)}">${photo ? `<img class="tile-photo" src="/odalar/aort-kapak-3b.webp" alt="" aria-hidden="true"/>` : ""}${badge}${badgeArt(id, color)}<span><span class="title">${title}</span><small>${sub}</small></span></a>`;
   };
   const heading = ekg ? t("Ritmi <span>çöz.</span>", "Read the <span>rhythm.</span>") : echo ? t("Kalbi <span>keşfet.</span>", "Explore the <span>heart.</span>") : t("Basıncı <span>izle.</span>", "Trace the <span>pressure.</span>");
   const sub = ekg
