@@ -1,6 +1,18 @@
 {
   "cases": [
     {
+      "date": "2027-01-01",
+      "title": "Çok odaklı iskemik inme ve kültür negatif aort kapak lezyonu: vejetasyon mu, trombüs mü?",
+      "summary": "Dekompanse kalp yetersizliği nedeniyle yatarken dizartri gelişen 55 yaşındaki kadın hastada beyin MR'da her iki hemisferde, birden çok damar alanında akut enfarktlar saptandı. TTE'de orta-ciddi aort yetersizliği ve aort kapak yaprakçığının ucunda vejetasyon veya trombüs olabilecek küçük, yuvarlak bir ekodansite izlendi; LVEF %45 idi. Tekrarlanan kan kültürleri, Bartonella ve Q ateşi testleri negatif kaldı; ampirik antibiyotik başlandı ve kapak girişimi ertelendi. Kapak dokusu incelemesi ve kontrol görüntülemesi olmadığından infektif endokardit ile nonbakteriyel trombotik endokardit ayrımı yapılamadı.",
+      "modality": "TTE",
+      "source": "Cureus · 30 Aralık 2026",
+      "url": "https://doi.org/10.7759/cureus.121971",
+      "titleEn": "Multifocal ischaemic stroke and a culture-negative aortic valve lesion: vegetation or thrombus?",
+      "summaryEn": "A 55-year-old woman developed dysarthria during hospitalisation for decompensated heart failure, and brain MRI showed acute infarcts in multiple vascular territories of both hemispheres. Transthoracic echocardiography revealed moderate-to-severe aortic regurgitation and a small, round echodensity at the tip of an aortic valve leaflet that could represent a vegetation or thrombus; LVEF was 45%. Repeat blood cultures and testing for Bartonella and Q fever remained negative; empirical antibiotics were started and valve intervention was deferred. Without valve tissue analysis or follow-up imaging, infective endocarditis could not be distinguished from nonbacterial thrombotic endocarditis.",
+      "modalityEn": "TTE",
+      "sourceEn": "Cureus · 30 December 2026"
+    },
+    {
       "date": "2026-12-31",
       "title": "Atriyal flutter, taşikardiye bağlı kardiyomiyopati ve kardiyoemboli ile seyreden dev sağ atriyal lipom",
       "summary": "Dört haftadır ilerleyen efor dispnesi ve geçici sol kol güçsüzlüğüyle başvuran 60 yaşındaki erkek hastada tipik atriyal flutter saptandı; TTE'de LVEF %20-25 idi ve sağ atriyumun %80'inden fazlasını dolduran hiperekoik bir kitle izlendi. TEE'de 6,3 × 5,6 × 4,5 cm ölçülen kitle, BT'de yağ dansitesinde (−100 HU) ve kontrast tutmayan yapıdaydı; PET/BT'de metabolik aktivite yoktu, MR'da yağ baskılı sekanslarda sinyal kaybı izlendi ve geç gadolinyum tutulumu saptanmadı. Kitle cerrahi olarak çıkarıldı ve histopatoloji lipom ile uyumluydu; kavotriküspit istmus ablasyonu da yapılan hastada 14 aylık izlemde kardiyak veya serebrovasküler olay tekrarlamadı.",
