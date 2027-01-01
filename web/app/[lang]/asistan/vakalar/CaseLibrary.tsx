@@ -223,7 +223,10 @@ function CaseView({
   const [shown, setShown] = useState(1);
   const [answered, setAnswered] = useState(0);
   const nextRef = useRef<HTMLDivElement>(null);
+  // Sonraki sorunun yeni görüntüsü varsa soru açılınca eklenir; önceden gösterilmez (cevabı ele verebilir).
+  const media = steps.slice(0, shown).flatMap((s) => s.media);
   const showNext = () => {
+    if (steps[shown]?.media.length) setActive(media.length);
     setShown((n) => n + 1);
     requestAnimationFrame(() => nextRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
@@ -252,10 +255,10 @@ function CaseView({
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="space-y-3">
-          {c.media.length ? <Viewer key={c.media[active].src} m={c.media[active]} /> : null}
-          {c.media.length > 1 && (
+          {media.length ? <Viewer key={media[active].src} m={media[active]} /> : null}
+          {media.length > 1 && (
             <div className="flex gap-2 overflow-x-auto pb-1">
-              {c.media.map((m, i) => (
+              {media.map((m, i) => (
                 <button
                   key={m.src}
                   type="button"

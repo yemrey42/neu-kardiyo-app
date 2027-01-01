@@ -63,6 +63,10 @@ Görselli sorunun bölümü dosyanın Drive alt klasöründen anlaşılır (`lib
 bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakalar'a düşer.
 `GorselURL` / `VideoURL` kolonuna dosya adı (ör. `dh_vaka01_lvot_cw.png`) yazılır. Eski `/soru-bankasi` yönlenir.
 
+Vakalar'da aynı dosyayı kullanan satırlar tek kartta, tablo sırasıyla açılır. Aynı vakanın soruları farklı dosya
+kullanıyorsa satırların isteğe bağlı `Vaka` kolonuna aynı değer (ör. `mitral-prolapsus-01`) yazılır; sonraki görüntü
+kendi sorusu açılana kadar gösterilmez.
+
 ## EKG Odası (`/ekg`)
 
 | Bölüm | Yol | Erişim |

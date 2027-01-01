@@ -20,6 +20,8 @@ export type BankQuestion = {
   section?: QuestionSection;
   /** Tablodaki dosya adı (görselli sorularda). */
   mediaFile?: string;
+  /** Tablodaki isteğe bağlı "Vaka" kolonu: aynı değeri taşıyan satırlar, dosyaları farklı olsa da tek vakadır. */
+  caseKey?: string;
   category: string;
   text: string;
   /** Boş seçenekler çıkarılmış hali. */
@@ -57,7 +59,7 @@ export type ClinicalCase = {
   media: CaseMedia[];
   options?: { letter: Letter; text: string }[];
   correct?: Letter;
-  /** Aynı görüntünün altındaki sonraki sorular (tabloda aynı dosya adını kullanan satırlar). */
+  /** Aynı vakanın sonraki soruları. Görüntüsü öncekilerden farklıysa `media` dolu olur ve ancak o soru açılınca gösterilir. */
   followUps?: ClinicalCase[];
 };
 
@@ -78,18 +80,26 @@ export function questionToCase(q: BankQuestion): ClinicalCase {
   };
 }
 
-/** Aynı medya dosyasını kullanan satırları tek vakada toplar: ilk satır ana soru, diğerleri sırayla alt sorular. */
+/**
+ * Aynı vakanın satırlarını tek kartta toplar: ilk satır ana soru, diğerleri tablo sırasıyla alt sorular.
+ * Aynı vaka: "Vaka" kolonu aynı olan satırlar; kolon boşsa aynı medya dosyasını kullanan satırlar.
+ */
 export function questionsToCases(qs: BankQuestion[]): ClinicalCase[] {
   const out: ClinicalCase[] = [];
-  const byMedia = new Map<string, ClinicalCase>();
+  const heads = new Map<string, ClinicalCase>();
+  const norm = (s: string) => s.trim().toLocaleLowerCase("tr");
   for (const q of qs) {
-    const key = (q.mediaFile || q.media?.src || "").trim().toLocaleLowerCase("tr");
-    const head = key ? byMedia.get(key) : undefined;
+    const file = norm(q.mediaFile || q.media?.src || "");
+    const group = norm(q.caseKey || "");
+    const key = group ? `vaka:${group}` : file && `dosya:${file}`;
+    const head = key ? heads.get(key) : undefined;
     const c = questionToCase(q);
-    if (head) (head.followUps ??= []).push({ ...c, media: [] });
-    else {
+    if (head) {
+      const known = new Set([head, ...(head.followUps ?? [])].flatMap((x) => x.media.map((m) => m.src)));
+      (head.followUps ??= []).push({ ...c, media: c.media.filter((m) => !known.has(m.src)) });
+    } else {
       out.push(c);
-      if (key) byMedia.set(key, c);
+      if (key) heads.set(key, c);
     }
   }
   return out;
