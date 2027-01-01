@@ -37,3 +37,10 @@ body { overflow-x: hidden; }
   [class*="animate-["] { animation: none !important; }
 }
 
+
+/* Yıl özeti kalp balonu: havada hafifçe süzülür */
+@keyframes kalp-balon {
+  0%, 100% { transform: translateY(-5px) rotate(-0.5deg); }
+  50% { transform: translateY(5px) rotate(0.5deg); }
+}
+.kalp-balon { animation: kalp-balon 6s ease-in-out infinite; }

@@ -1,5 +1,6 @@
 import Link from "@/components/LocalLink";
 import digest from "@/content/aylik-ozet.json";
+import { YearCard } from "@/components/yil-ozeti/YearReview";
 import { ShareButton } from "@/components/ShareButton";
 import { getLang } from "@/lib/lang";
 import { pick, tx, type Lang } from "@/lib/i18n";
@@ -38,7 +39,7 @@ export function IssueItems({ month, monthTitle, items, lang = "tr" }: { month: s
           <h3 className="mt-2 font-semibold leading-snug text-slate-900">{pick(lang, it.title, it.titleEn)}</h3>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">{pick(lang, it.summary, it.summaryEn)}</p>
           <div className="mt-2 flex items-center justify-between gap-3">
-            <a href={it.url} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-teal-700 hover:underline">
+            <a href={it.url} target="_blank" rel="noopener noreferrer" className="min-w-0 text-xs font-semibold text-teal-700 [overflow-wrap:anywhere] hover:underline">
               {pick(lang, it.source, it.sourceEn)} ↗
             </a>
             <ShareButton
@@ -67,6 +68,7 @@ export async function MonthlyDigest() {
   const [latest, ...older] = issues;
   return (
     <section className="overflow-hidden rounded-2xl border border-teal-300 bg-gradient-to-b from-teal-100 to-cyan-50 p-6 shadow-md shadow-teal-900/5">
+      <YearCard lang={lang} />
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">{tx(lang, "Aylık özet", "Monthly digest")}</p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
         {tx(lang, "Önemli gelişmeler", "Key developments")} <span className="text-teal-700">· {pick(lang, latest.title, latest.titleEn)}</span>
