@@ -158,6 +158,17 @@
           "titleEn": "Journals issue an Expression of Concern for the 2026 HCM guideline",
           "summaryEn": "On 23 December, Circulation and JACC published an Expression of Concern for the 2026 AHA/ACC hypertrophic cardiomyopathy guideline. This notice does not mean the guideline has been retracted; readers using the guideline should follow the current notice in the journals.",
           "sourceEn": "Circulation · J Am Coll Cardiol 2026 (23 December)"
+        },
+        {
+          "category": "Derleme",
+          "title": "NEJM perikardit derlemesi: tanıda multimodalite görüntüleme, tedavide anti-IL-1 öne çıkıyor",
+          "summary": "Güncel derleme, kılavuza dayalı yeni tanı ölçütlerini ve ekokardiyografi, kardiyak MR ve BT'nin tanı, risk sınıflaması ve izlemdeki tamamlayıcı rolünü özetliyor. Kolşisin ve NSAİİ ilk basamak olmayı sürdürüyor; anti-IL-1 ajanlar ABD'de ikinci, Avrupa'da üçüncü basamağa yerleşti. Glukokortikoidler ara basamakta, perikardiyektomi son seçenek.",
+          "source": "Wang TKM, Imazio M, Klein AL · N Engl J Med 2026 (31 Aralık)",
+          "url": "https://doi.org/10.1056/NEJMra2604654",
+          "categoryEn": "Review",
+          "titleEn": "NEJM pericarditis review: multimodality imaging in diagnosis, anti-IL-1 agents in treatment",
+          "summaryEn": "This review summarises the new guideline-based diagnostic criteria and the complementary roles of echocardiography, cardiac MRI and CT in diagnosis, risk stratification and surveillance. Colchicine with NSAIDs remains first-line; anti-IL-1 agents are now second-line in the US and third-line in Europe. Glucocorticoids are an intermediate option and pericardiectomy the last.",
+          "sourceEn": "Wang TKM, Imazio M, Klein AL · N Engl J Med 2026 (31 December)"
         }
       ],
       "titleEn": "December 2026",
