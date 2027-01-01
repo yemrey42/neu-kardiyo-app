@@ -18,7 +18,7 @@ export type DriveIndex = { at: number; byName: Map<string, DriveFile[]>; byId: M
 
 let cache: DriveIndex | null = null;
 
-async function listFolder(token: string, folderId: string, fresh = false) {
+async function listFolder(token: string, folderId: string, fresh = false, revalidate = 300) {
   const out: Omit<DriveFile, "folder">[] = [];
   let pageToken = "";
   do {
@@ -34,7 +34,7 @@ async function listFolder(token: string, folderId: string, fresh = false) {
     // Drive dizinini boş bırakıyordu (görselli sorular medyasız ve yanlış bölümde kalabiliyordu).
     const res = await fetch(`${DRIVE}?${params}`, {
       headers: { Authorization: `Bearer ${token}` },
-      ...(fresh ? { cache: "no-store" } : { next: { revalidate: 300 } }),
+      ...(fresh ? { cache: "no-store" } : { next: { revalidate } }),
     } as RequestInit);
     if (!res.ok) throw new Error(`Drive listesi ${res.status}`);
     const data = (await res.json()) as { nextPageToken?: string; files?: Omit<DriveFile, "folder">[] };
@@ -47,12 +47,12 @@ async function listFolder(token: string, folderId: string, fresh = false) {
 export const nameKey = (s: string) => s.trim().toLocaleLowerCase("tr");
 
 /** Klasör dizini (10 dk önbellek). Kısayollar ve klasörler atlanır; dosyanın alt klasör adı `folder`dadır. */
-export async function driveIndex(force = false): Promise<DriveIndex> {
+export async function driveIndex(force = false, revalidate = 300): Promise<DriveIndex> {
   if (cache && !force && Date.now() - cache.at < TTL) return cache;
   const token = await googleAccessToken(SCOPES);
-  const top = await listFolder(token, MEDIA_FOLDER_ID, force);
+  const top = await listFolder(token, MEDIA_FOLDER_ID, force, revalidate);
   const subs = top.filter((f) => f.mimeType === FOLDER_MIME);
-  const subFiles = await Promise.all(subs.map((s) => listFolder(token, s.id, force)));
+  const subFiles = await Promise.all(subs.map((s) => listFolder(token, s.id, force, revalidate)));
   const all: DriveFile[] = [
     ...top.map((f) => ({ ...f, folder: "" })),
     ...subFiles.flatMap((files, i) => files.map((f) => ({ ...f, folder: subs[i].name }))),
