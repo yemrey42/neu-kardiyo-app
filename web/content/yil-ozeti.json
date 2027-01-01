@@ -1,0 +1,226 @@
+{
+  "id": "2026-yil",
+  "year": 2026,
+  "popupUntil": "2027-01-31",
+  "title": "2026 Yıl Özeti",
+  "titleEn": "2026 Year in Review",
+  "subtitle": "Kardiyolojide yılın 10 gelişmesi",
+  "subtitleEn": "Ten developments that shaped cardiology",
+  "intro": "2026'nın kılavuzları, büyük randomize çalışmaları ve yeni ilaç onaylarından günlük pratiği en çok ilgilendiren 10 başlık.",
+  "introEn": "Ten topics from the guidelines, major randomised trials and new drug approvals of 2026 that matter most for daily practice.",
+  "items": [
+    {
+      "topic": "Kalp yetersizliği",
+      "topicEn": "Heart failure",
+      "short": "HFmrEF kalktı; MRA her EF'de Sınıf I",
+      "shortEn": "HFmrEF is gone; MRA Class I at any EF",
+      "title": "2026 ESC kalp yetersizliği kılavuzu: HFmrEF kalktı, tedavi sadeleşti",
+      "titleEn": "2026 ESC heart failure guideline: HFmrEF removed, treatment simplified",
+      "summary": "Artık iki fenotip var: LVEF <%50 HFrEF, ≥%50 HFpEF. Evre A-D yaklaşımı benimsendi, “akut” yerine “dekompanse” kalp yetersizliği deniyor. SGLT2 inhibitörü ve MRA, LVEF'den bağımsız olarak Sınıf I. Obezitesi olan HFpEF'te semaglutid veya tirzepatid Sınıf IIa.",
+      "summaryEn": "There are now two phenotypes: HFrEF (LVEF <50%) and HFpEF (≥50%). Stages A–D are adopted, and “acute” heart failure becomes “decompensated”. SGLT2 inhibitors and MRAs are Class I regardless of LVEF. Semaglutide or tirzepatide is Class IIa in HFpEF with obesity.",
+      "links": [
+        {
+          "label": "ESC Kılavuzu · Eur Heart J 2026",
+          "labelEn": "ESC Guideline · Eur Heart J 2026",
+          "url": "https://doi.org/10.1093/eurheartj/ehag100"
+        },
+        {
+          "label": "ESC basın bülteni",
+          "labelEn": "ESC press release",
+          "url": "https://www.escardio.org/news/press/press-releases/major-changes-made-to-the-esc-guidelines-on-heart-failure/"
+        }
+      ]
+    },
+    {
+      "topic": "Mİ tanımı",
+      "topicEn": "Definition of MI",
+      "short": "Numaralı tipler (1-5) kalktı",
+      "shortEn": "Numbered types 1–5 are gone",
+      "title": "Miyokard enfarktüsünün 5. evrensel tanımı: numaralı tipler kalktı",
+      "titleEn": "Fifth Universal Definition of MI: the numbered types are gone",
+      "summary": "Mİ artık üç klinik başlıkta: primer (akut koroner patoloji), sekonder (başka bir akut duruma bağlı arz-talep dengesizliği) ve işlemle ilişkili (ilk 30 gündeki koroner komplikasyon; PKG ve cerrahi için aynı ölçütler). Tip 3 kaldırıldı, cinsiyete özgü troponin eşikleri öne çıktı. MINOCA'daki “I” artık enfarktüs değil, hasar (injury) anlamına geliyor.",
+      "summaryEn": "MI now falls under three clinical headings: primary (acute coronary pathology), secondary (supply–demand imbalance from another acute condition) and procedure-related (a coronary complication within 30 days; same criteria for PCI and surgery). Type 3 is removed and sex-specific troponin thresholds are emphasised. The “I” in MINOCA now stands for injury, not infarction.",
+      "links": [
+        {
+          "label": "ESC/ACC/AHA/WHF · J Am Coll Cardiol 2026",
+          "url": "https://doi.org/10.1016/j.jacc.2026.07.025"
+        }
+      ]
+    },
+    {
+      "topic": "Lipid",
+      "topicEn": "Lipids",
+      "short": "LDL <55 hedefi RKÇ'de kazandı",
+      "shortEn": "LDL target <55 wins in an RCT",
+      "title": "LDL'de <55 mg/dL hedefi 3 yılda olayları azalttı",
+      "titleEn": "An LDL target of <55 mg/dL reduced events over 3 years",
+      "summary": "Ez-PAVE'de (n=3.048, ASKVH) <55 mg/dL hedefi, <70 mg/dL hedefine göre kardiyovasküler olayları azalttı (%6,6 vs %9,7; HR 0,67). Mart ayında yayımlanan ACC/AHA dislipidemi kılavuzu risk için PREVENT denklemlerini, çok yüksek riskli ASKVH'de LDL <55 mg/dL hedefini ve her erişkinde en az bir kez Lp(a) ölçümünü öneriyor.",
+      "summaryEn": "In Ez-PAVE (n=3,048, ASCVD) a target of <55 mg/dL reduced cardiovascular events compared with <70 mg/dL (6.6% vs 9.7%; HR 0.67). The ACC/AHA dyslipidaemia guideline published in March recommends the PREVENT equations for risk, an LDL goal of <55 mg/dL in very-high-risk ASCVD, and measuring Lp(a) at least once in every adult.",
+      "links": [
+        {
+          "label": "Ez-PAVE · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2600283"
+        },
+        {
+          "label": "ACC/AHA Dislipidemi Kılavuzu 2026",
+          "labelEn": "ACC/AHA Dyslipidemia Guideline 2026",
+          "url": "https://doi.org/10.1016/j.jacc.2025.11.016"
+        }
+      ]
+    },
+    {
+      "topic": "Yeni ilaçlar",
+      "topicEn": "New drugs",
+      "short": "Oral PCSK9, baxdrostat, asundexian",
+      "shortEn": "Oral PCSK9, baxdrostat, asundexian",
+      "title": "FDA'dan üç ilk: aldosteron sentaz, oral PCSK9 ve FXIa inhibitörleri",
+      "titleEn": "Three FDA firsts: aldosterone synthase, oral PCSK9 and FXIa inhibitors",
+      "summary": "Baxdrostat (Mayıs, kontrolsüz hipertansiyon; sistolikte plaseboya göre 9,8 mmHg'ye varan düşüş) ilk aldosteron sentaz inhibitörü oldu, Aralık'ta lorundrostat eklendi. Enlisitid (Temmuz) LDL'yi plaseboya göre yaklaşık %56 düşüren ilk oral PCSK9 inhibitörü. Asundexian (Kasım) ilk FXIa inhibitörü: OCEANIC-STROKE'ta iskemik inmeyi azalttı (%6,2 vs %8,4; HR 0,74), majör kanama benzerdi.",
+      "summaryEn": "Baxdrostat (May, uncontrolled hypertension; systolic reduction of up to 9.8 mmHg vs placebo) became the first aldosterone synthase inhibitor, followed by lorundrostat in December. Enlicitide (July) is the first oral PCSK9 inhibitor, lowering LDL by about 56% vs placebo. Asundexian (November) is the first FXIa inhibitor: in OCEANIC-STROKE it reduced ischaemic stroke (6.2% vs 8.4%; HR 0.74) with similar major bleeding.",
+      "links": [
+        {
+          "label": "Baxdrostat · TCTMD",
+          "url": "https://www.tctmd.com/news/fda-approves-baxdrostat-inadequately-controlled-hypertension"
+        },
+        {
+          "label": "Enlisitid · FDA",
+          "labelEn": "Enlicitide · FDA",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol"
+        },
+        {
+          "label": "OCEANIC-STROKE · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2513880"
+        }
+      ]
+    },
+    {
+      "topic": "Mİ sonrası",
+      "topicEn": "After MI",
+      "short": "Stabil hastada beta bloker kesilebilir",
+      "shortEn": "Beta-blocker can be stopped if stable",
+      "title": "SMART-DECISION: Mİ'den bir yıl sonra beta bloker kesilebilir",
+      "titleEn": "SMART-DECISION: beta-blockers can be stopped a year after MI",
+      "summary": "Mİ sonrası en az 1 yıl beta bloker kullanmış, kalp yetersizliği olmayan ve LVEF ≥%40 olan 2.540 hastada ilacı kesmek, sürdürmeye göre ölüm, yeniden Mİ veya KY yatışı açısından non-inferior bulundu (%7,2 vs %9,0; HR 0,80; %95 GA 0,57-1,13). Aralık'taki ACC bildirisi de EF ≥%50 ise ek endikasyon yokken rutin kullanımı desteklemiyor.",
+      "summaryEn": "In 2,540 patients without heart failure and with LVEF ≥40% who had taken a beta-blocker for at least 1 year after MI, stopping was non-inferior to continuing for death, recurrent MI or HF hospitalisation (7.2% vs 9.0%; HR 0.80; 95% CI 0.57–1.13). The ACC statement in December also does not support routine use when EF is ≥50% without another indication.",
+      "links": [
+        {
+          "label": "SMART-DECISION · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2601005"
+        },
+        {
+          "label": "ACC bildirisi · J Am Coll Cardiol 2026",
+          "labelEn": "ACC statement · J Am Coll Cardiol 2026",
+          "url": "https://doi.org/10.1016/j.jacc.2026.11.127"
+        }
+      ]
+    },
+    {
+      "topic": "Atriyal fibrilasyon",
+      "topicEn": "Atrial fibrillation",
+      "short": "LAA kapatma: iki çalışma, iki yanıt",
+      "shortEn": "LAA closure: two trials, two answers",
+      "title": "Sol atriyal apendiks kapatma: hasta seçimi belirleyici",
+      "titleEn": "Left atrial appendage closure: patient selection is decisive",
+      "summary": "Antikoagülasyona uygun hastalarda CHAMPION-AF (n=3.000) cihazı NOAK'a göre non-inferior buldu (%5,7 vs %4,8) ve işlem dışı kanamayı azalttı (%10,9 vs %19,0). Daha yaşlı, inme ve kanama riski yüksek hastalardaki CLOSURE-AF'de (n=912) ise cihaz non-inferioriteyi gösteremedi (100 hasta-yılında 16,8 vs 13,3 olay).",
+      "summaryEn": "In patients eligible for anticoagulation, CHAMPION-AF (n=3,000) found the device non-inferior to NOACs (5.7% vs 4.8%) with less non-procedural bleeding (10.9% vs 19.0%). In CLOSURE-AF (n=912), in older patients at high stroke and bleeding risk, the device failed to show non-inferiority (16.8 vs 13.3 events per 100 patient-years).",
+      "links": [
+        {
+          "label": "CHAMPION-AF · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2517213"
+        },
+        {
+          "label": "CLOSURE-AF · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2513310"
+        }
+      ]
+    },
+    {
+      "topic": "Pulmoner emboli",
+      "topicEn": "Pulmonary embolism",
+      "short": "Kateterle tromboliz öne geçti",
+      "shortEn": "Catheter-directed lysis moves ahead",
+      "title": "Orta riskli pulmoner embolide kateter yoluyla tromboliz öne geçti",
+      "titleEn": "Catheter-directed thrombolysis moves ahead in intermediate-risk PE",
+      "summary": "Yalnız antikoagülasyona göre 7 günlük olaylar HI-PEITHO'da (n=544) %4,0 vs %10,3, PRAGUE-26'da (n=558) %0,7 vs %6,8. Fark esas olarak kardiyorespiratuvar dekompansasyondan kaynaklandı; majör kanamada anlamlı artış görülmedi. Azaltılmış doz sistemik alteplaz ise PEITHO-3'te plaseboya üstün bulunmadı (%4 vs %5).",
+      "summaryEn": "Compared with anticoagulation alone, 7-day events were 4.0% vs 10.3% in HI-PEITHO (n=544) and 0.7% vs 6.8% in PRAGUE-26 (n=558). The difference was driven mainly by cardiorespiratory decompensation; major bleeding was not significantly increased. Reduced-dose systemic alteplase, in contrast, was not superior to placebo in PEITHO-3 (4% vs 5%).",
+      "links": [
+        {
+          "label": "HI-PEITHO · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2516567"
+        },
+        {
+          "label": "PRAGUE-26 · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2608012"
+        },
+        {
+          "label": "PEITHO-3 · Lancet 2026",
+          "url": "https://doi.org/10.1016/S0140-6736(26)02412-8"
+        }
+      ]
+    },
+    {
+      "topic": "Kapak",
+      "topicEn": "Valves",
+      "short": "Orta AD'de TAVİ, ağır TY'de onarım",
+      "shortEn": "TAVI in moderate AS, repair in severe TR",
+      "title": "Kapakta daha erken girişim: PROGRESS ve TRIC-I-HF",
+      "titleEn": "Earlier valve intervention: PROGRESS and TRIC-I-HF",
+      "summary": "Risk özellikli orta aort darlığında (PROGRESS, n=744) TAVİ, 2 yılda ölüm veya KY olayını azalttı (%16,7 vs %23,9); ölüm tek başına azalmadı (%8,4 vs %7,3). Semptomatik ağır triküspit yetersizliğinde (TRIC-I-HF, n=360) transkateter onarımla 3 yılda ölümsüz ve KY yatışsız kalma %52,4, ilaç tedavisiyle %21,0.",
+      "summaryEn": "In moderate aortic stenosis with at-risk features (PROGRESS, n=744) TAVI reduced death or HF events at 2 years (16.7% vs 23.9%); death alone was not reduced (8.4% vs 7.3%). In symptomatic severe tricuspid regurgitation (TRIC-I-HF, n=360) 3-year freedom from death or HF hospitalisation was 52.4% with transcatheter repair and 21.0% with medical therapy.",
+      "links": [
+        {
+          "label": "PROGRESS · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2607326"
+        },
+        {
+          "label": "TRIC-I-HF · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2606934"
+        }
+      ]
+    },
+    {
+      "topic": "Pacing",
+      "topicEn": "Pacing",
+      "short": "AV blokta sol dal, RV'yi geçti",
+      "shortEn": "Left bundle beats RV in AV block",
+      "title": "AV blokta sol dal pacing, RV pacinge iki çalışmada üstün",
+      "titleEn": "Left bundle branch pacing beats RV pacing in AV block in two trials",
+      "summary": "OptimPacing'de (n=685) ölüm, KY yatışı veya pacing kaynaklı kardiyomiyopati %8,5 vs %19,2 (HR 0,41); LEAP-Block'ta (n=499) ölüm, KY olayı veya biventriküler pile yükseltme %5,0 vs %13,2 (HR 0,37). Her iki çalışmada da yüksek oranda ventriküler pacing ihtiyacı beklenen AV blok hastaları vardı. OptimPacing erken durdurulduğu için etki olduğundan büyük görünebilir.",
+      "summaryEn": "In OptimPacing (n=685) death, HF hospitalisation or pacing-induced cardiomyopathy occurred in 8.5% vs 19.2% (HR 0.41); in LEAP-Block (n=499) death, HF events or upgrade to biventricular pacing in 5.0% vs 13.2% (HR 0.37). Both enrolled AV block patients with an expected high ventricular pacing burden. OptimPacing was stopped early, so its effect may be overestimated.",
+      "links": [
+        {
+          "label": "OptimPacing · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2612972"
+        },
+        {
+          "label": "LEAP-Block · JAMA 2026",
+          "url": "https://doi.org/10.1001/jama.2026.18146"
+        }
+      ]
+    },
+    {
+      "topic": "Beklenen olmadı",
+      "topicEn": "Did not deliver",
+      "short": "Lp(a), IL-6, AKS'de FXIa",
+      "shortEn": "Lp(a), IL-6, FXIa in ACS",
+      "title": "Biyobelirteç düştü, olaylar düşmedi: yılın negatif çalışmaları",
+      "titleEn": "Biomarkers fell, events did not: the negative trials of the year",
+      "summary": "Pelacarsen Lp(a)'yı %78 düşürdü ama MACE'i azaltmadı (Lp(a)HORIZON, HR 1,02). IL-6 inhibitörü ziltivekimab inflamasyonu baskıladı, olaylar değişmedi (ZEUS, HR 0,99). FXIa inhibitörü milvexian akut koroner sendrom sonrasında yarar göstermedi (LIBREXIA ACS, n=14.194; HR 1,05) ve çalışma erken durduruldu.",
+      "summaryEn": "Pelacarsen lowered Lp(a) by 78% but did not reduce MACE (Lp(a)HORIZON, HR 1.02). The IL-6 inhibitor ziltivekimab suppressed inflammation without changing events (ZEUS, HR 0.99). The FXIa inhibitor milvexian showed no benefit after acute coronary syndrome (LIBREXIA ACS, n=14,194; HR 1.05) and the trial was stopped early.",
+      "links": [
+        {
+          "label": "Lp(a)HORIZON · TCTMD",
+          "url": "https://www.tctmd.com/news/full-lpahorizon-results-affirm-lack-pelacarsen-benefit-secondary-prevention"
+        },
+        {
+          "label": "ZEUS · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2612126"
+        },
+        {
+          "label": "LIBREXIA ACS · N Engl J Med 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2608717"
+        }
+      ]
+    }
+  ]
+}

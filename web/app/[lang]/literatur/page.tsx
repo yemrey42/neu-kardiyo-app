@@ -2,6 +2,7 @@ import Link from "@/components/LocalLink";
 import type { Metadata } from "next";
 import { TrendingPapers } from "@/components/TrendingPapers";
 import { MonthlyDigest } from "@/components/MonthlyDigest";
+import { YearBalloon } from "@/components/yil-ozeti/YearReview";
 import { DailyCase } from "@/components/DailyCase";
 import { TOPICS, latestCardiology, trendingCardiology, type Article } from "@/lib/pubmed";
 import { getLang } from "@/lib/lang";
@@ -50,6 +51,7 @@ export default async function LiteraturePage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-8">
+      <YearBalloon lang={lang} />
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-gradient-to-r from-teal-100 via-cyan-50 to-transparent px-5 py-3">
         <h1 className="text-xl font-bold text-slate-900">{tx(lang, "Literatürden Güncel Gelişmeler", "Latest from the Literature")}</h1>
         <Link
