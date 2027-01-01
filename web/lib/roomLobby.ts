@@ -120,7 +120,7 @@ export function roomLobbyHtml(room: Room, lang: "tr" | "en", signedIn: boolean):
     ? [
         ["diastole", t("Diyastolik fonksiyon", "Diastolic function"), t("Dolum basıncı ve evre", "Filling pressure and grade"), "#ae94ff", "/eko-odasi/diyastolik-fonksiyon"],
         ["cases", t("Klinikten vakalar", "Clinical cases"), t("Eko görüntüleri ve videolar", "Images and videos"), "#ff83a4", "/asistan/vakalar"],
-        ["report", t("Rapor asistanı", "Report assistant"), t("TTE ve TEE raporları", "TTE and TEE reports"), "#ffc680", "/eko-odasi/rapor-asistani", true],
+        ["report", t("Rapor asistanı", "Report assistant"), t("TTE/TEE raporunu yapay zekâya at, düzeltme önerileri al", "Give your TTE/TEE report to AI, get suggested corrections"), "#ffc680", "/eko-odasi/rapor-asistani", true],
         ["teach", t("Raporlama eğitimi", "Reporting training"), t("Standart eko raporu", "The standard echo report"), "#60e9c5", "/eko-odasi/eko-raporlama", true],
         ["gene", t("Genetik kardiyomiyopatiler", "Genetic cardiomyopathies"), t("Görüntü atlası ve SCD riski", "Image atlas and SCD risk"), "#7cb8ff", "/eko-odasi/genetik-kmp", true],
         ["atlas", t("Artefakt atlası", "Artefact atlas"), t("Görüntülerle kılavuz özetleri", "Guideline summaries with images"), "#ffb36b", "/eko-odasi/artefakt-atlasi", true],
