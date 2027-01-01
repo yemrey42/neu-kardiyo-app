@@ -217,19 +217,49 @@ function CaseView({
   onReveal: () => void;
 }) {
   const t = useT();
-  const [active, setActive] = useState(0);
-  // Çok sorulu vakada sorular sırayla açılır: bir soru cevaplanınca "Sonraki soru" düğmesi çıkar.
+  // Çok sorulu vakada ekranda tek soru durur; sonrakine ancak ekrandaki soru çözülünce geçilir.
   const steps = [c, ...(c.followUps ?? [])];
-  const [shown, setShown] = useState(1);
-  const [answered, setAnswered] = useState(0);
-  const nextRef = useRef<HTMLDivElement>(null);
-  // Sonraki sorunun yeni görüntüsü varsa soru açılınca eklenir; önceden gösterilmez (cevabı ele verebilir).
-  const media = steps.slice(0, shown).flatMap((s) => s.media);
-  const showNext = () => {
-    if (steps[shown]?.media.length) setActive(media.length);
-    setShown((n) => n + 1);
-    requestAnimationFrame(() => nextRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  const [step, setStep] = useState(0);
+  const [reached, setReached] = useState(0);
+  const [answered, setAnswered] = useState<Record<string, true>>({});
+  const questionRef = useRef<HTMLElement>(null);
+  // Sonraki soruların görüntüleri baştan kilitli görünür, kendi sorusuyla birlikte açılır.
+  const media = steps.flatMap((s, i) => s.media.map((m) => ({ m, step: i })));
+  const mediaFor = (i: number) => {
+    const own = media.findIndex((x) => x.step === i);
+    return own >= 0 ? own : media.findLastIndex((x) => x.step < i);
   };
+  const [active, setActive] = useState(0);
+  const [lockedHint, setLockedHint] = useState<number | null>(null);
+  const goTo = (i: number) => {
+    if (mediaFor(i) !== mediaFor(step)) setActive(Math.max(0, mediaFor(i)));
+    setStep(i);
+    setReached((n) => Math.max(n, i));
+    setLockedHint(null);
+    requestAnimationFrame(() => questionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  const canNext = step < steps.length - 1 && !!answered[steps[step].id];
+  const stepNav = (
+    <div className="flex items-center justify-between gap-3">
+      <button
+        type="button"
+        disabled={step === 0}
+        onClick={() => goTo(step - 1)}
+        className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand disabled:opacity-30"
+      >
+        {t("← Önceki soru", "← Previous question")}
+      </button>
+      <button
+        type="button"
+        disabled={!canNext}
+        onClick={() => goTo(step + 1)}
+        title={!canNext && step < steps.length - 1 ? t("Önce bu soruyu çöz", "Answer this question first") : undefined}
+        className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-30"
+      >
+        {t("Sonraki soru →", "Next question →")}
+      </button>
+    </div>
+  );
 
   return (
     <div className="space-y-5">
@@ -255,25 +285,41 @@ function CaseView({
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="space-y-3">
-          {media.length ? <Viewer key={media[active].src} m={media[active]} /> : null}
+          {media[active] ? <Viewer key={media[active].m.src} m={media[active].m} /> : null}
           {media.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {media.map((m, i) => (
-                <button
-                  key={m.src}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-900 ${i === active ? "ring-2 ring-brand ring-offset-2" : "opacity-70 hover:opacity-100"}`}
-                  aria-label={`${t("Görüntü", "Image")} ${i + 1}`}
-                >
-                  <Thumb m={m} />
-                </button>
-              ))}
+            <div className="flex gap-2 overflow-x-auto p-1">
+              {media.map(({ m, step: at }, i) => {
+                const locked = at > reached;
+                const opensWith = t(`${at + 1}. soru ile birlikte açılır`, `Opens with question ${at + 1}`);
+                return (
+                  <button
+                    key={m.src}
+                    type="button"
+                    onClick={() => {
+                      setLockedHint(locked ? at : null);
+                      if (!locked) setActive(i);
+                    }}
+                    title={locked ? opensWith : undefined}
+                    className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-900 ${i === active ? "ring-2 ring-brand ring-offset-2" : "opacity-70 hover:opacity-100"}`}
+                    aria-label={`${t("Görüntü", "Image")} ${i + 1}${locked ? ` (${opensWith})` : ""}`}
+                  >
+                    <Thumb m={m} />
+                    {locked && (
+                      <span aria-hidden className="absolute inset-0 grid place-items-center bg-slate-900/70 text-xl">
+                        🔒
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           )}
+          <p role="status" className="text-sm font-medium text-slate-600">
+            {lockedHint !== null && `🔒 ${t(`${lockedHint + 1}. soru ile birlikte açılır`, `Opens with question ${lockedHint + 1}`)}`}
+          </p>
         </section>
 
-        <section className="space-y-4">
+        <section ref={questionRef} className="scroll-mt-24 space-y-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-brand">{c.category}</p>
             {c.title && <h1 className="mt-1 text-2xl font-bold text-slate-900">{c.title}</h1>}
@@ -284,27 +330,21 @@ function CaseView({
               <p className="whitespace-pre-line">{c.history}</p>
             </div>
           )}
-          {steps.slice(0, shown).map((q, i) => (
-            <div key={q.id} ref={i === shown - 1 && i > 0 ? nextRef : undefined} className="scroll-mt-24">
+          {steps.length > 1 && stepNav}
+          {/* Açılmış sorular bağlı kalır (gizlenir) ki geri dönünce verilen cevap ve açıklama yerinde dursun. */}
+          {steps.slice(0, reached + 1).map((q, i) => (
+            <div key={q.id} hidden={i !== step}>
               <QuestionCard
                 c={q}
                 step={steps.length > 1 ? { i: i + 1, n: steps.length } : undefined}
                 onReveal={() => {
-                  setAnswered((n) => Math.max(n, i + 1));
+                  setAnswered((prev) => ({ ...prev, [q.id]: true }));
                   if (i === steps.length - 1) onReveal();
                 }}
               />
-              {i === shown - 1 && answered > i && i < steps.length - 1 && (
-                <button
-                  type="button"
-                  onClick={showNext}
-                  className="mt-3 w-full rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-dark"
-                >
-                  {t(`Sonraki soru (${i + 2}/${steps.length}) →`, `Next question (${i + 2}/${steps.length}) →`)}
-                </button>
-              )}
             </div>
           ))}
+          {canNext && stepNav}
         </section>
       </div>
     </div>

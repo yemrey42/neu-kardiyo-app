@@ -65,7 +65,7 @@ bulunamazsa Kaynak kolonunda kitap adı geçiyorsa Doppler'e, geçmiyorsa Vakala
 
 Vakalar'da aynı dosyayı kullanan satırlar tek kartta, tablo sırasıyla açılır. Aynı vakanın soruları farklı dosya
 kullanıyorsa satırların isteğe bağlı `Vaka` kolonuna aynı değer (ör. `mitral-prolapsus-01`) yazılır; sonraki görüntü
-kendi sorusu açılana kadar gösterilmez.
+kendi sorusu açılana kadar kilitli görünür. Ekranda tek soru durur; ileri düğmesi soru çözülünce açılır.
 
 ## EKG Odası (`/ekg`)
 
