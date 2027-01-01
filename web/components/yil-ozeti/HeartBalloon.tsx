@@ -36,7 +36,8 @@ export function HeartBalloon({ title, subtitle, items, until, href }: Props) {
     const asked = !!store.get(OPEN_FLAG);
     store.del(OPEN_FLAG);
     const filtering = new URLSearchParams(location.search).has("konu");
-    if (active && (asked || (!store.get(SEEN_FLAG) && !filtering))) show();
+    if (!active) return;
+    if (asked || (!store.get(SEEN_FLAG) && !filtering)) show();
     window.addEventListener(OPEN_EVENT, show);
     return () => window.removeEventListener(OPEN_EVENT, show);
   }, [until]);

@@ -3,7 +3,6 @@ import review from "@/content/yil-ozeti.json";
 import { ShareButton } from "@/components/ShareButton";
 import { pick, tx, type Lang } from "@/lib/i18n";
 import { HeartBalloon } from "./HeartBalloon";
-import { OpenBalloonButton } from "./OpenBalloonButton";
 import { CARD_ID } from "./events";
 
 // Yıl özeti: content/yil-ozeti.json. Kalp balonunda kısa başlıklar, arşiv sayfasında tam metin görünür.
@@ -42,9 +41,7 @@ export function YearCard({ lang }: { lang: Lang }) {
         <p className="text-lg font-bold leading-tight text-slate-900">{pick(lang, yearReview.title, yearReview.titleEn)}</p>
         <p className="text-sm text-slate-600">{pick(lang, yearReview.subtitle, yearReview.subtitleEn)}</p>
         <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-          <Link href={PAGE} className="text-brand hover:underline">{tx(lang, "Özetin tamamı →", "Full review →")}</Link>
-          <OpenBalloonButton className="text-slate-600 hover:text-brand hover:underline">{tx(lang, "Balonu aç", "Open the balloon")}</OpenBalloonButton>
-        </p>
+          <Link href={PAGE} className="text-brand hover:underline">{tx(lang, "Özetin tamamı →", "Full review →")}</Link>        </p>
       </div>
     </div>
   );
