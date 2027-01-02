@@ -430,6 +430,9 @@ function QuestionCard({ c, step, onReveal }: { c: ClinicalCase; step?: { i: numb
               </button>
             )}
 
+            {/* Uzun açıklamanın altında gözden kaçmasın diye açıklamadan önce durur. */}
+            {revealed && mc && pick && <AnswerStats c={c} pick={pick} />}
+
             {revealed && (
               <div className="mt-5 animate-[qin_.3s_ease-out] space-y-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-950">
                 {mc && <p className="font-semibold">{pick === c.correct ? t("Doğru!", "Correct!") : t(`Doğru cevap: ${c.correct}`, `Correct answer: ${c.correct}`)}</p>}
@@ -443,8 +446,6 @@ function QuestionCard({ c, step, onReveal }: { c: ClinicalCase; step?: { i: numb
                 {c.source && <p className="text-xs opacity-70">{t("Kaynak", "Source")}: {c.source}</p>}
               </div>
             )}
-
-            {revealed && mc && pick && <AnswerStats c={c} pick={pick} />}
           </div>
   );
 }
