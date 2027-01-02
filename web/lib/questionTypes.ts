@@ -7,7 +7,8 @@ export type QuestionKind = "text" | "photo" | "video";
 
 export type QuestionMedia =
   | { type: "image"; src: string }
-  | { type: "video"; src: string }
+  /** direct: derlemede siteye konmuş statik kopya (yalnızca kendi vakalarımız); varsa önce o oynatılır. */
+  | { type: "video"; src: string; direct?: string }
   | { type: "iframe"; src: string };
 
 /** theory: SoruBankasi sekmesi · doppler: "doppler hemodinami" klasörü · neu: "Neu vakalar" klasörü · ekg: "EKG" klasörü */
@@ -45,7 +46,7 @@ export type QuestionBankData = {
 };
 
 /** NEÜ vakaları kart görünümü için. */
-export type CaseMedia = { src: string; type: "image" | "video" | "auto" };
+export type CaseMedia = { src: string; type: "image" | "video" | "auto"; direct?: string };
 
 export type ClinicalCase = {
   id: string;
@@ -74,7 +75,7 @@ export function questionToCase(q: BankQuestion): ClinicalCase {
     answer: "",
     explanation: q.explanation,
     source: q.source,
-    media: m && m.type !== "iframe" ? [{ src: m.src, type: m.type }] : [],
+    media: m && m.type !== "iframe" ? [{ src: m.src, type: m.type, ...(m.type === "video" && m.direct ? { direct: m.direct } : {}) }] : [],
     options: q.options,
     correct: q.correct,
   };

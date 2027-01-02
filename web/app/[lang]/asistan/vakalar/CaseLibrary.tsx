@@ -162,7 +162,11 @@ function Viewer({ m }: { m: CaseMedia }) {
   const [failed, setFailed] = useState(false);
   const [zoom, setZoom] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const video = useCaseVideo(asVideo ? m.src : null);
+  const [direct, setDirect] = useState(m.direct);
+  const [started, setStarted] = useState(false);
+  const loaded = useCaseVideo(asVideo && !direct ? m.src : null);
+  // Statik kopya varsa video inerken oynar; açılamazsa parça parça indirilen yola düşülür.
+  const video = direct ? { url: direct, percent: 100, failed: false } : loaded;
   if (failed || video.failed) return <div className="grid aspect-video place-items-center rounded-xl bg-slate-900 text-sm text-slate-400">{t("Görüntü yüklenemedi.", "The image could not be loaded.")}</div>;
   if (asVideo) {
     // Tarayıcının kendi tam ekranı imzayı gizleyeceği için tam ekran, imzayla birlikte kutunun kendisine uygulanır.
@@ -173,6 +177,8 @@ function Viewer({ m }: { m: CaseMedia }) {
           key={m.src}
           {...guard}
           src={video.url}
+          poster={isOwnMedia(m.src) ? mediaUrl(m.src, "kapak") : undefined}
+          onPlaying={() => setStarted(true)}
           controls
           controlsList="nodownload nofullscreen noremoteplayback"
           disablePictureInPicture
@@ -182,9 +188,10 @@ function Viewer({ m }: { m: CaseMedia }) {
           loop
           playsInline
           className="mx-auto max-h-[70vh] min-h-48 w-full [:fullscreen_&]:max-h-screen [:fullscreen_&]:h-full"
-          onError={() => setFailed(true)}
+          onError={() => (direct ? setDirect(undefined) : setFailed(true))}
         />
-        <Signature />
+        {/* Kapak karesinde imza zaten işlenmiş; üst üste binmesin. */}
+        {started && <Signature />}
         {!video.url && (
           <span role="status" className="absolute inset-0 grid place-items-center text-sm text-white/80">
             {t(`Yükleniyor… %${video.percent}`, `Loading… ${video.percent}%`)}

@@ -6,3 +6,5 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .vercel
+# Derlemede Drive'dan iner (scripts/vaka-videolari.mjs); hasta videoları depoya girmez.
+public/vaka-video/
