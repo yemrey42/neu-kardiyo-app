@@ -1,6 +1,19 @@
 {
   "cases": [
     {
+      "date": "2027-01-02",
+      "title": "Ciddi aort yetersizliğinde sistolik ve diyastolik mitral yetersizliği: intraoperatif TEE ile tanı",
+      "summary": "Tekrarlayan Staphylococcus aureus endokarditi olan 46 yaşındaki erkek hastada aort ve triküspit kapaklarda ciddi yetersizlik vardı. Ameliyat sırasında yapılan TEE'de orta derecede sistolik mitral yetersizliğinin (vena kontrakta 0,43 cm) yanında, önceki TTE'de fark edilmeyen ayrı bir diyastolik mitral yetersizliği jeti görüldü; mitral kapakta vejetasyon veya yapısal bozukluk yoktu. Mitral kapağa dokunulmadan aort ve triküspit kapaklar biyoprotezle değiştirildi; pompa çıkışı TEE'de diyastolik jet tamamen kayboldu, 1. yılda yalnızca hafif sistolik mitral yetersizliği kaldı.",
+      "modality": "TEE",
+      "source": "Case Reports in Cardiology · 30 Aralık 2026",
+      "url": "https://doi.org/10.1155/cric/5419297",
+      "titleEn": "Systolic and diastolic mitral regurgitation in severe aortic regurgitation: diagnosis by intraoperative TEE",
+      "summaryEn": "A 46-year-old man with recurrent Staphylococcus aureus endocarditis had severe aortic and tricuspid regurgitation. Intraoperative transoesophageal echocardiography showed moderate systolic mitral regurgitation (vena contracta 0.43 cm) and a separate diastolic mitral regurgitant jet that had not been appreciated on earlier transthoracic echocardiography; the mitral valve had no vegetation or structural abnormality. The aortic and tricuspid valves were replaced with bioprostheses without mitral intervention; the diastolic jet resolved completely on post-bypass TEE, and only mild systolic mitral regurgitation remained at 1 year.",
+      "modalityEn": "TEE",
+      "sourceEn": "Case Reports in Cardiology · 30 December 2026",
+      "video": true
+    },
+    {
       "date": "2027-01-01",
       "title": "Çok odaklı iskemik inme ve kültür negatif aort kapak lezyonu: vejetasyon mu, trombüs mü?",
       "summary": "Dekompanse kalp yetersizliği nedeniyle yatarken dizartri gelişen 55 yaşındaki kadın hastada beyin MR'da her iki hemisferde, birden çok damar alanında akut enfarktlar saptandı. TTE'de orta-ciddi aort yetersizliği ve aort kapak yaprakçığının ucunda vejetasyon veya trombüs olabilecek küçük, yuvarlak bir ekodansite izlendi; LVEF %45 idi. Tekrarlanan kan kültürleri, Bartonella ve Q ateşi testleri negatif kaldı; ampirik antibiyotik başlandı ve kapak girişimi ertelendi. Kapak dokusu incelemesi ve kontrol görüntülemesi olmadığından infektif endokardit ile nonbakteriyel trombotik endokardit ayrımı yapılamadı.",
